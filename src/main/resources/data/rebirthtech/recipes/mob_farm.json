@@ -1,0 +1,33 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "GSG",
+  "CMC",
+  "ODO"
+ ],
+ "key": {
+  "G": {
+   "item": "minecraft:glass"
+  },
+  "S": {
+   "item": "minecraft:soul_sand"
+  },
+  "C": {
+   "item": "rebirthtech:advanced_circuit"
+  },
+  "M": {
+   "item": "rebirthtech:machine_frame"
+  },
+  "O": {
+   "item": "minecraft:obsidian"
+  },
+  "D": {
+   "item": "minecraft:diamond_sword"
+  }
+ },
+ "result": {
+  "item": "rebirthtech:mob_farm",
+  "count": 1
+ }
+}

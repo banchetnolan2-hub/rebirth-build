@@ -1,0 +1,181 @@
+{
+ "parent": "minecraft:block/block",
+ "render_type": "minecraft:cutout",
+ "textures": {
+  "frame": "rebirthtech:block/frame",
+  "pillar": "rebirthtech:block/pillar",
+  "panel": "rebirthtech:block/side_panel",
+  "vent": "rebirthtech:block/vent",
+  "top": "rebirthtech:block/machine_top2",
+  "scr": "rebirthtech:block/floating_solar_screen",
+  "scr_on": "rebirthtech:block/floating_solar_screen_on",
+  "glow": "rebirthtech:block/floating_solar_glow",
+  "dark": "rebirthtech:block/vent",
+  "grill": "rebirthtech:block/vent",
+  "glass": "rebirthtech:block/glass_tech",
+  "water": "rebirthtech:block/water_tech",
+  "pad": "rebirthtech:block/charger_pad",
+  "tscreen": "rebirthtech:block/terminal_screen",
+  "coil": "rebirthtech:block/coil",
+  "solar": "rebirthtech:block/floating_solar_top",
+  "tele": "rebirthtech:block/teleporter_top",
+  "particle": "rebirthtech:block/frame"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    16,
+    2,
+    16
+   ],
+   "faces": {
+    "north": {
+     "texture": "#frame"
+    },
+    "south": {
+     "texture": "#frame"
+    },
+    "east": {
+     "texture": "#frame"
+    },
+    "west": {
+     "texture": "#frame"
+    },
+    "up": {
+     "texture": "#frame"
+    },
+    "down": {
+     "texture": "#frame"
+    }
+   }
+  },
+  {
+   "from": [
+    6,
+    2,
+    6
+   ],
+   "to": [
+    10,
+    5,
+    10
+   ],
+   "faces": {
+    "north": {
+     "texture": "#pillar"
+    },
+    "south": {
+     "texture": "#pillar"
+    },
+    "east": {
+     "texture": "#pillar"
+    },
+    "west": {
+     "texture": "#pillar"
+    },
+    "up": {
+     "texture": "#pillar"
+    },
+    "down": {
+     "texture": "#pillar"
+    }
+   }
+  },
+  {
+   "from": [
+    0.5,
+    5,
+    0.5
+   ],
+   "to": [
+    15.5,
+    6,
+    15.5
+   ],
+   "faces": {
+    "north": {
+     "texture": "#glow"
+    },
+    "south": {
+     "texture": "#glow"
+    },
+    "east": {
+     "texture": "#glow"
+    },
+    "west": {
+     "texture": "#glow"
+    },
+    "up": {
+     "texture": "#solar"
+    },
+    "down": {
+     "texture": "#frame"
+    }
+   },
+   "rotation": {
+    "origin": [
+     8,
+     5.5,
+     8
+    ],
+    "axis": "x",
+    "angle": -22.5
+   }
+  },
+  {
+   "from": [
+    1,
+    6.2,
+    1
+   ],
+   "to": [
+    15,
+    6.4,
+    15
+   ],
+   "faces": {
+    "up": {
+     "texture": "#glow"
+    }
+   },
+   "rotation": {
+    "origin": [
+     8,
+     5.5,
+     8
+    ],
+    "axis": "x",
+    "angle": -22.5
+   },
+   "forge_data": {
+    "block_light": 15,
+    "sky_light": 15
+   },
+   "shade": false
+  }
+ ],
+ "display": {
+  "gui": {
+   "rotation": [
+    30,
+    225,
+    0
+   ],
+   "translation": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    0.625,
+    0.625,
+    0.625
+   ]
+  }
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "PGP",
+  "CMC",
+  "PDP"
+ ],
+ "key": {
+  "P": {
+   "item": "rebirthtech:iron_plate"
+  },
+  "G": {
+   "item": "minecraft:glass_pane"
+  },
+  "C": {
+   "item": "rebirthtech:advanced_circuit"
+  },
+  "M": {
+   "item": "rebirthtech:machine_frame"
+  },
+  "D": {
+   "item": "minecraft:dispenser"
+  }
+ },
+ "result": {
+  "item": "rebirthtech:printer_3d",
+  "count": 1
+ }
+}

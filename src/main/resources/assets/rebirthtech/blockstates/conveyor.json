@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "rebirthtech:block/conveyor"
+  },
+  "facing=east": {
+   "model": "rebirthtech:block/conveyor",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "rebirthtech:block/conveyor",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "rebirthtech:block/conveyor",
+   "y": 270
+  }
+ }
+}

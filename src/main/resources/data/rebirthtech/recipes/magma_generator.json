@@ -1,0 +1,30 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "NBN",
+  "CMC",
+  "NLN"
+ ],
+ "key": {
+  "N": {
+   "item": "minecraft:nether_bricks"
+  },
+  "B": {
+   "item": "minecraft:blaze_rod"
+  },
+  "C": {
+   "item": "rebirthtech:advanced_circuit"
+  },
+  "M": {
+   "item": "rebirthtech:machine_frame"
+  },
+  "L": {
+   "item": "minecraft:magma_block"
+  }
+ },
+ "result": {
+  "item": "rebirthtech:magma_generator",
+  "count": 1
+ }
+}

@@ -1,0 +1,23 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "GGG",
+  "ERE",
+  "GGG"
+ ],
+ "key": {
+  "G": {
+   "item": "rebirthtech:gold_plate"
+  },
+  "E": {
+   "item": "rebirthtech:elite_circuit"
+  },
+  "R": {
+   "item": "rebirthtech:reinforced_cable"
+  }
+ },
+ "result": {
+  "item": "rebirthtech:superconductor_cable",
+  "count": 8
+ }
+}

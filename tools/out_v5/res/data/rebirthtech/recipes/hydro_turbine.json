@@ -1,0 +1,29 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "PBP",
+  "OMO",
+  "PCP"
+ ],
+ "key": {
+  "P": {
+   "item": "rebirthtech:copper_plate"
+  },
+  "B": {
+   "item": "minecraft:bucket"
+  },
+  "O": {
+   "item": "rebirthtech:motor"
+  },
+  "M": {
+   "item": "rebirthtech:machine_frame"
+  },
+  "C": {
+   "item": "rebirthtech:circuit"
+  }
+ },
+ "result": {
+  "item": "rebirthtech:hydro_turbine",
+  "count": 1
+ }
+}

@@ -1,0 +1,27 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "EKE",
+  "KFK",
+  "ENE"
+ ],
+ "key": {
+  "E": {
+   "item": "rebirthtech:elite_circuit"
+  },
+  "K": {
+   "item": "rebirthtech:antimatter_casing"
+  },
+  "F": {
+   "item": "rebirthtech:fusion_controller"
+  },
+  "N": {
+   "item": "minecraft:nether_star"
+  }
+ },
+ "result": {
+  "item": "rebirthtech:antimatter_controller",
+  "count": 1
+ }
+}

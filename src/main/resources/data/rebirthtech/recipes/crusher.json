@@ -1,0 +1,30 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "FFF",
+  "OMO",
+  "ICI"
+ ],
+ "key": {
+  "F": {
+   "item": "minecraft:flint"
+  },
+  "O": {
+   "item": "rebirthtech:motor"
+  },
+  "M": {
+   "item": "rebirthtech:machine_frame"
+  },
+  "I": {
+   "item": "minecraft:iron_ingot"
+  },
+  "C": {
+   "item": "rebirthtech:circuit"
+  }
+ },
+ "result": {
+  "item": "rebirthtech:crusher",
+  "count": 1
+ }
+}

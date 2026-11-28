@@ -1,0 +1,19 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "rebirthtech:item_pipe"
+  },
+  {
+   "item": "minecraft:hopper"
+  },
+  {
+   "item": "rebirthtech:circuit"
+  }
+ ],
+ "result": {
+  "item": "rebirthtech:extractor",
+  "count": 2
+ }
+}

@@ -1,0 +1,30 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "GBG",
+  "CMC",
+  "III"
+ ],
+ "key": {
+  "G": {
+   "item": "minecraft:glass"
+  },
+  "B": {
+   "item": "minecraft:book"
+  },
+  "C": {
+   "item": "rebirthtech:circuit"
+  },
+  "M": {
+   "item": "rebirthtech:machine_frame"
+  },
+  "I": {
+   "item": "minecraft:iron_ingot"
+  }
+ },
+ "result": {
+  "item": "rebirthtech:research_station",
+  "count": 1
+ }
+}

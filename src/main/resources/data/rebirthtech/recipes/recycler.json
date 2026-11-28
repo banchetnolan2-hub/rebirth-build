@@ -1,0 +1,30 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "IPI",
+  "OMO",
+  "ICI"
+ ],
+ "key": {
+  "I": {
+   "item": "minecraft:iron_ingot"
+  },
+  "P": {
+   "item": "minecraft:piston"
+  },
+  "O": {
+   "item": "rebirthtech:motor"
+  },
+  "M": {
+   "item": "rebirthtech:machine_frame"
+  },
+  "C": {
+   "item": "rebirthtech:circuit"
+  }
+ },
+ "result": {
+  "item": "rebirthtech:recycler",
+  "count": 1
+ }
+}

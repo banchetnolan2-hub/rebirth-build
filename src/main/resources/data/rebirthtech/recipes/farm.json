@@ -1,0 +1,30 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "IHI",
+  "CMC",
+  "IWI"
+ ],
+ "key": {
+  "I": {
+   "item": "minecraft:iron_ingot"
+  },
+  "H": {
+   "item": "minecraft:iron_hoe"
+  },
+  "C": {
+   "item": "rebirthtech:circuit"
+  },
+  "M": {
+   "item": "rebirthtech:machine_frame"
+  },
+  "W": {
+   "item": "minecraft:water_bucket"
+  }
+ },
+ "result": {
+  "item": "rebirthtech:farm",
+  "count": 1
+ }
+}

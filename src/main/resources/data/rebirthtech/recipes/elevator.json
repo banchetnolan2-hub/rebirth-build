@@ -1,0 +1,23 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "PPP",
+  "EME",
+  "PPP"
+ ],
+ "key": {
+  "P": {
+   "item": "rebirthtech:iron_plate"
+  },
+  "E": {
+   "item": "minecraft:ender_pearl"
+  },
+  "M": {
+   "item": "rebirthtech:machine_frame"
+  }
+ },
+ "result": {
+  "item": "rebirthtech:elevator",
+  "count": 2
+ }
+}

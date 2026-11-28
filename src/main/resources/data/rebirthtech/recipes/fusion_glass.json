@@ -1,0 +1,24 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "GOG",
+  "GKG",
+  "GOG"
+ ],
+ "key": {
+  "G": {
+   "item": "minecraft:glass"
+  },
+  "O": {
+   "item": "minecraft:obsidian"
+  },
+  "K": {
+   "item": "rebirthtech:advanced_circuit"
+  }
+ },
+ "result": {
+  "item": "rebirthtech:fusion_glass",
+  "count": 8
+ }
+}

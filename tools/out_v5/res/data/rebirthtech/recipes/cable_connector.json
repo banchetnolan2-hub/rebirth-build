@@ -1,0 +1,22 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  " G ",
+  "PRP"
+ ],
+ "key": {
+  "G": {
+   "item": "minecraft:glass"
+  },
+  "P": {
+   "item": "rebirthtech:copper_plate"
+  },
+  "R": {
+   "item": "rebirthtech:reinforced_cable"
+  }
+ },
+ "result": {
+  "item": "rebirthtech:cable_connector",
+  "count": 4
+ }
+}

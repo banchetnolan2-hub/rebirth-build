@@ -1,0 +1,74 @@
+{
+ "hum": {
+  "sounds": [
+   "rebirthtech:hum"
+  ],
+  "subtitle": "subtitles.rebirthtech.hum"
+ },
+ "grind": {
+  "sounds": [
+   "rebirthtech:grind"
+  ],
+  "subtitle": "subtitles.rebirthtech.grind"
+ },
+ "zap": {
+  "sounds": [
+   "rebirthtech:zap"
+  ],
+  "subtitle": "subtitles.rebirthtech.zap"
+ },
+ "teleport": {
+  "sounds": [
+   "rebirthtech:teleport"
+  ],
+  "subtitle": "subtitles.rebirthtech.teleport"
+ },
+ "game_blip": {
+  "sounds": [
+   "rebirthtech:game_blip"
+  ],
+  "subtitle": "subtitles.rebirthtech.game_blip"
+ },
+ "game_point": {
+  "sounds": [
+   "rebirthtech:game_point"
+  ],
+  "subtitle": "subtitles.rebirthtech.game_point"
+ },
+ "game_over": {
+  "sounds": [
+   "rebirthtech:game_over"
+  ],
+  "subtitle": "subtitles.rebirthtech.game_over"
+ },
+ "game_win": {
+  "sounds": [
+   "rebirthtech:game_win"
+  ],
+  "subtitle": "subtitles.rebirthtech.game_win"
+ },
+ "game_jump": {
+  "sounds": [
+   "rebirthtech:game_jump"
+  ],
+  "subtitle": "subtitles.rebirthtech.game_jump"
+ },
+ "game_shoot": {
+  "sounds": [
+   "rebirthtech:game_shoot"
+  ],
+  "subtitle": "subtitles.rebirthtech.game_shoot"
+ },
+ "game_boom": {
+  "sounds": [
+   "rebirthtech:game_boom"
+  ],
+  "subtitle": "subtitles.rebirthtech.game_boom"
+ },
+ "game_line": {
+  "sounds": [
+   "rebirthtech:game_line"
+  ],
+  "subtitle": "subtitles.rebirthtech.game_line"
+ }
+}

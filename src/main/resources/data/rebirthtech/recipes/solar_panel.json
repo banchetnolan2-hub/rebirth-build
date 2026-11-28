@@ -1,0 +1,30 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "GGG",
+  "LDL",
+  "ICI"
+ ],
+ "key": {
+  "G": {
+   "item": "minecraft:glass"
+  },
+  "L": {
+   "item": "minecraft:lapis_lazuli"
+  },
+  "D": {
+   "item": "minecraft:daylight_detector"
+  },
+  "I": {
+   "item": "minecraft:iron_ingot"
+  },
+  "C": {
+   "item": "rebirthtech:circuit"
+  }
+ },
+ "result": {
+  "item": "rebirthtech:solar_panel",
+  "count": 1
+ }
+}

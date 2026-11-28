@@ -1,0 +1,27 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "EKE",
+  "KMK",
+  "ENE"
+ ],
+ "key": {
+  "E": {
+   "item": "rebirthtech:elite_circuit"
+  },
+  "K": {
+   "item": "rebirthtech:fusion_casing"
+  },
+  "M": {
+   "item": "rebirthtech:machine_frame"
+  },
+  "N": {
+   "item": "minecraft:netherite_ingot"
+  }
+ },
+ "result": {
+  "item": "rebirthtech:fusion_controller",
+  "count": 1
+ }
+}

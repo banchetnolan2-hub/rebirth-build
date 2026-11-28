@@ -1,0 +1,24 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "IRI",
+  "RMR",
+  "IRI"
+ ],
+ "key": {
+  "I": {
+   "item": "minecraft:iron_ingot"
+  },
+  "R": {
+   "item": "minecraft:redstone_block"
+  },
+  "M": {
+   "item": "rebirthtech:machine_frame"
+  }
+ },
+ "result": {
+  "item": "rebirthtech:battery",
+  "count": 1
+ }
+}

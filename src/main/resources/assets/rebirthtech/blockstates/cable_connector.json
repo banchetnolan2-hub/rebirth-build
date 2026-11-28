@@ -1,0 +1,30 @@
+{
+ "variants": {
+  "facing=up": {
+   "model": "rebirthtech:block/cable_connector"
+  },
+  "facing=down": {
+   "model": "rebirthtech:block/cable_connector",
+   "x": 180
+  },
+  "facing=north": {
+   "model": "rebirthtech:block/cable_connector",
+   "x": 90
+  },
+  "facing=south": {
+   "model": "rebirthtech:block/cable_connector",
+   "x": 90,
+   "y": 180
+  },
+  "facing=west": {
+   "model": "rebirthtech:block/cable_connector",
+   "x": 90,
+   "y": 270
+  },
+  "facing=east": {
+   "model": "rebirthtech:block/cable_connector",
+   "x": 90,
+   "y": 90
+  }
+ }
+}

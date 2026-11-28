@@ -1,0 +1,62 @@
+{
+ "textures": {
+  "t": "rebirthtech:block/extractor",
+  "particle": "rebirthtech:block/extractor"
+ },
+ "elements": [
+  {
+   "from": [
+    4,
+    4,
+    0
+   ],
+   "to": [
+    12,
+    12,
+    4
+   ],
+   "faces": {
+    "north": {
+     "texture": "#t"
+    },
+    "east": {
+     "texture": "#t",
+     "uv": [
+      0,
+      4,
+      4,
+      12
+     ]
+    },
+    "west": {
+     "texture": "#t",
+     "uv": [
+      0,
+      4,
+      4,
+      12
+     ]
+    },
+    "up": {
+     "texture": "#t",
+     "uv": [
+      4,
+      0,
+      12,
+      4
+     ]
+    },
+    "down": {
+     "texture": "#t",
+     "uv": [
+      4,
+      0,
+      12,
+      4
+     ]
+    }
+   }
+  }
+ ],
+ "render_type": "minecraft:cutout"
+}

@@ -1,0 +1,24 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "NKN",
+  "KCK",
+  "NKN"
+ ],
+ "key": {
+  "N": {
+   "item": "minecraft:netherite_scrap"
+  },
+  "K": {
+   "item": "rebirthtech:fusion_casing"
+  },
+  "C": {
+   "item": "rebirthtech:elite_circuit"
+  }
+ },
+ "result": {
+  "item": "rebirthtech:antimatter_casing",
+  "count": 8
+ }
+}

@@ -1,0 +1,23 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "DDD",
+  "IOI"
+ ],
+ "key": {
+  "D": {
+   "item": "minecraft:dried_kelp"
+  },
+  "I": {
+   "item": "minecraft:iron_ingot"
+  },
+  "O": {
+   "item": "rebirthtech:motor"
+  }
+ },
+ "result": {
+  "item": "rebirthtech:conveyor",
+  "count": 8
+ }
+}

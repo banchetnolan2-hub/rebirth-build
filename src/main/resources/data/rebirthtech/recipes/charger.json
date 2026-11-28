@@ -1,0 +1,30 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "ICI",
+  "RMR",
+  "IBI"
+ ],
+ "key": {
+  "I": {
+   "item": "minecraft:iron_ingot"
+  },
+  "C": {
+   "item": "rebirthtech:advanced_circuit"
+  },
+  "R": {
+   "item": "minecraft:redstone_block"
+  },
+  "M": {
+   "item": "rebirthtech:machine_frame"
+  },
+  "B": {
+   "item": "rebirthtech:battery"
+  }
+ },
+ "result": {
+  "item": "rebirthtech:charger",
+  "count": 1
+ }
+}

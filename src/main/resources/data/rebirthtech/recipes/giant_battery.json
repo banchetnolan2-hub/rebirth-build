@@ -1,0 +1,26 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "CAC",
+  "BMB",
+  "CAC"
+ ],
+ "key": {
+  "C": {
+   "item": "rebirthtech:battery_casing"
+  },
+  "A": {
+   "item": "rebirthtech:advanced_circuit"
+  },
+  "B": {
+   "item": "rebirthtech:battery"
+  },
+  "M": {
+   "item": "rebirthtech:machine_frame"
+  }
+ },
+ "result": {
+  "item": "rebirthtech:giant_battery",
+  "count": 1
+ }
+}

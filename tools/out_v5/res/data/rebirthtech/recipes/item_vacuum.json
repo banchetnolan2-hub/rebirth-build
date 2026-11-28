@@ -1,0 +1,29 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "PEP",
+  "OMO",
+  "PHP"
+ ],
+ "key": {
+  "P": {
+   "item": "rebirthtech:iron_plate"
+  },
+  "E": {
+   "item": "minecraft:ender_pearl"
+  },
+  "O": {
+   "item": "rebirthtech:motor"
+  },
+  "M": {
+   "item": "rebirthtech:machine_frame"
+  },
+  "H": {
+   "item": "minecraft:hopper"
+  }
+ },
+ "result": {
+  "item": "rebirthtech:item_vacuum",
+  "count": 1
+ }
+}

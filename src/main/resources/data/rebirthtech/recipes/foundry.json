@@ -1,0 +1,27 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "IAI",
+  "CMC",
+  "III"
+ ],
+ "key": {
+  "I": {
+   "item": "minecraft:iron_ingot"
+  },
+  "A": {
+   "item": "minecraft:blast_furnace"
+  },
+  "C": {
+   "item": "rebirthtech:circuit"
+  },
+  "M": {
+   "item": "rebirthtech:machine_frame"
+  }
+ },
+ "result": {
+  "item": "rebirthtech:foundry",
+  "count": 1
+ }
+}

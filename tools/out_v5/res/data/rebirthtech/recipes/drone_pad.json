@@ -1,0 +1,29 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "OCO",
+  "PMP",
+  "PEP"
+ ],
+ "key": {
+  "O": {
+   "item": "rebirthtech:motor"
+  },
+  "C": {
+   "item": "rebirthtech:advanced_circuit"
+  },
+  "P": {
+   "item": "rebirthtech:gold_plate"
+  },
+  "M": {
+   "item": "rebirthtech:machine_frame"
+  },
+  "E": {
+   "item": "minecraft:ender_eye"
+  }
+ },
+ "result": {
+  "item": "rebirthtech:drone_pad",
+  "count": 1
+ }
+}

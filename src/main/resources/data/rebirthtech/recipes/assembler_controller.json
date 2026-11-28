@@ -1,0 +1,30 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "IOI",
+  "CMC",
+  "IDI"
+ ],
+ "key": {
+  "I": {
+   "item": "minecraft:iron_block"
+  },
+  "O": {
+   "item": "rebirthtech:motor"
+  },
+  "C": {
+   "item": "rebirthtech:circuit"
+  },
+  "M": {
+   "item": "rebirthtech:machine_frame"
+  },
+  "D": {
+   "item": "minecraft:diamond"
+  }
+ },
+ "result": {
+  "item": "rebirthtech:assembler_controller",
+  "count": 1
+ }
+}

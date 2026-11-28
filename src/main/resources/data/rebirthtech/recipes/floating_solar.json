@@ -1,0 +1,26 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "SSS",
+  "PMP",
+  "LLL"
+ ],
+ "key": {
+  "S": {
+   "item": "rebirthtech:solar_panel"
+  },
+  "P": {
+   "item": "rebirthtech:copper_plate"
+  },
+  "M": {
+   "item": "rebirthtech:machine_frame"
+  },
+  "L": {
+   "item": "minecraft:lily_pad"
+  }
+ },
+ "result": {
+  "item": "rebirthtech:floating_solar",
+  "count": 1
+ }
+}

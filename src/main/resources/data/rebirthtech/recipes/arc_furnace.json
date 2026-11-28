@@ -1,0 +1,29 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "PBP",
+  "RMR",
+  "PCP"
+ ],
+ "key": {
+  "P": {
+   "item": "rebirthtech:copper_plate"
+  },
+  "B": {
+   "item": "minecraft:blast_furnace"
+  },
+  "R": {
+   "item": "minecraft:redstone_block"
+  },
+  "M": {
+   "item": "rebirthtech:machine_frame"
+  },
+  "C": {
+   "item": "rebirthtech:circuit"
+  }
+ },
+ "result": {
+  "item": "rebirthtech:arc_furnace",
+  "count": 1
+ }
+}

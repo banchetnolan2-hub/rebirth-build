@@ -1,0 +1,23 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "PRP",
+  "RBR",
+  "PRP"
+ ],
+ "key": {
+  "P": {
+   "item": "rebirthtech:iron_plate"
+  },
+  "R": {
+   "item": "minecraft:redstone_block"
+  },
+  "B": {
+   "item": "rebirthtech:battery"
+  }
+ },
+ "result": {
+  "item": "rebirthtech:battery_casing",
+  "count": 4
+ }
+}

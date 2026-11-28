@@ -1,0 +1,24 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "GKG",
+  "KCK",
+  "GKG"
+ ],
+ "key": {
+  "G": {
+   "item": "rebirthtech:fusion_glass"
+  },
+  "K": {
+   "item": "minecraft:crying_obsidian"
+  },
+  "C": {
+   "item": "rebirthtech:elite_circuit"
+  }
+ },
+ "result": {
+  "item": "rebirthtech:antimatter_glass",
+  "count": 8
+ }
+}

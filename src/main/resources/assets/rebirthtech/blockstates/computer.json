@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "rebirthtech:block/computer"
+  },
+  "facing=east": {
+   "model": "rebirthtech:block/computer",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "rebirthtech:block/computer",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "rebirthtech:block/computer",
+   "y": 270
+  }
+ }
+}

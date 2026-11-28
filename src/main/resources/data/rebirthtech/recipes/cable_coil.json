@@ -1,0 +1,20 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  " C ",
+  "CSC",
+  " C "
+ ],
+ "key": {
+  "C": {
+   "item": "rebirthtech:reinforced_cable"
+  },
+  "S": {
+   "item": "minecraft:stick"
+  }
+ },
+ "result": {
+  "item": "rebirthtech:cable_coil",
+  "count": 1
+ }
+}

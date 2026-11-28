@@ -1,0 +1,27 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "IFI",
+  "CMC",
+  "III"
+ ],
+ "key": {
+  "I": {
+   "item": "minecraft:iron_ingot"
+  },
+  "F": {
+   "item": "minecraft:furnace"
+  },
+  "C": {
+   "item": "rebirthtech:circuit"
+  },
+  "M": {
+   "item": "rebirthtech:machine_frame"
+  }
+ },
+ "result": {
+  "item": "rebirthtech:combustion_generator",
+  "count": 1
+ }
+}

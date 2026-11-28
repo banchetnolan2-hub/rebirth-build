@@ -1,0 +1,5 @@
+build/
+.gradle/
+run/
+tools/out_v3/
+tools/out_v4/

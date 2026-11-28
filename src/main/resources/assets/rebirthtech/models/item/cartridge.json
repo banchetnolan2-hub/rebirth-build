@@ -1,0 +1,7 @@
+{
+ "parent": "minecraft:item/generated",
+ "textures": {
+  "layer0": "rebirthtech:item/cartridge",
+  "layer1": "rebirthtech:item/cartridge_label"
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "CCC",
+  "GRG",
+  "CCC"
+ ],
+ "key": {
+  "C": {
+   "item": "rebirthtech:cable"
+  },
+  "G": {
+   "item": "minecraft:gold_ingot"
+  },
+  "R": {
+   "item": "minecraft:redstone_block"
+  }
+ },
+ "result": {
+  "item": "rebirthtech:reinforced_cable",
+  "count": 6
+ }
+}

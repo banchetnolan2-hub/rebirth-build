@@ -1,0 +1,24 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "OIO",
+  "IKI",
+  "OIO"
+ ],
+ "key": {
+  "O": {
+   "item": "minecraft:obsidian"
+  },
+  "I": {
+   "item": "minecraft:iron_ingot"
+  },
+  "K": {
+   "item": "rebirthtech:advanced_circuit"
+  }
+ },
+ "result": {
+  "item": "rebirthtech:fusion_casing",
+  "count": 8
+ }
+}

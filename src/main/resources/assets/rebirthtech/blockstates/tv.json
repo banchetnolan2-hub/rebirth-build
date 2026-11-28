@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "rebirthtech:block/tv"
+  },
+  "facing=east": {
+   "model": "rebirthtech:block/tv",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "rebirthtech:block/tv",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "rebirthtech:block/tv",
+   "y": 270
+  }
+ }
+}

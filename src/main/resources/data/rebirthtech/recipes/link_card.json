@@ -1,0 +1,19 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "PEP"
+ ],
+ "key": {
+  "P": {
+   "item": "minecraft:paper"
+  },
+  "E": {
+   "item": "minecraft:ender_pearl"
+  }
+ },
+ "result": {
+  "item": "rebirthtech:link_card",
+  "count": 1
+ }
+}
