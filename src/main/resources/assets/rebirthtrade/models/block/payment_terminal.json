@@ -1,0 +1,74 @@
+{
+ "textures": {
+  "black": "rebirthtrade:block/deco/black",
+  "keypad": "rebirthtrade:block/deco/keypad",
+  "lcd": "rebirthtrade:block/deco/lcd",
+  "particle": "rebirthtrade:block/deco/black"
+ },
+ "elements": [
+  {
+   "from": [
+    5,
+    0,
+    4
+   ],
+   "to": [
+    11,
+    3,
+    12
+   ],
+   "faces": {
+    "north": {
+     "texture": "#keypad"
+    },
+    "south": {
+     "texture": "#black"
+    },
+    "east": {
+     "texture": "#black"
+    },
+    "west": {
+     "texture": "#black"
+    },
+    "up": {
+     "texture": "#black"
+    },
+    "down": {
+     "texture": "#black"
+    }
+   }
+  },
+  {
+   "from": [
+    5.5,
+    3,
+    9
+   ],
+   "to": [
+    10.5,
+    6,
+    11
+   ],
+   "faces": {
+    "north": {
+     "texture": "#lcd"
+    },
+    "south": {
+     "texture": "#black"
+    },
+    "east": {
+     "texture": "#black"
+    },
+    "west": {
+     "texture": "#black"
+    },
+    "up": {
+     "texture": "#black"
+    },
+    "down": {
+     "texture": "#black"
+    }
+   }
+  }
+ ]
+}

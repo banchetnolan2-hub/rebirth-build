@@ -1,0 +1,139 @@
+{
+ "textures": {
+  "chrome": "rebirthtrade:block/deco/chrome",
+  "dark_metal": "rebirthtrade:block/deco/dark_metal",
+  "green_glass": "rebirthtrade:block/deco/green_glass",
+  "lamp": "rebirthtrade:block/deco/lamp",
+  "particle": "rebirthtrade:block/deco/chrome"
+ },
+ "elements": [
+  {
+   "from": [
+    5,
+    0,
+    5
+   ],
+   "to": [
+    11,
+    1,
+    11
+   ],
+   "faces": {
+    "north": {
+     "texture": "#dark_metal"
+    },
+    "south": {
+     "texture": "#dark_metal"
+    },
+    "east": {
+     "texture": "#dark_metal"
+    },
+    "west": {
+     "texture": "#dark_metal"
+    },
+    "up": {
+     "texture": "#dark_metal"
+    },
+    "down": {
+     "texture": "#dark_metal"
+    }
+   }
+  },
+  {
+   "from": [
+    7.5,
+    1,
+    7.5
+   ],
+   "to": [
+    8.5,
+    9,
+    8.5
+   ],
+   "faces": {
+    "north": {
+     "texture": "#chrome"
+    },
+    "south": {
+     "texture": "#chrome"
+    },
+    "east": {
+     "texture": "#chrome"
+    },
+    "west": {
+     "texture": "#chrome"
+    },
+    "up": {
+     "texture": "#chrome"
+    },
+    "down": {
+     "texture": "#chrome"
+    }
+   }
+  },
+  {
+   "from": [
+    5,
+    9,
+    5
+   ],
+   "to": [
+    11,
+    12,
+    11
+   ],
+   "faces": {
+    "north": {
+     "texture": "#green_glass"
+    },
+    "south": {
+     "texture": "#green_glass"
+    },
+    "east": {
+     "texture": "#green_glass"
+    },
+    "west": {
+     "texture": "#green_glass"
+    },
+    "up": {
+     "texture": "#green_glass"
+    },
+    "down": {
+     "texture": "#green_glass"
+    }
+   }
+  },
+  {
+   "from": [
+    6,
+    8.5,
+    6
+   ],
+   "to": [
+    10,
+    9,
+    10
+   ],
+   "faces": {
+    "north": {
+     "texture": "#lamp"
+    },
+    "south": {
+     "texture": "#lamp"
+    },
+    "east": {
+     "texture": "#lamp"
+    },
+    "west": {
+     "texture": "#lamp"
+    },
+    "up": {
+     "texture": "#lamp"
+    },
+    "down": {
+     "texture": "#lamp"
+    }
+   }
+  }
+ ]
+}

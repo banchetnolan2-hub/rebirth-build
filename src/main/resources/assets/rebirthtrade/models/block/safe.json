@@ -1,0 +1,41 @@
+{
+ "textures": {
+  "dark_metal": "rebirthtrade:block/deco/dark_metal",
+  "safe": "rebirthtrade:block/deco/safe",
+  "particle": "rebirthtrade:block/deco/dark_metal"
+ },
+ "elements": [
+  {
+   "from": [
+    1,
+    0,
+    1
+   ],
+   "to": [
+    15,
+    16,
+    15
+   ],
+   "faces": {
+    "north": {
+     "texture": "#safe"
+    },
+    "south": {
+     "texture": "#dark_metal"
+    },
+    "east": {
+     "texture": "#dark_metal"
+    },
+    "west": {
+     "texture": "#dark_metal"
+    },
+    "up": {
+     "texture": "#dark_metal"
+    },
+    "down": {
+     "texture": "#dark_metal"
+    }
+   }
+  }
+ ]
+}

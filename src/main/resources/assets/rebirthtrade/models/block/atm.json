@@ -1,0 +1,74 @@
+{
+ "textures": {
+  "atm": "rebirthtrade:block/deco/atm",
+  "black": "rebirthtrade:block/deco/black",
+  "dark_metal": "rebirthtrade:block/deco/dark_metal",
+  "particle": "rebirthtrade:block/deco/atm"
+ },
+ "elements": [
+  {
+   "from": [
+    1,
+    0,
+    3
+   ],
+   "to": [
+    15,
+    16,
+    16
+   ],
+   "faces": {
+    "north": {
+     "texture": "#atm"
+    },
+    "south": {
+     "texture": "#dark_metal"
+    },
+    "east": {
+     "texture": "#dark_metal"
+    },
+    "west": {
+     "texture": "#dark_metal"
+    },
+    "up": {
+     "texture": "#dark_metal"
+    },
+    "down": {
+     "texture": "#dark_metal"
+    }
+   }
+  },
+  {
+   "from": [
+    2,
+    7,
+    2
+   ],
+   "to": [
+    14,
+    8,
+    3
+   ],
+   "faces": {
+    "north": {
+     "texture": "#black"
+    },
+    "south": {
+     "texture": "#black"
+    },
+    "east": {
+     "texture": "#black"
+    },
+    "west": {
+     "texture": "#black"
+    },
+    "up": {
+     "texture": "#black"
+    },
+    "down": {
+     "texture": "#black"
+    }
+   }
+  }
+ ]
+}

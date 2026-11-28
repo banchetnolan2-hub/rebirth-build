@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "rebirthtrade:block/trade_globe"
+  },
+  "facing=east": {
+   "model": "rebirthtrade:block/trade_globe",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "rebirthtrade:block/trade_globe",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "rebirthtrade:block/trade_globe",
+   "y": 270
+  }
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "rebirthtrade:block/opening_bell"
+  },
+  "facing=east": {
+   "model": "rebirthtrade:block/opening_bell",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "rebirthtrade:block/opening_bell",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "rebirthtrade:block/opening_bell",
+   "y": 270
+  }
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "GGG",
+  "RRR"
+ ],
+ "key": {
+  "G": {
+   "item": "minecraft:black_stained_glass_pane"
+  },
+  "R": {
+   "item": "minecraft:redstone"
+  }
+ },
+ "result": {
+  "item": "rebirthtrade:ticker_wall",
+  "count": 3
+ }
+}

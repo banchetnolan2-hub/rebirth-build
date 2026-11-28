@@ -1,0 +1,41 @@
+{
+ "textures": {
+  "cabinet": "rebirthtrade:block/deco/cabinet",
+  "metal": "rebirthtrade:block/deco/metal",
+  "particle": "rebirthtrade:block/deco/cabinet"
+ },
+ "elements": [
+  {
+   "from": [
+    2,
+    0,
+    2
+   ],
+   "to": [
+    14,
+    16,
+    14
+   ],
+   "faces": {
+    "north": {
+     "texture": "#cabinet"
+    },
+    "south": {
+     "texture": "#metal"
+    },
+    "east": {
+     "texture": "#metal"
+    },
+    "west": {
+     "texture": "#metal"
+    },
+    "up": {
+     "texture": "#metal"
+    },
+    "down": {
+     "texture": "#metal"
+    }
+   }
+  }
+ ]
+}

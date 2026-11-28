@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "rebirthtrade:block/price_alarm"
+  },
+  "facing=east": {
+   "model": "rebirthtrade:block/price_alarm",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "rebirthtrade:block/price_alarm",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "rebirthtrade:block/price_alarm",
+   "y": 270
+  }
+ }
+}

@@ -1,0 +1,138 @@
+{
+ "textures": {
+  "dark_metal": "rebirthtrade:block/deco/dark_metal",
+  "dark_wood": "rebirthtrade:block/deco/dark_wood",
+  "gold": "rebirthtrade:block/deco/gold",
+  "particle": "rebirthtrade:block/deco/dark_metal"
+ },
+ "elements": [
+  {
+   "from": [
+    3,
+    0,
+    3
+   ],
+   "to": [
+    13,
+    2,
+    13
+   ],
+   "faces": {
+    "north": {
+     "texture": "#dark_wood"
+    },
+    "south": {
+     "texture": "#dark_wood"
+    },
+    "east": {
+     "texture": "#dark_wood"
+    },
+    "west": {
+     "texture": "#dark_wood"
+    },
+    "up": {
+     "texture": "#dark_wood"
+    },
+    "down": {
+     "texture": "#dark_wood"
+    }
+   }
+  },
+  {
+   "from": [
+    7,
+    2,
+    7
+   ],
+   "to": [
+    9,
+    5,
+    9
+   ],
+   "faces": {
+    "north": {
+     "texture": "#dark_metal"
+    },
+    "south": {
+     "texture": "#dark_metal"
+    },
+    "east": {
+     "texture": "#dark_metal"
+    },
+    "west": {
+     "texture": "#dark_metal"
+    },
+    "up": {
+     "texture": "#dark_metal"
+    },
+    "down": {
+     "texture": "#dark_metal"
+    }
+   }
+  },
+  {
+   "from": [
+    5,
+    5,
+    5
+   ],
+   "to": [
+    11,
+    12,
+    11
+   ],
+   "faces": {
+    "north": {
+     "texture": "#gold"
+    },
+    "south": {
+     "texture": "#gold"
+    },
+    "east": {
+     "texture": "#gold"
+    },
+    "west": {
+     "texture": "#gold"
+    },
+    "up": {
+     "texture": "#gold"
+    },
+    "down": {
+     "texture": "#gold"
+    }
+   }
+  },
+  {
+   "from": [
+    6,
+    12,
+    6
+   ],
+   "to": [
+    10,
+    14,
+    10
+   ],
+   "faces": {
+    "north": {
+     "texture": "#gold"
+    },
+    "south": {
+     "texture": "#gold"
+    },
+    "east": {
+     "texture": "#gold"
+    },
+    "west": {
+     "texture": "#gold"
+    },
+    "up": {
+     "texture": "#gold"
+    },
+    "down": {
+     "texture": "#gold"
+    }
+   }
+  }
+ ]
+}

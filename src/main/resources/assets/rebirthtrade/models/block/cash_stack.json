@@ -1,0 +1,104 @@
+{
+ "textures": {
+  "money": "rebirthtrade:block/deco/money",
+  "particle": "rebirthtrade:block/deco/money"
+ },
+ "elements": [
+  {
+   "from": [
+    3,
+    0,
+    3
+   ],
+   "to": [
+    9,
+    3,
+    8
+   ],
+   "faces": {
+    "north": {
+     "texture": "#money"
+    },
+    "south": {
+     "texture": "#money"
+    },
+    "east": {
+     "texture": "#money"
+    },
+    "west": {
+     "texture": "#money"
+    },
+    "up": {
+     "texture": "#money"
+    },
+    "down": {
+     "texture": "#money"
+    }
+   }
+  },
+  {
+   "from": [
+    8,
+    0,
+    7
+   ],
+   "to": [
+    13,
+    4,
+    12
+   ],
+   "faces": {
+    "north": {
+     "texture": "#money"
+    },
+    "south": {
+     "texture": "#money"
+    },
+    "east": {
+     "texture": "#money"
+    },
+    "west": {
+     "texture": "#money"
+    },
+    "up": {
+     "texture": "#money"
+    },
+    "down": {
+     "texture": "#money"
+    }
+   }
+  },
+  {
+   "from": [
+    4,
+    3,
+    4
+   ],
+   "to": [
+    8,
+    5,
+    7
+   ],
+   "faces": {
+    "north": {
+     "texture": "#money"
+    },
+    "south": {
+     "texture": "#money"
+    },
+    "east": {
+     "texture": "#money"
+    },
+    "west": {
+     "texture": "#money"
+    },
+    "up": {
+     "texture": "#money"
+    },
+    "down": {
+     "texture": "#money"
+    }
+   }
+  }
+ ]
+}

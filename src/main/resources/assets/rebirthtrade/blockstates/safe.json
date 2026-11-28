@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "rebirthtrade:block/safe"
+  },
+  "facing=east": {
+   "model": "rebirthtrade:block/safe",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "rebirthtrade:block/safe",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "rebirthtrade:block/safe",
+   "y": 270
+  }
+ }
+}

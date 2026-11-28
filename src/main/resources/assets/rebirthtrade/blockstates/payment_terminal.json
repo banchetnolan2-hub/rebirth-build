@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "rebirthtrade:block/payment_terminal"
+  },
+  "facing=east": {
+   "model": "rebirthtrade:block/payment_terminal",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "rebirthtrade:block/payment_terminal",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "rebirthtrade:block/payment_terminal",
+   "y": 270
+  }
+ }
+}

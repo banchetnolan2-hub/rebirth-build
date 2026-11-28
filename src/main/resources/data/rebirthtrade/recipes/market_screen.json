@@ -1,0 +1,23 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "GGG",
+  "GRG",
+  "III"
+ ],
+ "key": {
+  "G": {
+   "item": "minecraft:black_stained_glass_pane"
+  },
+  "R": {
+   "item": "minecraft:redstone"
+  },
+  "I": {
+   "item": "minecraft:iron_ingot"
+  }
+ },
+ "result": {
+  "item": "rebirthtrade:market_screen",
+  "count": 4
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "rebirthtrade:block/trader_desk"
+  },
+  "facing=east": {
+   "model": "rebirthtrade:block/trader_desk",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "rebirthtrade:block/trader_desk",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "rebirthtrade:block/trader_desk",
+   "y": 270
+  }
+ }
+}

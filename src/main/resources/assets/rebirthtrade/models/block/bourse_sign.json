@@ -1,0 +1,41 @@
+{
+ "textures": {
+  "black": "rebirthtrade:block/deco/black",
+  "sign": "rebirthtrade:block/deco/sign",
+  "particle": "rebirthtrade:block/deco/black"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    5,
+    14
+   ],
+   "to": [
+    16,
+    11,
+    16
+   ],
+   "faces": {
+    "north": {
+     "texture": "#sign"
+    },
+    "south": {
+     "texture": "#black"
+    },
+    "east": {
+     "texture": "#black"
+    },
+    "west": {
+     "texture": "#black"
+    },
+    "up": {
+     "texture": "#black"
+    },
+    "down": {
+     "texture": "#black"
+    }
+   }
+  }
+ ]
+}

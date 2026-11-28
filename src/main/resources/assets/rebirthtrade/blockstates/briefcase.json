@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "rebirthtrade:block/briefcase"
+  },
+  "facing=east": {
+   "model": "rebirthtrade:block/briefcase",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "rebirthtrade:block/briefcase",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "rebirthtrade:block/briefcase",
+   "y": 270
+  }
+ }
+}

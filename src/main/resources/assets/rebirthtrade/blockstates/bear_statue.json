@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "rebirthtrade:block/bear_statue"
+  },
+  "facing=east": {
+   "model": "rebirthtrade:block/bear_statue",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "rebirthtrade:block/bear_statue",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "rebirthtrade:block/bear_statue",
+   "y": 270
+  }
+ }
+}

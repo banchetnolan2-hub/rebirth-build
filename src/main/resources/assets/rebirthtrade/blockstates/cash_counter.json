@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "rebirthtrade:block/cash_counter"
+  },
+  "facing=east": {
+   "model": "rebirthtrade:block/cash_counter",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "rebirthtrade:block/cash_counter",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "rebirthtrade:block/cash_counter",
+   "y": 270
+  }
+ }
+}

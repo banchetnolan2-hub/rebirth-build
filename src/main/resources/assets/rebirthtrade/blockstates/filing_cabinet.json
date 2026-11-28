@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "rebirthtrade:block/filing_cabinet"
+  },
+  "facing=east": {
+   "model": "rebirthtrade:block/filing_cabinet",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "rebirthtrade:block/filing_cabinet",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "rebirthtrade:block/filing_cabinet",
+   "y": 270
+  }
+ }
+}

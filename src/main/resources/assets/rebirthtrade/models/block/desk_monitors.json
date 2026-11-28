@@ -1,0 +1,171 @@
+{
+ "textures": {
+  "black": "rebirthtrade:block/deco/black",
+  "dark_metal": "rebirthtrade:block/deco/dark_metal",
+  "screen": "rebirthtrade:block/deco/screen",
+  "screen2": "rebirthtrade:block/deco/screen2",
+  "particle": "rebirthtrade:block/deco/black"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    0,
+    7
+   ],
+   "to": [
+    16,
+    1,
+    11
+   ],
+   "faces": {
+    "north": {
+     "texture": "#black"
+    },
+    "south": {
+     "texture": "#black"
+    },
+    "east": {
+     "texture": "#black"
+    },
+    "west": {
+     "texture": "#black"
+    },
+    "up": {
+     "texture": "#black"
+    },
+    "down": {
+     "texture": "#black"
+    }
+   }
+  },
+  {
+   "from": [
+    7,
+    1,
+    9
+   ],
+   "to": [
+    9,
+    4,
+    10
+   ],
+   "faces": {
+    "north": {
+     "texture": "#dark_metal"
+    },
+    "south": {
+     "texture": "#dark_metal"
+    },
+    "east": {
+     "texture": "#dark_metal"
+    },
+    "west": {
+     "texture": "#dark_metal"
+    },
+    "up": {
+     "texture": "#dark_metal"
+    },
+    "down": {
+     "texture": "#dark_metal"
+    }
+   }
+  },
+  {
+   "from": [
+    0,
+    4,
+    8
+   ],
+   "to": [
+    6,
+    11,
+    9
+   ],
+   "faces": {
+    "north": {
+     "texture": "#screen2"
+    },
+    "south": {
+     "texture": "#dark_metal"
+    },
+    "east": {
+     "texture": "#dark_metal"
+    },
+    "west": {
+     "texture": "#dark_metal"
+    },
+    "up": {
+     "texture": "#dark_metal"
+    },
+    "down": {
+     "texture": "#dark_metal"
+    }
+   }
+  },
+  {
+   "from": [
+    5,
+    4,
+    7.5
+   ],
+   "to": [
+    11,
+    11,
+    8.5
+   ],
+   "faces": {
+    "north": {
+     "texture": "#screen"
+    },
+    "south": {
+     "texture": "#dark_metal"
+    },
+    "east": {
+     "texture": "#dark_metal"
+    },
+    "west": {
+     "texture": "#dark_metal"
+    },
+    "up": {
+     "texture": "#dark_metal"
+    },
+    "down": {
+     "texture": "#dark_metal"
+    }
+   }
+  },
+  {
+   "from": [
+    10,
+    4,
+    8
+   ],
+   "to": [
+    16,
+    11,
+    9
+   ],
+   "faces": {
+    "north": {
+     "texture": "#screen2"
+    },
+    "south": {
+     "texture": "#dark_metal"
+    },
+    "east": {
+     "texture": "#dark_metal"
+    },
+    "west": {
+     "texture": "#dark_metal"
+    },
+    "up": {
+     "texture": "#dark_metal"
+    },
+    "down": {
+     "texture": "#dark_metal"
+    }
+   }
+  }
+ ]
+}

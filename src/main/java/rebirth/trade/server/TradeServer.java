@@ -8,6 +8,8 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.FloatTag;
 import net.minecraft.nbt.IntArrayTag;
 import net.minecraft.nbt.ListTag;
+import net.minecraft.nbt.Tag;
+import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.BlockTags;
@@ -55,6 +57,7 @@ public final class TradeServer {
         liquidations(d);
         week(d);
         if (ticks % 40 == 0) for (ServerPlayer p : players()) if (WATCHERS.containsKey(p.getUUID())) send(p);
+        if (ticks % 200 == 20) feed(d);
     }
 
     @SubscribeEvent
@@ -80,6 +83,9 @@ public final class TradeServer {
     }
 
     @SubscribeEvent
+    public static void onLogin(PlayerEvent.PlayerLoggedInEvent e) { feed(data()); }
+
+    @SubscribeEvent
     public static void onLogout(PlayerEvent.PlayerLoggedOutEvent e) { WATCHERS.remove(e.getEntity().getUUID()); }
 
     private static List<ServerPlayer> players() {
@@ -89,15 +95,31 @@ public final class TradeServer {
 
     private static void announce(CompoundTag n) {
         double pct = n.getDouble("pct");
+        var srv = ServerLifecycleHooks.getCurrentServer();
+        if (srv != null) {
+            var lvl = srv.overworld();
+            for (long l : data().alarms) {
+                BlockPos bp = BlockPos.of(l);
+                if (lvl.isLoaded(bp)) {
+                    lvl.playSound(null, bp, net.minecraft.sounds.SoundEvents.BELL_BLOCK, net.minecraft.sounds.SoundSource.BLOCKS, 2f, pct > 0 ? 1.4f : 0.7f);
+                    lvl.sendParticles(pct > 0 ? net.minecraft.core.particles.ParticleTypes.HAPPY_VILLAGER : net.minecraft.core.particles.ParticleTypes.ANGRY_VILLAGER, bp.getX() + 0.5, bp.getY() + 1.1, bp.getZ() + 0.5, 6, 0.3, 0.2, 0.3, 0);
+                }
+            }
+        }
         Logic.notifyAll("big", (pct > 0 ? "▲ " : "▼ ") + n.getString("a") + " " + fmtPct(pct), n.getString("txt"), pct > 0 ? 0x22C55E : 0xEF4444, "$");
     }
 
     // ------------------------------------------------------------------ ouverture / synchro
-    public static void open(ServerPlayer p) {
+    public static void open(ServerPlayer p) { open(p, ""); }
+
+    /** ouvre l'OS de trading ; app = fenetre a mettre devant ("bank", "market"...) */
+    public static void open(ServerPlayer p, String app) {
         WATCHERS.computeIfAbsent(p.getUUID(), k -> new String[]{"MINR", "m"});
         Account a = data().acc(p.getUUID());
         a.name = p.getGameProfile().getName();
-        TNet.to(p, new TNet.Sync("open", state(p)));
+        CompoundTag t = state(p);
+        t.putString("app", app);
+        TNet.to(p, new TNet.Sync("open", t));
     }
 
     public static void send(ServerPlayer p) { TNet.to(p, new TNet.Sync("state", state(p))); }
@@ -186,6 +208,8 @@ public final class TradeServer {
             case "lev_open" -> leverOpen(p, d, ac, a.getString("a"), a.getDouble("v"), a.getInt("l"));
             case "lev_close" -> leverClose(p, d, ac, a.getInt("id"), false);
             case "withdraw" -> withdraw(p, ac, a.getInt("d"), a.getInt("n"));
+            case "shop_buy" -> shopBuy(p, ac, a.getString("id"), a.getInt("n"));
+            case "screen_cfg" -> { saveScreenConfig(p, BlockPos.of(a.getLong("pos")), a.getCompound("cfg")); return; }
             default -> { return; }
         }
         d.setDirty();
@@ -306,6 +330,81 @@ public final class TradeServer {
     private static ServerPlayer player(UUID id) {
         var s = ServerLifecycleHooks.getCurrentServer();
         return s == null ? null : s.getPlayerList().getPlayer(id);
+    }
+
+    // ------------------------------------------------------------------ ecrans geants
+    /** donnees legeres envoyees a tout le monde toutes les 10 s, pour les ecrans geants */
+    static void feed(TradeData d) {
+        List<ServerPlayer> ps = players();
+        if (ps.isEmpty()) return;
+        long now = Market.now();
+        CompoundTag t = new CompoundTag();
+        ListTag as = new ListTag();
+        for (Asset a : d.assets.values()) {
+            CompoundTag x = new CompoundTag();
+            x.putString("id", a.id); x.putString("n", a.name); x.putString("k", a.kind);
+            x.putDouble("p", a.price); x.putDouble("ch", a.change24(now));
+            x.put("sp", closes(a.min, 60));
+            x.put("sh", closes(a.hour, 48));
+            as.add(x);
+        }
+        t.put("assets", as);
+        ListTag n = new ListTag();
+        int i = 0;
+        for (CompoundTag x : d.news) { if (i++ >= 6) break; n.add(x.copy()); }
+        t.put("news", n);
+        t.put("lbWeek", Market.top(d, true, 5));
+        t.putLong("now", now);
+        for (ServerPlayer p : ps) TNet.to(p, new TNet.Sync("feed", t));
+    }
+
+    private static IntArrayTag closes(List<double[]> l, int n) {
+        int from = Math.max(0, l.size() - n);
+        int[] out = new int[l.size() - from];
+        for (int i = from; i < l.size(); i++) out[i - from] = Float.floatToIntBits((float) l.get(i)[4]);
+        return new IntArrayTag(out);
+    }
+
+    private static boolean canEdit(ServerPlayer p, rebirth.trade.block.ScreenBE be) {
+        return be.owner == null || be.owner.equals(p.getUUID()) || p.hasPermissions(2);
+    }
+
+    public static void openScreenConfig(ServerPlayer p, BlockPos pos) {
+        BlockPos m = rebirth.trade.block.ScreenBlock.master(p.level(), pos);
+        if (!(p.level().getBlockEntity(m) instanceof rebirth.trade.block.ScreenBE be)) return;
+        if (!canEdit(p, be)) { err(p, "Écran verrouillé", "Seul celui qui l'a posé (ou l'admin) peut le régler"); return; }
+        int[] sz = rebirth.trade.block.ScreenBlock.size(p.level(), m);
+        CompoundTag t = new CompoundTag();
+        t.putLong("pos", m.asLong()); t.put("cfg", be.cfg.copy()); t.putInt("w", sz[0]); t.putInt("h", sz[1]);
+        ListTag ids = new ListTag();
+        for (String id : data().assets.keySet()) ids.add(net.minecraft.nbt.StringTag.valueOf(id));
+        t.put("ids", ids);
+        TNet.to(p, new TNet.Sync("screencfg", t));
+    }
+
+    static void saveScreenConfig(ServerPlayer p, BlockPos m, CompoundTag cfg) {
+        if (p.distanceToSqr(m.getX() + 0.5, m.getY() + 0.5, m.getZ() + 0.5) > 64 * 64) return;
+        if (!(p.level().getBlockEntity(m) instanceof rebirth.trade.block.ScreenBE be)) return;
+        if (!canEdit(p, be)) return;
+        if (cfg.getList("pages", Tag.TAG_COMPOUND).isEmpty() || cfg.toString().length() > 8000) return;
+        if (be.owner == null) be.owner = p.getUUID();
+        be.setCfg(cfg);
+        ok(p, "Écran géant", "Réglages enregistrés");
+    }
+
+    // ------------------------------------------------------------------ boutique de la Bourse (en RD)
+    static void shopBuy(ServerPlayer p, Account ac, String id, int n) {
+        Integer price = TradeShop.PRICES.get(id);
+        if (price == null || n < 1 || n > 16) return;
+        var item = net.minecraftforge.registries.ForgeRegistries.ITEMS.getValue(new net.minecraft.resources.ResourceLocation(RebirthTrade.MODID, id));
+        if (item == null || item == net.minecraft.world.item.Items.AIR) return;
+        double total = (double) price * n;
+        if (total > ac.cash + 1e-6) { err(p, "Pas assez de RD", "Il te faut " + fmt(total) + " RD"); return; }
+        ac.cash -= total;
+        ItemStack s = new ItemStack(item, n);
+        String name = s.getHoverName().getString();
+        if (!p.getInventory().add(s)) p.drop(s, false);
+        ok(p, "Boutique de la Bourse", n + " × " + name + " (-" + fmt(total) + " RD)");
     }
 
     // ------------------------------------------------------------------ billets

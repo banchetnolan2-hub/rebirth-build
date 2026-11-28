@@ -20,6 +20,8 @@ public class TradeData extends SavedData {
     public long weekKey = -1, nextNews = 0;
     /** palmares de la semaine precedente : {n, v} */
     public ListTag lastWeek = new ListTag();
+    /** alarmes de cours posees (overworld) */
+    public final List<Long> alarms = new ArrayList<>();
 
     public TradeData() {
         Catalog.fill(assets);
@@ -48,6 +50,7 @@ public class TradeData extends SavedData {
         tag.put("ema", ema);
         tag.putLong("week", weekKey); tag.putLong("nextNews", nextNews);
         tag.put("lastWeek", lastWeek);
+        tag.putLongArray("alarms", alarms.stream().mapToLong(Long::longValue).toArray());
         return tag;
     }
 
@@ -64,6 +67,7 @@ public class TradeData extends SavedData {
         for (String k : ema.getAllKeys()) d.activityEma.put(k, ema.getDouble(k));
         d.weekKey = tag.getLong("week"); d.nextNews = tag.getLong("nextNews");
         d.lastWeek = tag.getList("lastWeek", Tag.TAG_COMPOUND);
+        for (long l : tag.getLongArray("alarms")) d.alarms.add(l);
         return d;
     }
 }

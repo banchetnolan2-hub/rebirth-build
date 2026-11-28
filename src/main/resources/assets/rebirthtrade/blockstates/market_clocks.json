@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "rebirthtrade:block/market_clocks"
+  },
+  "facing=east": {
+   "model": "rebirthtrade:block/market_clocks",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "rebirthtrade:block/market_clocks",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "rebirthtrade:block/market_clocks",
+   "y": 270
+  }
+ }
+}

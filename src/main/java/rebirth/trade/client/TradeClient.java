@@ -7,12 +7,18 @@ import rebirth.trade.net.TNet;
 /** Etat de la Bourse cote client (recu du serveur toutes les 2 s pendant que l'OS est ouvert). */
 public final class TradeClient {
     public static CompoundTag state = new CompoundTag();
+    /** donnees des ecrans geants (toutes les 10 s, pour tout le monde) */
+    public static CompoundTag feed = new CompoundTag();
 
     private TradeClient() {}
 
     public static void onSync(String kind, CompoundTag t) {
-        state = t;
-        if (kind.equals("open")) Minecraft.getInstance().setScreen(new TradingScreen());
+        switch (kind) {
+            case "feed" -> feed = t;
+            case "screencfg" -> Minecraft.getInstance().setScreen(new ScreenConfigScreen(t));
+            case "open" -> { state = t; Minecraft.getInstance().setScreen(new TradingScreen(t.getString("app"))); }
+            default -> state = t;
+        }
     }
 
     public static void act(String action, CompoundTag args) { TNet.server(new TNet.Act(action, args)); }

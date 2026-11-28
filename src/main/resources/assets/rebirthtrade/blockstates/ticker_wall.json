@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "rebirthtrade:block/ticker_wall"
+  },
+  "facing=east": {
+   "model": "rebirthtrade:block/ticker_wall",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "rebirthtrade:block/ticker_wall",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "rebirthtrade:block/ticker_wall",
+   "y": 270
+  }
+ }
+}

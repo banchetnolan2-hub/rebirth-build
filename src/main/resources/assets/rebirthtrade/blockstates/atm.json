@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "rebirthtrade:block/atm"
+  },
+  "facing=east": {
+   "model": "rebirthtrade:block/atm",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "rebirthtrade:block/atm",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "rebirthtrade:block/atm",
+   "y": 270
+  }
+ }
+}
