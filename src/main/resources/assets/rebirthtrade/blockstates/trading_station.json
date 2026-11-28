@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "rebirthtrade:block/trading_station"
+    },
+    "facing=east": {
+      "model": "rebirthtrade:block/trading_station",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "rebirthtrade:block/trading_station",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "rebirthtrade:block/trading_station",
+      "y": 270
+    }
+  }
+}
