@@ -56,6 +56,7 @@ public class AppView {
             new App("shop", "Boutique", "◎", 0xFF7C3AED),
             new App("contest", "Concours", "♛", 0xFFF59E0B),
             new App("shop_deco", "Boutique Déco", "⌂", 0xFFB45309),
+            new App("materiaux", "Matériaux", "▦", 0xFF0F766E),
             new App("store", "Store", "⬇", 0xFF2563EB),
             new App("settings", "Réglages", "⚙", 0xFF8E8E93),
     };
@@ -438,6 +439,7 @@ public class AppView {
                 case "shop_nature" -> WildApps.shop(this, g, "nature");
                 case "shop" -> WildApps.shop(this, g, "boutique");
                 case "shop_deco" -> DecoApp.render(this, g);
+                case "materiaux" -> MaterialsApp.render(this, g);
                 case "a_events", "a_players", "a_give", "a_bourse", "a_server", "a_mod", "a_log" -> AdminApps.render(this, g);
                 case "store" -> StoreApp.render(this, g);
                 case "metier" -> JobsApp.render(this, g);

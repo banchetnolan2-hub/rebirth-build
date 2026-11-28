@@ -31,6 +31,7 @@ public final class Actions {
             case "photo_wild" -> Nature.photo(p, a);
             case "music_up" -> MusicServer.upload(p, d, a);
             case "deco_buy" -> Deco.buy(p, d, a);
+            case "mat_buy" -> Materials.buy(p, d, a);
             case "garage_buy" -> Garage.buy(p, d, a);
             case "rep_set" -> Network.repeaterSet(p, a);
             case "agenda_sync", "agenda_add", "agenda_del" -> Agenda.handle(p, action, a);
