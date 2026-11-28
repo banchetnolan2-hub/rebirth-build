@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "hanging=false": {
+      "model": "rebirthplus:block/adventure_lantern"
+    },
+    "hanging=true": {
+      "model": "rebirthplus:block/adventure_lantern_hanging"
+    }
+  }
+}

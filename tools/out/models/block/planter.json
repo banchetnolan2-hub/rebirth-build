@@ -1,0 +1,101 @@
+{
+  "textures": {
+    "w": "rebirthplus:block/wild_wood",
+    "s": "rebirthplus:block/wild_soil",
+    "f1": "minecraft:block/poppy",
+    "f2": "minecraft:block/cornflower",
+    "particle": "rebirthplus:block/wild_wood"
+  },
+  "elements": [
+    {
+      "from": [
+        1,
+        0,
+        4
+      ],
+      "to": [
+        15,
+        7,
+        12
+      ],
+      "faces": {
+        "north": {
+          "texture": "#w"
+        },
+        "south": {
+          "texture": "#w"
+        },
+        "east": {
+          "texture": "#w"
+        },
+        "west": {
+          "texture": "#w"
+        },
+        "up": {
+          "texture": "#w"
+        },
+        "down": {
+          "texture": "#w"
+        }
+      }
+    },
+    {
+      "from": [
+        2,
+        7,
+        5
+      ],
+      "to": [
+        14,
+        7.5,
+        11
+      ],
+      "faces": {
+        "up": {
+          "texture": "#s"
+        }
+      }
+    },
+    {
+      "from": [
+        3,
+        7.5,
+        8
+      ],
+      "to": [
+        7,
+        13.5,
+        8
+      ],
+      "faces": {
+        "north": {
+          "texture": "#f1"
+        },
+        "south": {
+          "texture": "#f1"
+        }
+      }
+    },
+    {
+      "from": [
+        9,
+        7.5,
+        8
+      ],
+      "to": [
+        13,
+        13.5,
+        8
+      ],
+      "faces": {
+        "north": {
+          "texture": "#f2"
+        },
+        "south": {
+          "texture": "#f2"
+        }
+      }
+    }
+  ],
+  "render_type": "minecraft:cutout"
+}

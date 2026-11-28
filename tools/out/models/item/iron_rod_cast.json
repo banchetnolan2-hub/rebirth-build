@@ -1,0 +1,6 @@
+{
+  "parent": "item/fishing_rod",
+  "textures": {
+    "layer0": "rebirthplus:item/iron_rod_cast"
+  }
+}

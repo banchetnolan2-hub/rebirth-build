@@ -1,0 +1,20 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "rebirthplus:block/doghouse",
+      "y": 0
+    },
+    "facing=east": {
+      "model": "rebirthplus:block/doghouse",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "rebirthplus:block/doghouse",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "rebirthplus:block/doghouse",
+      "y": 270
+    }
+  }
+}

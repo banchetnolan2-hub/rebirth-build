@@ -1,0 +1,34 @@
+{
+ "variants": {
+  "facing=north,phone=false": {
+   "model": "rebirthplus:block/phone_tripod"
+  },
+  "facing=north,phone=true": {
+   "model": "rebirthplus:block/phone_tripod_phone"
+  },
+  "facing=east,phone=false": {
+   "model": "rebirthplus:block/phone_tripod",
+   "y": 90
+  },
+  "facing=east,phone=true": {
+   "model": "rebirthplus:block/phone_tripod_phone",
+   "y": 90
+  },
+  "facing=south,phone=false": {
+   "model": "rebirthplus:block/phone_tripod",
+   "y": 180
+  },
+  "facing=south,phone=true": {
+   "model": "rebirthplus:block/phone_tripod_phone",
+   "y": 180
+  },
+  "facing=west,phone=false": {
+   "model": "rebirthplus:block/phone_tripod",
+   "y": 270
+  },
+  "facing=west,phone=true": {
+   "model": "rebirthplus:block/phone_tripod_phone",
+   "y": 270
+  }
+ }
+}

@@ -1,0 +1,6 @@
+{
+  "type": "forge:add_features",
+  "biomes": "#minecraft:is_forest",
+  "features": "rebirthplus:rare_tulipe_noire",
+  "step": "vegetal_decoration"
+}

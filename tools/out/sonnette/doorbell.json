@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "rebirthplus:block/doorbell"
+  },
+  "facing=east": {
+   "model": "rebirthplus:block/doorbell",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "rebirthplus:block/doorbell",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "rebirthplus:block/doorbell",
+   "y": 270
+  }
+ }
+}

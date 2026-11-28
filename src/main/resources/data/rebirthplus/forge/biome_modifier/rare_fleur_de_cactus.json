@@ -1,0 +1,6 @@
+{
+  "type": "forge:add_features",
+  "biomes": "#minecraft:is_badlands",
+  "features": "rebirthplus:rare_fleur_de_cactus",
+  "step": "vegetal_decoration"
+}

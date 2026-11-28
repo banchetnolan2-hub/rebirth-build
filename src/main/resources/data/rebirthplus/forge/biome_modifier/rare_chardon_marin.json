@@ -1,0 +1,6 @@
+{
+  "type": "forge:add_features",
+  "biomes": "#minecraft:is_beach",
+  "features": "rebirthplus:rare_chardon_marin",
+  "step": "vegetal_decoration"
+}

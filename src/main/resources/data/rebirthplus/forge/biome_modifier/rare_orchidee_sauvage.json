@@ -1,0 +1,6 @@
+{
+  "type": "forge:add_features",
+  "biomes": "#minecraft:is_jungle",
+  "features": "rebirthplus:rare_orchidee_sauvage",
+  "step": "vegetal_decoration"
+}

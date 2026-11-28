@@ -1,0 +1,43 @@
+{
+  "textures": {
+    "s": "rebirthplus:block/antenna_steel",
+    "b": "rebirthplus:block/antenna_base",
+    "l": "rebirthplus:block/antenna_light",
+    "d": "rebirthplus:block/antenna_dish",
+    "particle": "rebirthplus:block/antenna_base"
+  },
+  "elements": [
+    {
+      "from": [
+        6.5,
+        14,
+        6.5
+      ],
+      "to": [
+        9.5,
+        17,
+        9.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#l"
+        },
+        "south": {
+          "texture": "#l"
+        },
+        "east": {
+          "texture": "#l"
+        },
+        "west": {
+          "texture": "#l"
+        },
+        "up": {
+          "texture": "#l"
+        },
+        "down": {
+          "texture": "#l"
+        }
+      }
+    }
+  ]
+}

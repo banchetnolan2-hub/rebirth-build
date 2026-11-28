@@ -1,0 +1,6 @@
+{
+  "type": "forge:add_features",
+  "biomes": "#forge:is_desert",
+  "features": "rebirthplus:rare_rose_des_sables",
+  "step": "vegetal_decoration"
+}

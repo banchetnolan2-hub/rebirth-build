@@ -1,0 +1,6 @@
+{
+  "type": "forge:add_features",
+  "biomes": "#forge:is_plains",
+  "features": "rebirthplus:rare_coquelicot_dore",
+  "step": "vegetal_decoration"
+}

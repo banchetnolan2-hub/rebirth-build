@@ -1,0 +1,6 @@
+{
+  "type": "forge:add_features",
+  "biomes": "#forge:is_snowy",
+  "features": "rebirthplus:rare_lys_des_neiges",
+  "step": "vegetal_decoration"
+}

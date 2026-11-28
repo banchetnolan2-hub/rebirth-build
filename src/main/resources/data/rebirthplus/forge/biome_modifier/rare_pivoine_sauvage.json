@@ -1,0 +1,6 @@
+{
+  "type": "forge:add_features",
+  "biomes": "#forge:is_plains",
+  "features": "rebirthplus:rare_pivoine_sauvage",
+  "step": "vegetal_decoration"
+}

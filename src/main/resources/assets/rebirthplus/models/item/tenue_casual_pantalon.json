@@ -1,0 +1,7 @@
+{
+ "parent": "minecraft:item/generated",
+ "textures": {
+  "layer0": "rebirthplus:item/tenue_casual_pantalon",
+  "layer1": "rebirthplus:item/tenue_casual_pantalon_overlay"
+ }
+}

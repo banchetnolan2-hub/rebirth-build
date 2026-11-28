@@ -1,0 +1,7 @@
+{
+  "parent": "item/generated",
+  "textures": {
+    "layer0": "rebirthplus:item/phone",
+    "layer1": "rebirthplus:item/phone_shell"
+  }
+}

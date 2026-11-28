@@ -1,0 +1,7 @@
+{
+ "parent": "minecraft:item/generated",
+ "textures": {
+  "layer0": "rebirthplus:item/tenue_sport_veste",
+  "layer1": "rebirthplus:item/tenue_sport_veste_overlay"
+ }
+}

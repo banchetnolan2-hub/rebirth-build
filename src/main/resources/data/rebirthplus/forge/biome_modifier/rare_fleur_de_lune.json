@@ -1,0 +1,6 @@
+{
+  "type": "forge:add_features",
+  "biomes": "#minecraft:is_forest",
+  "features": "rebirthplus:rare_fleur_de_lune",
+  "step": "vegetal_decoration"
+}

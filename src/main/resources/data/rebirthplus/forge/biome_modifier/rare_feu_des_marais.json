@@ -1,0 +1,6 @@
+{
+  "type": "forge:add_features",
+  "biomes": "#forge:is_swamp",
+  "features": "rebirthplus:rare_feu_des_marais",
+  "step": "vegetal_decoration"
+}

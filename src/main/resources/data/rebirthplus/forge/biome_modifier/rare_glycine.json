@@ -1,0 +1,6 @@
+{
+  "type": "forge:add_features",
+  "biomes": "#forge:is_swamp",
+  "features": "rebirthplus:rare_glycine",
+  "step": "vegetal_decoration"
+}

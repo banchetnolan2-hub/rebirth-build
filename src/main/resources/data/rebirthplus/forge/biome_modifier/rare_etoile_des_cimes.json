@@ -1,0 +1,6 @@
+{
+  "type": "forge:add_features",
+  "biomes": "#minecraft:is_mountain",
+  "features": "rebirthplus:rare_etoile_des_cimes",
+  "step": "vegetal_decoration"
+}

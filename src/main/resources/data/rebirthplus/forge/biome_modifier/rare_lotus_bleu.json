@@ -1,0 +1,6 @@
+{
+  "type": "forge:add_features",
+  "biomes": "#minecraft:is_river",
+  "features": "rebirthplus:rare_lotus_bleu",
+  "step": "vegetal_decoration"
+}
