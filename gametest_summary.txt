@@ -1,0 +1,5 @@
+java.net.SocketTimeoutException: Read timed out
+java.net.SocketTimeoutException: Read timed out
+FAILURE: Build failed with an exception.
+Execution failed for task ':downloadAssets'.
+  Some assets failed to download or validate, try running the task again.
