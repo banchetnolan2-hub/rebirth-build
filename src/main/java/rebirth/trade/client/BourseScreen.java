@@ -41,6 +41,9 @@ public class BourseScreen extends Screen {
     private final long opened = System.currentTimeMillis();
     private final List<Hit> hits = new ArrayList<>();
     private int mx, my;
+    /** v2 : l'appli est dessinee sur un canevas d'au moins 600 x 340, reduit si l'ecran est plus petit */
+    private float k = 1;
+    private int W, H;
 
     private record Hit(int x, int y, int w, int h, Runnable r) {}
 
@@ -61,7 +64,7 @@ public class BourseScreen extends Screen {
         amount.setHint(Component.literal("Montant…"));
         amount.setFilter(s -> s.isEmpty() || s.matches("[0-9]{0,9}([.,][0-9]{0,2})?"));
         amount.setVisible(false);
-        addRenderableWidget(amount);
+        addWidget(amount);
         TradeClient.act("open");
     }
 
@@ -199,13 +202,21 @@ public class BourseScreen extends Screen {
     // ------------------------------------------------------------------ rendu
     @Override
     public void render(GuiGraphics g, int mouseX, int mouseY, float pt) {
-        mx = mouseX; my = mouseY;
+        k = Math.min(1f, Math.min(width / 600f, height / 340f));
+        W = Math.round(width / k); H = Math.round(height / k);
+        mx = Math.round(mouseX / k); my = Math.round(mouseY / k);
+        g.pose().pushPose();
+        g.pose().scale(k, k, 1);
+        try { draw(g, pt); } finally { g.pose().popPose(); }
+    }
+
+    private void draw(GuiGraphics g, float pt) {
         hits.clear();
         amount.setVisible(false);
-        g.fill(0, 0, width, height, BG);
+        g.fill(0, 0, W, H, BG);
         // barre du haut
-        g.fill(0, 0, width, 30, CARD);
-        g.fill(0, 30, width, 31, LINE);
+        g.fill(0, 0, W, 30, CARD);
+        g.fill(0, 30, W, 31, LINE);
         round(g, 10, 7, 16, 16, 5, ACC);
         g.drawString(font, "$", 15, 11, 0xFFFFFFFF, false);
         g.drawString(font, "Bourse", 32, 11, TXT, false);
@@ -223,11 +234,11 @@ public class BourseScreen extends Screen {
         }
         String bal = fmt(me().getDouble("cash")) + " RD";
         int bw = font.width(bal) + 16;
-        round(g, width - bw - 34, 6, bw, 18, 9, 0xFFF3F4F6);
-        g.drawString(font, bal, width - bw - 26, 11, TXT, false);
-        button(g, width - 26, 6, 18, 18, "✕", 0xFFF3F4F6, DIM, this::onClose);
+        round(g, W - bw - 34, 6, bw, 18, 9, 0xFFF3F4F6);
+        g.drawString(font, bal, W - bw - 26, 11, TXT, false);
+        button(g, W - 26, 6, 18, 18, "✕", 0xFFF3F4F6, DIM, this::onClose);
 
-        if (st().isEmpty()) { text(g, "Connexion à la Bourse…", width / 2 - 50, height / 2, DIM, 1f); super.render(g, mouseX, mouseY, pt); return; }
+        if (st().isEmpty()) { text(g, "Connexion à la Bourse…", W / 2 - 50, H / 2, DIM, 1f); return; }
         int top = 40;
         switch (tab) {
             case "market" -> { if (detail.isEmpty()) market(g, top); else detail(g, top); }
@@ -237,29 +248,29 @@ public class BourseScreen extends Screen {
             default -> {}
         }
         float intro = Math.min(1, (System.currentTimeMillis() - opened) / 250f);
-        if (intro < 1) g.fill(0, 0, width, height, ((int) ((1 - intro) * 255) << 24) | 0xF2F4F8);
-        super.render(g, mouseX, mouseY, pt);
+        if (amount.isVisible()) amount.render(g, mx, my, pt);
+        if (intro < 1) g.fill(0, 0, W, H, ((int) ((1 - intro) * 255) << 24) | 0xF2F4F8);
     }
 
     // ------------------------------------------------------------------ Marche (accueil)
     private void market(GuiGraphics g, int top) {
-        int pad = 12, newsW = Math.max(150, (width - pad * 3) / 4), mainW = width - pad * 3 - newsW;
+        int pad = 12, newsW = Math.max(140, Math.min(220, (W - pad * 3) / 4)), mainW = W - pad * 3 - newsW;
         int x = pad, y = top;
         // carte patrimoine
         card(g, x, y, mainW, 58);
-        text(g, "Ton patrimoine", x + 14, y + 10, DIM, 0.9f);
+        text(g, "Ton patrimoine", x + 14, y + 9, DIM, 0.85f);
         String worth = fmt(me().getDouble("worth")) + " RD";
-        text(g, worth, x + 14, y + 22, TXT, 2.0f);
+        text(g, worth, x + 14, y + 20, TXT, 1.7f);
         double day = dayGain();
-        String ds = (day >= 0 ? "+" : "") + fmt(day) + " RD aujourd'hui";
-        text(g, ds, x + 16 + tw(worth, 2f), y + 30, day >= 0 ? GREEN : RED, 0.9f);
+        text(g, (day >= 0 ? "▲ +" : "▼ ") + fmt(day) + " RD aujourd'hui", x + 14, y + 40, day >= 0 ? GREEN : RED, 0.8f);
         String cash = "Disponible : " + fmt(me().getDouble("cash")) + " RD";
-        text(g, cash, x + mainW - tw(cash, 0.8f) - 14, y + 12, DIM, 0.8f);
-        String wk = "Cette semaine : " + (me().getDouble("week") >= 0 ? "+" : "") + fmt(me().getDouble("week")) + " RD";
-        text(g, wk, x + mainW - tw(wk, 0.8f) - 14, y + 24, me().getDouble("week") >= 0 ? GREEN : RED, 0.8f);
+        text(g, cash, x + mainW - tw(cash, 0.75f) - 14, y + 12, DIM, 0.75f);
+        double wkv = me().getDouble("week");
+        String wk = "Semaine : " + (wkv >= 0 ? "+" : "") + fmt(wkv) + " RD";
+        text(g, wk, x + mainW - tw(wk, 0.75f) - 14, y + 24, wkv >= 0 ? GREEN : RED, 0.75f);
         // les 8 valeurs en cartes
         List<CompoundTag> as = assets();
-        int cols = 4, gap = 8, cw = (mainW - gap * (cols - 1)) / cols, chh = Math.max(64, Math.min(92, (height - y - 70 - gap) / 2 - gap));
+        int cols = 4, gap = 8, cw = (mainW - gap * (cols - 1)) / cols, chh = Math.max(64, Math.min(92, (H - y - 70 - gap) / 2 - gap));
         int gy = y + 58 + 10;
         text(g, "Marché", x + 2, gy, TXT, 1.1f);
         text(g, "Clique sur une valeur pour acheter ou vendre", x + 50, gy + 2, FAINT, 0.75f);
@@ -282,19 +293,19 @@ public class BourseScreen extends Screen {
             int lx = cx + 10, lw = cw - 20, ly = cy + 66, lh = chh - 72;
             if (lh > 6) line(g, sp, lx, ly, lw, lh, a.getDouble("ch") >= 0 ? GREEN : RED, true);
             CompoundTag h = hold(a.getString("id"));
-            if (h != null) text(g, "✔ possédé", cx + cw - tw("✔ possédé", 0.7f) - 10, cy + 40, ACC, 0.7f);
+            if (h != null) { round(g, cx + cw - 16, cy + 8, 8, 8, 4, ACC); }
             String id = a.getString("id");
             hit(cx, cy, cw, chh, () -> openDetail(id));
         }
         // actualites
         int nx = pad * 2 + mainW;
-        card(g, nx, top, newsW, height - top - pad);
+        card(g, nx, top, newsW, H - top - pad);
         text(g, "Actualités", nx + 12, top + 10, TXT, 1.1f);
         int ny = top + 26;
         long now = st().getLong("now");
         for (Tag t : st().getList("news", Tag.TAG_COMPOUND)) {
             CompoundTag n = (CompoundTag) t;
-            if (ny > height - pad - 30) break;
+            if (ny > H - pad - 30) break;
             double p = n.getDouble("pct");
             round(g, nx + 12, ny, 3, 24, 1, p >= 0 ? GREEN : RED);
             text(g, n.getString("a") + "  " + pct(p) + "  •  " + ago(now - n.getLong("t")), nx + 20, ny, p >= 0 ? GREEN : RED, 0.7f);
@@ -324,11 +335,11 @@ public class BourseScreen extends Screen {
     private void detail(GuiGraphics g, int top) {
         CompoundTag a = asset(detail);
         if (a == null) { detail = ""; return; }
-        int pad = 12, sideW = Math.max(170, width / 3), mainW = width - pad * 3 - sideW;
+        int pad = 12, sideW = Math.max(170, W / 3), mainW = W - pad * 3 - sideW;
         int x = pad, y = top;
         button(g, x, y, 70, 16, "‹ Marché", CARD, DIM, () -> { detail = ""; click(); });
         y += 22;
-        card(g, x, y, mainW, height - y - pad);
+        card(g, x, y, mainW, H - y - pad);
         text(g, a.getString("n"), x + 14, y + 10, DIM, 0.9f);
         text(g, a.getString("id") + "  —  " + a.getString("s"), x + 14, y + 22, FAINT, 0.75f);
         text(g, fmt(a.getDouble("p")) + " RD", x + 14, y + 34, TXT, 2.2f);
@@ -351,7 +362,7 @@ public class BourseScreen extends Screen {
         }
         // graphique (cours de cloture)
         CompoundTag ch = st().getCompound("chart");
-        int gx = x + 14, gyy = y + 64, gw = mainW - 28, gh = height - gyy - pad - 14;
+        int gx = x + 14, gyy = y + 64, gw = mainW - 28, gh = H - gyy - pad - 14;
         if (ch.getString("id").equals(detail) && ch.getString("tf").equals(tf)) {
             ListTag cs = ch.getList("c", Tag.TAG_LIST);
             float[] v = new float[cs.size()];
@@ -368,7 +379,7 @@ public class BourseScreen extends Screen {
 
         // panneau d'achat / vente
         int sx = pad * 2 + mainW, sy = top;
-        card(g, sx, sy, sideW, height - sy - pad);
+        card(g, sx, sy, sideW, H - sy - pad);
         int yy = sy + 12;
         text(g, "Ce que tu possèdes", sx + 14, yy, DIM, 0.85f);
         CompoundTag h = hold(detail);
@@ -412,7 +423,7 @@ public class BourseScreen extends Screen {
         for (Tag t : st().getList("news", Tag.TAG_COMPOUND)) {
             CompoundTag n = (CompoundTag) t;
             if (!n.getString("a").equals(detail)) continue;
-            if (yy > height - pad - 20) break;
+            if (yy > H - pad - 20) break;
             double p = n.getDouble("pct");
             text(g, pct(p) + "  •  " + ago(now - n.getLong("t")), sx + 14, yy, p >= 0 ? GREEN : RED, 0.7f);
             List<String> lines = wrap(n.getString("txt"), sideW - 30, 0.72f);
@@ -433,7 +444,7 @@ public class BourseScreen extends Screen {
 
     // ------------------------------------------------------------------ Portefeuille (banque + mes actions)
     private void wallet(GuiGraphics g, int top) {
-        int pad = 12, colW = (width - pad * 3) / 2;
+        int pad = 12, colW = (W - pad * 3) / 2;
         int x = pad, y = top;
         card(g, x, y, colW, 132);
         text(g, "Compte de Bourse", x + 14, y + 10, DIM, 0.9f);
@@ -470,7 +481,7 @@ public class BourseScreen extends Screen {
         }
         // resume
         int ry = y + 140;
-        card(g, x, ry, colW, height - ry - pad);
+        card(g, x, ry, colW, H - ry - pad);
         text(g, "Résumé", x + 14, ry + 10, DIM, 0.9f);
         String[][] rows = {
                 {"Patrimoine total", fmt(me().getDouble("worth")) + " RD"},
@@ -484,7 +495,7 @@ public class BourseScreen extends Screen {
         }
         // mes actions
         int x2 = pad * 2 + colW;
-        card(g, x2, y, colW, height - y - pad);
+        card(g, x2, y, colW, H - y - pad);
         text(g, "Mes actions", x2 + 14, y + 10, TXT, 1.1f);
         ListTag hs = me().getList("hold", Tag.TAG_COMPOUND);
         if (hs.isEmpty()) text(g, bankOnly ? "Tu n'as pas encore d'actions." : "Tu n'as pas encore d'actions : va dans Marché.", x2 + 14, y + 30, FAINT, 0.85f);
@@ -492,7 +503,7 @@ public class BourseScreen extends Screen {
         for (Tag t : hs) {
             CompoundTag h = (CompoundTag) t;
             CompoundTag a = asset(h.getString("a"));
-            if (a == null || yy > height - pad - 30) continue;
+            if (a == null || yy > H - pad - 30) continue;
             double val = h.getDouble("q") * a.getDouble("p"), pnl = val - h.getDouble("c");
             boolean hv = !bankOnly && hover(x2 + 8, yy - 3, colW - 16, 26);
             if (hv) round(g, x2 + 8, yy - 3, colW - 16, 26, 6, 0xFFF5F6FA);
@@ -512,13 +523,13 @@ public class BourseScreen extends Screen {
 
     // ------------------------------------------------------------------ Classement
     private void ranking(GuiGraphics g, int top) {
-        int pad = 12, colW = (width - pad * 3) / 2;
+        int pad = 12, colW = (W - pad * 3) / 2;
         board(g, pad, top, colW, "Meilleurs traders de la semaine", st().getList("lbWeek", Tag.TAG_COMPOUND), true);
         board(g, pad * 2 + colW, top, colW, "Plus gros patrimoines", st().getList("lbWorth", Tag.TAG_COMPOUND), false);
     }
 
     private void board(GuiGraphics g, int x, int y, int w, String title, ListTag l, boolean gain) {
-        card(g, x, y, w, height - y - 12);
+        card(g, x, y, w, H - y - 12);
         text(g, title, x + 14, y + 10, TXT, 1.1f);
         if (gain) text(g, "Le 1er du lundi gagne le titre « Loup de la Bourse »", x + 14, y + 22, FAINT, 0.7f);
         String meName = Minecraft.getInstance().player == null ? "" : Minecraft.getInstance().player.getGameProfile().getName();
@@ -526,7 +537,7 @@ public class BourseScreen extends Screen {
         for (int i = 0; i < l.size(); i++) {
             CompoundTag e = l.getCompound(i);
             int yy = y + 36 + i * 22;
-            if (yy > height - 40) break;
+            if (yy > H - 40) break;
             boolean mine = e.getString("n").equals(meName);
             if (mine) round(g, x + 8, yy - 4, w - 16, 20, 6, ACC_BG);
             round(g, x + 14, yy - 1, 14, 14, 7, i < 3 ? medal[i] : 0xFFF3F4F6);
@@ -545,14 +556,14 @@ public class BourseScreen extends Screen {
         int pad = 12;
         text(g, "Boutique de la Bourse", pad + 2, top, TXT, 1.1f);
         text(g, "Déco et accessoires, payés en RD", pad + 2, top + 12, FAINT, 0.75f);
-        int cols = Math.max(3, (width - pad * 2) / 120), gap = 8, cw = (width - pad * 2 - gap * (cols - 1)) / cols, chh = 46;
+        int cols = Math.max(3, (W - pad * 2) / 120), gap = 8, cw = (W - pad * 2 - gap * (cols - 1)) / cols, chh = 46;
         int i = 0;
         for (var e : TradeShop.PRICES.entrySet()) {
             var item = ForgeRegistries.ITEMS.getValue(new ResourceLocation(RebirthTrade.MODID, e.getKey()));
             if (item == null) continue;
             int cx = pad + (i % cols) * (cw + gap), cy = top + 28 + (i / cols) * (chh + gap) - scroll;
             i++;
-            if (cy < top + 20 || cy + chh > height - 6) continue;
+            if (cy < top + 20 || cy + chh > H - 6) continue;
             card(g, cx, cy, cw, chh);
             ItemStack s = new ItemStack(item);
             g.renderItem(s, cx + 10, cy + 15);
@@ -590,14 +601,15 @@ public class BourseScreen extends Screen {
 
     // ------------------------------------------------------------------ entrees
     @Override
-    public boolean mouseClicked(double x, double y, int b) {
+    public boolean mouseClicked(double rx, double ry, int b) {
+        double x = rx / k, y = ry / k;
         if (amount.isVisible() && amount.mouseClicked(x, y, b)) { setFocused(amount); return true; }
         amount.setFocused(false);
         if (b == 0) for (int i = hits.size() - 1; i >= 0; i--) {
             Hit h = hits.get(i);
             if (x >= h.x && y >= h.y && x < h.x + h.w && y < h.y + h.h) { h.r.run(); return true; }
         }
-        return super.mouseClicked(x, y, b);
+        return false;
     }
 
     @Override
