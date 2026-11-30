@@ -1,0 +1,47 @@
+name: probe
+on:
+  push:
+    branches: [ probe ]
+permissions:
+  contents: write
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '17' }
+      - name: dl
+        shell: bash
+        run: |
+          mkdir -p /tmp/out /tmp/j && cd /tmp/j
+          python3 - <<'PY'
+          import json,urllib.request,urllib.parse
+          want={'watermedia':'2.1.37','waterframes':'2.1.22','simple-voice-chat':'2.6.22'}
+          for slug,ver in want.items():
+              q=urllib.parse.urlencode({'loaders':'["forge"]','game_versions':'["1.20.1"]'})
+              vs=json.load(urllib.request.urlopen(urllib.request.Request(f'https://api.modrinth.com/v2/project/{slug}/version?{q}',headers={'User-Agent':'probe'})))
+              pick=None
+              for v in vs:
+                  if ver in v['version_number']: pick=v;break
+              if not pick: pick=vs[0]
+              f=pick['files'][0]
+              print(slug,pick['version_number'],f['filename'])
+              urllib.request.urlretrieve(f['url'],slug+'.jar')
+          PY
+          for j in *.jar; do unzip -l $j | awk '{print $4}' | grep '\.class$' > /tmp/out/$j.classes.txt; done
+          wget -q https://maven.maxhenkel.de/repository/public/de/maxhenkel/voicechat/voicechat-api/2.5.0/voicechat-api-2.5.0.jar -O vcapi.jar || true
+          unzip -l vcapi.jar | awk '{print $4}' | grep '\.class$' > /tmp/out/vcapi.classes.txt || true
+          for j in watermedia waterframes; do
+            mkdir -p x_$j && cd x_$j && unzip -q -o ../$j.jar && cd ..
+          done
+          cd x_watermedia
+          for c in $(grep -iE 'player|api/' /tmp/out/watermedia.jar.classes.txt | grep -v '\$' | sed 's/\.class$//' | head -120); do echo "=== $c"; javap -p -cp . $c 2>&1 | head -80; done > /tmp/out/watermedia_javap.txt
+          cd ../x_waterframes
+          for c in $(grep -iE 'blockentity|block/entity|tile|data|DisplayData|Frame' /tmp/out/waterframes.jar.classes.txt | grep -v '\$' | sed 's/\.class$//' | head -80); do echo "=== $c"; javap -p -cp . $c 2>&1 | head -100; done > /tmp/out/waterframes_javap.txt
+          cd ..; mkdir -p x_vc && cd x_vc && unzip -q -o ../vcapi.jar 2>/dev/null; for c in de/maxhenkel/voicechat/api/VoicechatServerApi de/maxhenkel/voicechat/api/Group de/maxhenkel/voicechat/api/Group\$Builder de/maxhenkel/voicechat/api/VoicechatPlugin de/maxhenkel/voicechat/api/VoicechatConnection de/maxhenkel/voicechat/api/events/EventRegistration de/maxhenkel/voicechat/api/VoicechatApi; do echo "=== $c"; javap -p -cp . "$c" 2>&1|head -60; done > /tmp/out/vc_javap.txt
+          ls -la /tmp/j > /tmp/out/files.txt
+      - name: pub
+        shell: bash
+        run: |
+          cd /tmp/out && git init -q -b probe-output && git config user.name a && git config user.email a@a
+          git add -A && git commit -q -m out && git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${GITHUB_REPOSITORY}.git" probe-output
