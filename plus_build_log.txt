@@ -1,0 +1,129 @@
+Downloading https://services.gradle.org/distributions/gradle-8.8-bin.zip
+.............10%.............20%.............30%.............40%.............50%.............60%..............70%.............80%.............90%.............100%
+
+Welcome to Gradle 8.8!
+
+Here are the highlights of this release:
+ - Running Gradle on Java 22
+ - Configurable Gradle daemon JVM
+ - Improved IDE performance for large projects
+
+For more details see https://docs.gradle.org/8.8/release-notes.html
+
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.8/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+
+> Configure project :
+Java: 17.0.21.1, JVM: 17.0.21.1+2 (Eclipse Adoptium), Arch: amd64
+
+> Task :compileJava
+Setting up MCP environment
+Initializing steps
+Executing steps
+ > Running 'downloadManifest'
+ > Running 'downloadJson'
+ > Running 'downloadClient'
+ > Running 'downloadServer'
+ > Running 'extractServer'
+ > Running 'downloadClientMappings'
+ > Running 'mergeMappings'
+ > Running 'stripClient'
+ > Running 'stripServer'
+ > Running 'merge'
+ > Running 'listLibraries'
+ > Running 'rename'
+Stopping at requested step: /home/runner/.gradle/caches/forge_gradle/mcp_repo/de/oceanlabs/mcp/mcp_config/1.20.1-20230612.114412/joined/rename/output.jar
+[16:04:01] [main/INFO]: Writing debug log file accesstransform.log
+[16:04:01] [main/INFO]: Access Transformer processor running version 8.2.14
+[16:04:01] [main/INFO]: Command line arguments [--inJar, /home/runner/.gradle/caches/forge_gradle/minecraft_user_repo/net/minecraftforge/forge/1.20.1-47.4.28/forge-1.20.1-47.4.28-injected.jar, --outJar, /home/runner/.gradle/caches/forge_gradle/minecraft_user_repo/net/minecraftforge/forge/1.20.1-47.4.28_mapped_official_1.20.1/forge-1.20.1-47.4.28_mapped_official_1.20.1.jar, --logFile, accesstransform.log, --atFile, /tmp/plus/build/_atJar_4/parent_at.cfg]
+[16:04:01] [main/INFO]: Reading from /home/runner/.gradle/caches/forge_gradle/minecraft_user_repo/net/minecraftforge/forge/1.20.1-47.4.28/forge-1.20.1-47.4.28-injected.jar
+[16:04:01] [main/INFO]: Writing to /home/runner/.gradle/caches/forge_gradle/minecraft_user_repo/net/minecraftforge/forge/1.20.1-47.4.28_mapped_official_1.20.1/forge-1.20.1-47.4.28_mapped_official_1.20.1.jar
+[16:04:01] [main/INFO]: Transformer file /tmp/plus/build/_atJar_4/parent_at.cfg
+[16:04:01] [main/WARN]: Found existing output jar /home/runner/.gradle/caches/forge_gradle/minecraft_user_repo/net/minecraftforge/forge/1.20.1-47.4.28_mapped_official_1.20.1/forge-1.20.1-47.4.28_mapped_official_1.20.1.jar, overwriting
+[16:04:04] [main/INFO]: JAR transformation complete /home/runner/.gradle/caches/forge_gradle/minecraft_user_repo/net/minecraftforge/forge/1.20.1-47.4.28_mapped_official_1.20.1/forge-1.20.1-47.4.28_mapped_official_1.20.1.jar
+Creating SRG -> MCP TSRG
+/tmp/plus/src/main/java/rebirth/plus/RebirthPlus.java:217: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+    public static ResourceLocation rl(String path) { return new ResourceLocation(MODID, path); }
+                                                            ^
+/tmp/plus/src/main/java/rebirth/plus/RebirthPlus.java:220: warning: [removal] get() in FMLJavaModLoadingContext has been deprecated and marked for removal
+        IEventBus bus = FMLJavaModLoadingContext.get().getModEventBus();
+                                                ^
+/tmp/plus/src/main/java/rebirth/plus/net/Net.java:24: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+            new ResourceLocation(RebirthPlus.MODID, "main"), () -> VERSION, VERSION::equals, VERSION::equals);
+            ^
+/tmp/plus/src/main/java/rebirth/plus/wild/Tisanes.java:100: warning: [removal] ResourceLocation(String) in ResourceLocation has been deprecated and marked for removal
+            MobEffect e = BuiltInRegistries.MOB_EFFECT.get(new net.minecraft.resources.ResourceLocation(k));
+                                                           ^
+/tmp/plus/src/main/java/rebirth/plus/server/Shops.java:31: warning: [removal] ResourceLocation(String) in ResourceLocation has been deprecated and marked for removal
+        if (o.kind().equals("item") && !BuiltInRegistries.ITEM.containsKey(new ResourceLocation(o.ref()))) return;
+                                                                           ^
+/tmp/plus/src/main/java/rebirth/plus/server/Shops.java:39: warning: [removal] ResourceLocation(String) in ResourceLocation has been deprecated and marked for removal
+                var item = BuiltInRegistries.ITEM.getOptional(new ResourceLocation(o.ref())).orElse(null);
+                                                              ^
+/tmp/plus/src/main/java/rebirth/plus/server/Goals.java:283: warning: [removal] ResourceLocation(String) in ResourceLocation has been deprecated and marked for removal
+            var it = net.minecraftforge.registries.ForgeRegistries.ITEMS.getValue(new net.minecraft.resources.ResourceLocation(id));
+                                                                                  ^
+/tmp/plus/src/main/java/rebirth/plus/server/Contests.java:225: warning: [removal] ResourceLocation(String) in ResourceLocation has been deprecated and marked for removal
+                    var lvl = Logic.server().getLevel(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.DIMENSION, new net.minecraft.resources.ResourceLocation(o.getString("d"))));
+                                                                                                                                                     ^
+/tmp/plus/src/main/java/rebirth/plus/server/AdminServer.java:103: warning: [removal] ResourceLocation(String) in ResourceLocation has been deprecated and marked for removal
+                var item = BuiltInRegistries.ITEM.getOptional(new net.minecraft.resources.ResourceLocation(id)).orElse(null);
+                                                              ^
+/tmp/plus/src/main/java/rebirth/plus/server/Network.java:329: warning: [removal] ResourceLocation(String) in ResourceLocation has been deprecated and marked for removal
+                var lvl = Logic.server().getLevel(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.DIMENSION, new net.minecraft.resources.ResourceLocation(c.getString("d"))));
+                                                                                                                                                 ^
+/tmp/plus/src/main/java/rebirth/plus/server/ev/Ev.java:106: warning: [removal] ResourceLocation(String) in ResourceLocation has been deprecated and marked for removal
+        SoundEvent e = SoundEvent.createVariableRangeEvent(new ResourceLocation(id));
+                                                           ^
+/tmp/plus/src/main/java/rebirth/plus/client/ClientStyle.java:60: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+                        ResourceLocation u = new ResourceLocation("minecraft", "uniform");
+                                             ^
+/tmp/plus/src/main/java/rebirth/plus/client/apps/WildApps.java:348: warning: [removal] ResourceLocation(String) in ResourceLocation has been deprecated and marked for removal
+                    var et = BuiltInRegistries.ENTITY_TYPE.get(new ResourceLocation(type));
+                                                               ^
+/tmp/plus/src/main/java/rebirth/plus/client/apps/WildApps.java:364: warning: [removal] ResourceLocation(String) in ResourceLocation has been deprecated and marked for removal
+                    var item = BuiltInRegistries.ITEM.get(new ResourceLocation(l.get(i)));
+                                                          ^
+/tmp/plus/src/main/java/rebirth/plus/client/apps/WildApps.java:399: warning: [removal] ResourceLocation(String) in ResourceLocation has been deprecated and marked for removal
+                    var et = BuiltInRegistries.ENTITY_TYPE.getOptional(new ResourceLocation(sotd));
+                                                                       ^
+/tmp/plus/src/main/java/rebirth/plus/client/apps/WildApps.java:453: warning: [removal] ResourceLocation(String) in ResourceLocation has been deprecated and marked for removal
+            if (o.kind().equals("item") && !BuiltInRegistries.ITEM.containsKey(new ResourceLocation(o.ref()))) continue;
+                                                                               ^
+/tmp/plus/src/main/java/rebirth/plus/client/apps/WildApps.java:465: warning: [removal] ResourceLocation(String) in ResourceLocation has been deprecated and marked for removal
+                default -> g.renderItem(new ItemStack(BuiltInRegistries.ITEM.get(new ResourceLocation(o.ref())), o.count()), x + 7, yy + 7);
+                                                                                 ^
+/tmp/plus/src/main/java/rebirth/plus/client/PetClient.java:105: warning: [removal] ResourceLocation(String) in ResourceLocation has been deprecated and marked for removal
+            var t = net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.get(new net.minecraft.resources.ResourceLocation(id));
+                                                                                    ^
+/tmp/plus/src/main/java/rebirth/plus/client/VisioClient.java:47: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+    private static final ResourceLocation LIVE_RL = new ResourceLocation(RebirthPlus.MODID, "dynamic/live");
+                                                    ^
+/tmp/plus/src/main/java/rebirth/plus/client/WildClient.java:39: warning: [removal] ResourceLocation(String) in ResourceLocation has been deprecated and marked for removal
+                    ItemProperties.register(rod, new ResourceLocation("cast"), (s, l, ent, seed) -> {
+                                                 ^
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+20 warnings
+
+> Task :processResources
+> Task :classes
+> Task :jar
+> Task :downloadMcpConfig
+> Task :extractSrg
+> Task :createMcpToSrg
+> Task :reobfJar
+> Task :jarJar
+> Task :reobfJarJar
+> Task :assemble
+> Task :compileTestJava NO-SOURCE
+> Task :processTestResources NO-SOURCE
+> Task :testClasses UP-TO-DATE
+> Task :test NO-SOURCE
+> Task :check UP-TO-DATE
+> Task :build
+
+BUILD SUCCESSFUL in 2m 1s
+9 actionable tasks: 9 executed
+EXIT=0
+REBIRTH+ 1.3.3 construit depuis la branche plus

@@ -1,0 +1,45 @@
+> Task :prepareRunGameTestServer
+> Task :prepareRunGameTestServerCompile UP-TO-DATE
+> Task :runGameTestServer
+java.lang.UnsupportedOperationException: Reflective setAccessible(true) disabled
+	at net.minecraftforge.gametest.GameTestMain.main(GameTestMain.java:16) ~[forge-1.20.1-47.4.28_mapped_official_1.20.1.jar:?] {re:classloading}
+java.lang.IllegalAccessException: class io.netty.util.internal.PlatformDependent0$7 (in module io.netty.common) cannot access class jdk.internal.misc.Unsafe (in module java.base) because module java.base does not export jdk.internal.misc to module io.netty.common
+	at jdk.internal.reflect.Reflection.newIllegalAccessException(Reflection.java:392) ~[?:?] {}
+	at net.minecraftforge.gametest.GameTestMain.main(GameTestMain.java:16) ~[forge-1.20.1-47.4.28_mapped_official_1.20.1.jar:?] {re:classloading}
+java.nio.file.NoSuchFileException: server.properties
+	at sun.nio.fs.UnixException.translateToIOException(UnixException.java:92) ~[?:?] {}
+	at sun.nio.fs.UnixException.rethrowAsIOException(UnixException.java:106) ~[?:?] {}
+	at sun.nio.fs.UnixException.rethrowAsIOException(UnixException.java:111) ~[?:?] {}
+	at net.minecraftforge.gametest.GameTestMain.main(GameTestMain.java:16) ~[forge-1.20.1-47.4.28_mapped_official_1.20.1.jar:?] {re:classloading}
+[16:05:53] [main/INFO] [ne.mi.ga.ForgeGameTestHooks/]: Enabled Gametest Namespaces: [rebirthtech]
+[16:06:25] [Server thread/INFO] [minecraft/GameTestServer]: Started game test server
+[16:06:27] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'defaultBatch:1' (73 tests)...
+[16:06:27] [Server thread/INFO] [minecraft/GameTestServer]: 73 tests are now running!
+[16:06:29] [Server thread/INFO] [minecraft/GameTestServer]: [++_+++++_+_++_++__+__+++++_+_+++_+_++_+_++_+++++++++_+++_+++_+_++++____++]
+[16:06:30] [Server thread/INFO] [minecraft/GameTestServer]: [++_+++++_+_++_++__+__+++++_+_+++_+_++++_++_+++++++++_+++_+++_+_++++____++]
+[16:06:30] [Server thread/INFO] [minecraft/GameTestServer]: [++_+++++_+_++_++__++_+++++_+_+++_+_++++_++_+++++++++_+++_+++_+_++++____++]
+[16:06:31] [Server thread/INFO] [minecraft/GameTestServer]: [++_+++++++_++_++__++_+++++_+_+++_++++++_++++++++++++_+++++++++_++++____++]
+[16:06:31] [Server thread/INFO] [minecraft/GameTestServer]: [++_+++++++_++_++__++++++++_+_+++_++++++_++++++++++++_+++++++++_++++____++]
+[16:06:32] [Server thread/INFO] [minecraft/GameTestServer]: [++_++++++++++_++__++++++++_+_+++++++++++++++++++++++_+++++++++_+++++_+_++]
+[16:06:32] [Server thread/INFO] [minecraft/GameTestServer]: [++_++++++++++_++__++++++++_+++++++++++++++++++++++++_+++++++++_+++++_++++]
+[16:06:32] [Server thread/INFO] [minecraft/GameTestServer]: [++_+++++++++++++__++++++++_+++++++++++++++++++++++++_+++++++++_+++++_++++]
+[16:06:32] [Server thread/INFO] [minecraft/GameTestServer]: [++_+++++++++++++_+++++++++_+++++++++++++++++++++++++_+++++++++_+++++_++++]
+[16:06:33] [Server thread/INFO] [minecraft/GameTestServer]: [++_+++++++++++++_+++++++++_+++++++++++++++++++++++++_+++++++++_+++++_++++]
+[16:06:46] [Server thread/INFO] [minecraft/GameTestServer]: [++++++++++++++++++++++++++_+++++++++++++++++++++++++_+++++++++++++++_++++]
+[16:06:46] [Server thread/INFO] [minecraft/GameTestServer]: [++++++++++++++++++++++++++_+++++++++++++++++++++++++_+++++++++++++++_++++]
+[16:06:46] [Server thread/INFO] [minecraft/GameTestServer]: [++++++++++++++++++++++++++_+++++++++++++++++++++++++_+++++++++++++++_++++]
+[16:06:46] [Server thread/INFO] [minecraft/GameTestServer]: [++++++++++++++++++++++++++_+++++++++++++++++++++++++_+++++++++++++++_++++]
+[16:06:46] [Server thread/INFO] [minecraft/GameTestServer]: [++++++++++++++++++++++++++_+++++++++++++++++++++++++_+++++++++++++++_++++]
+[16:06:46] [Server thread/WARN] [minecraft/LogTestReporter]: (optional) farm failed. la ferme doit recolter le ble
+[16:06:47] [Server thread/INFO] [minecraft/GameTestServer]: [++++++++++++++++++++++++++++++++++++++++++++++++++++_+++++++++++++++x++++]
+[16:06:47] [Server thread/INFO] [minecraft/GameTestServer]: [++++++++++++++++++++++++++++++++++++++++++++++++++++_+++++++++++++++x++++]
+[16:06:47] [Server thread/INFO] [minecraft/GameTestServer]: [++++++++++++++++++++++++++++++++++++++++++++++++++++_+++++++++++++++x++++]
+[16:06:47] [Server thread/INFO] [minecraft/GameTestServer]: [++++++++++++++++++++++++++++++++++++++++++++++++++++_+++++++++++++++x++++]
+[16:06:47] [Server thread/INFO] [minecraft/GameTestServer]: [++++++++++++++++++++++++++++++++++++++++++++++++++++_+++++++++++++++x++++]
+[16:06:47] [Server thread/INFO] [minecraft/GameTestServer]: [++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++x++++]
+[16:06:47] [Server thread/INFO] [minecraft/GameTestServer]: ========= 73 GAME TESTS COMPLETE ======================
+[16:06:47] [Server thread/INFO] [minecraft/GameTestServer]: All 73 required tests passed :)
+[16:06:47] [Server thread/INFO] [minecraft/GameTestServer]: 1 optional tests failed
+[16:06:47] [Server thread/INFO] [minecraft/GameTestServer]:    - farm
+[16:06:47] [Server thread/INFO] [minecraft/GameTestServer]: ====================================================
+[16:06:53] [Server thread/INFO] [minecraft/GameTestServer]: Game test server shutting down

@@ -1,0 +1,112 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.8/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+
+> Configure project :
+Java: 17.0.21.1, JVM: 17.0.21.1+2 (Eclipse Adoptium), Arch: amd64
+
+> Task :compileJava
+/home/runner/work/rebirth-build/rebirth-build/src/main/java/rebirth/tech/be/MachineBE.java:596: warning: [removal] ResourceLocation(String) in ResourceLocation has been deprecated and marked for removal
+        ServerLevel dl = lvl.getServer().getLevel(ResourceKey.create(Registries.DIMENSION, new ResourceLocation(linkDim)));
+                                                                                           ^
+/home/runner/work/rebirth-build/rebirth-build/src/main/java/rebirth/tech/be/MachineBE.java:950: warning: [removal] ResourceLocation(String) in ResourceLocation has been deprecated and marked for removal
+        ServerLevel dest = lvl.getServer().getLevel(ResourceKey.create(Registries.DIMENSION, new ResourceLocation(linkDim)));
+                                                                                             ^
+/home/runner/work/rebirth-build/rebirth-build/src/main/java/rebirth/tech/server/OsServer.java:120: warning: [removal] ResourceLocation(String) in ResourceLocation has been deprecated and marked for removal
+            ServerLevel lvl = server.getLevel(ResourceKey.create(Registries.DIMENSION, new ResourceLocation(m.dim())));
+                                                                                       ^
+/home/runner/work/rebirth-build/rebirth-build/src/main/java/rebirth/tech/server/TechEvents.java:191: warning: [removal] ResourceLocation(String) in ResourceLocation has been deprecated and marked for removal
+            var item = BuiltInRegistries.ITEM.getOptional(new ResourceLocation(k[0])).orElse(null);
+                                                          ^
+/home/runner/work/rebirth-build/rebirth-build/src/main/java/rebirth/tech/server/TechEvents.java:203: warning: [removal] ResourceLocation(String) in ResourceLocation has been deprecated and marked for removal
+            var item = BuiltInRegistries.ITEM.getOptional(new ResourceLocation(k[0])).orElse(null);
+                                                          ^
+/home/runner/work/rebirth-build/rebirth-build/src/main/java/rebirth/tech/server/TechEvents.java:235: warning: [removal] ResourceLocation(String) in ResourceLocation has been deprecated and marked for removal
+            ServerLevel lvl = server.getLevel(ResourceKey.create(Registries.DIMENSION, new ResourceLocation(m.dim())));
+                                                                                       ^
+/home/runner/work/rebirth-build/rebirth-build/src/main/java/rebirth/tech/test/ToileTests.java:160: warning: [removal] ResourceLocation(String) in ResourceLocation has been deprecated and marked for removal
+                if (net.minecraft.core.registries.BuiltInRegistries.ITEM.getOptional(new net.minecraft.resources.ResourceLocation(k[0])).isEmpty())
+                                                                                     ^
+/home/runner/work/rebirth-build/rebirth-build/src/main/java/rebirth/tech/test/WildTests.java:451: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+        check(h, srv.getRecipeManager().byKey(new net.minecraft.resources.ResourceLocation("rebirthplus", "herbalist_cauldron")).isPresent(), "pas de recette du chaudron");
+                                              ^
+/home/runner/work/rebirth-build/rebirth-build/src/main/java/rebirth/tech/test/WildTests.java:453: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+            check(h, srv.getLootData().getLootTable(new net.minecraft.resources.ResourceLocation("rebirthplus", "blocks/" + b)) != net.minecraft.world.level.storage.loot.LootTable.EMPTY, "pas de butin pour " + b);
+                                                    ^
+/home/runner/work/rebirth-build/rebirth-build/src/main/java/rebirth/tech/client/ShotHarness.java:1400: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+                var blk = net.minecraft.core.registries.BuiltInRegistries.BLOCK.get(new net.minecraft.resources.ResourceLocation("rebirthplus", ids[i]));
+                                                                                    ^
+/home/runner/work/rebirth-build/rebirth-build/src/main/java/rebirth/tech/client/ShotHarness.java:1406: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+            l.setBlock(aq, net.minecraft.core.registries.BuiltInRegistries.BLOCK.get(new net.minecraft.resources.ResourceLocation("rebirthplus", "aquarium")).defaultBlockState(), 3);
+                                                                                     ^
+/home/runner/work/rebirth-build/rebirth-build/src/main/java/rebirth/tech/client/os/OsScreen.java:1296: warning: [removal] ResourceLocation(String) in ResourceLocation has been deprecated and marked for removal
+            Item it = ForgeRegistries.ITEMS.getValue(new ResourceLocation(k));
+                                                     ^
+/home/runner/work/rebirth-build/rebirth-build/src/main/java/rebirth/tech/client/os/GuideView.java:260: warning: [removal] ResourceLocation(String) in ResourceLocation has been deprecated and marked for removal
+        ResourceLocation rl = new ResourceLocation(itemId);
+                              ^
+/home/runner/work/rebirth-build/rebirth-build/src/main/java/rebirth/tech/client/os/GuideView.java:292: warning: [removal] ResourceLocation(String) in ResourceLocation has been deprecated and marked for removal
+            Item it = ForgeRegistries.ITEMS.getValue(new ResourceLocation(k));
+                                                     ^
+/home/runner/work/rebirth-build/rebirth-build/src/main/java/rebirth/tech/client/ResearchScreen.java:68: warning: [removal] ResourceLocation(String) in ResourceLocation has been deprecated and marked for removal
+                var it = net.minecraft.core.registries.BuiltInRegistries.ITEM.get(new net.minecraft.resources.ResourceLocation(c[0]));
+                                                                                  ^
+/home/runner/work/rebirth-build/rebirth-build/src/main/java/rebirth/tech/client/ResearchScreen.java:89: warning: [removal] ResourceLocation(String) in ResourceLocation has been deprecated and marked for removal
+            var item = net.minecraft.core.registries.BuiltInRegistries.ITEM.get(new net.minecraft.resources.ResourceLocation(k[0]));
+                                                                                ^
+/home/runner/work/rebirth-build/rebirth-build/src/main/java/rebirth/tech/client/ResearchScreen.java:234: warning: [removal] ResourceLocation(String) in ResourceLocation has been deprecated and marked for removal
+                var item = net.minecraft.core.registries.BuiltInRegistries.ITEM.get(new net.minecraft.resources.ResourceLocation(k[0]));
+                                                                                    ^
+/home/runner/work/rebirth-build/rebirth-build/src/main/java/rebirth/tech/block/MachineBlock.java:137: warning: [removal] ResourceLocation(String) in ResourceLocation has been deprecated and marked for removal
+                var olvl = sp.server.getLevel(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.DIMENSION, new net.minecraft.resources.ResourceLocation(odim)));
+                                                                                                                                             ^
+/home/runner/work/rebirth-build/rebirth-build/src/main/java/rebirth/tech/RebirthTech.java:14: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+    public static ResourceLocation rl(String p) { return new ResourceLocation(MODID, p); }
+                                                         ^
+/home/runner/work/rebirth-build/rebirth-build/src/main/java/rebirth/tech/RebirthTech.java:19: warning: [removal] get() in FMLJavaModLoadingContext has been deprecated and marked for removal
+        var bus = FMLJavaModLoadingContext.get().getModEventBus();
+                                          ^
+/home/runner/work/rebirth-build/rebirth-build/src/main/java/rebirth/tech/logic/Recipes9.java:31: warning: [removal] ResourceLocation(String) in ResourceLocation has been deprecated and marked for removal
+    private static Item it(String id) { return BuiltInRegistries.ITEM.getOptional(new ResourceLocation(id)).orElse(Items.AIR); }
+                                                                                  ^
+/home/runner/work/rebirth-build/rebirth-build/src/main/java/rebirth/tech/logic/Recipes9.java:181: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+            var log = BuiltInRegistries.ITEM.getOptional(new ResourceLocation(id.getNamespace(), wood + "_log"));
+                                                         ^
+/home/runner/work/rebirth-build/rebirth-build/src/main/java/rebirth/tech/logic/Recipes.java:25: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+    private static TagKey<Item> tag(String ns, String path) { return TagKey.create(Registries.ITEM, new ResourceLocation(ns, path)); }
+                                                                                                    ^
+/home/runner/work/rebirth-build/rebirth-build/src/main/java/rebirth/tech/logic/Recipes.java:270: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+            var planks = BuiltInRegistries.ITEM.getOptional(new ResourceLocation(id.getNamespace(), p.substring(0, p.length() - suf.length()) + "_planks"));
+                                                            ^
+/home/runner/work/rebirth-build/rebirth-build/src/main/java/rebirth/tech/logic/Recipes.java:361: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+            var c = BuiltInRegistries.ITEM.getOptional(new ResourceLocation(id.getNamespace(), id.getPath().replace("_powder", "")));
+                                                       ^
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+25 warnings
+
+> Task :processResources
+> Task :classes
+> Task :jar
+> Task :downloadMcpConfig
+> Task :extractSrg
+> Task :createMcpToSrg
+> Task :reobfJar
+> Task :jarJar SKIPPED
+> Task :reobfJarJar SKIPPED
+> Task :assemble
+> Task :compileTestJava NO-SOURCE
+> Task :processTestResources NO-SOURCE
+> Task :testClasses UP-TO-DATE
+> Task :test NO-SOURCE
+> Task :check UP-TO-DATE
+> Task :build
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 9.0.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/8.8/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 27s
+7 actionable tasks: 7 executed
+EXIT=0
