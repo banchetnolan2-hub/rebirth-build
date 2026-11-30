@@ -74,6 +74,19 @@ public final class Catalog {
         t("trader", "Trader", ChatFormatting.GREEN, Cond.SHOP, 0, null, "Bourse : gagner 10 000 RD au total");
         t("loup_bourse", "Loup de la Bourse", ChatFormatting.GOLD, Cond.SHOP, 0, null, "Bourse : meilleur trader de la semaine");
         t("legende_saison", "Légende de la saison", ChatFormatting.GOLD, Cond.SHOP, 0, null, "Passe de saison : palier 45");
+        // REBIRTH TECH v9 : titres de la grande toile de recherche
+        t("metallurgiste", "Métallurgiste", ChatFormatting.GRAY, Cond.SHOP, 0, null, "Toile TECH : Métallurgie");
+        t("maitre_circuits", "Maître des circuits", ChatFormatting.GREEN, Cond.SHOP, 0, null, "Toile TECH : Électronique");
+        t("chimiste", "Chimiste", ChatFormatting.DARK_PURPLE, Cond.SHOP, 0, null, "Toile TECH : Pétrochimie");
+        t("roboticien", "Roboticien", ChatFormatting.GOLD, Cond.SHOP, 0, null, "Toile TECH : Chaîne de montage");
+        t("jardinier_tech", "Jardinier high-tech", ChatFormatting.GREEN, Cond.SHOP, 0, null, "Toile TECH : Serre");
+        t("artificier", "Artificier", ChatFormatting.RED, Cond.SHOP, 0, null, "Toile TECH : Grand final");
+        t("dj", "DJ du serveur", ChatFormatting.LIGHT_PURPLE, Cond.SHOP, 0, null, "Toile TECH : Sono");
+        t("roi_arcade", "Roi de l'arcade", ChatFormatting.YELLOW, Cond.SHOP, 0, null, "Toile TECH : Borne d'arcade");
+        t("roi_neon", "Roi du néon", ChatFormatting.AQUA, Cond.SHOP, 0, null, "Toile TECH : Néons");
+        t("designer", "Designer industriel", ChatFormatting.DARK_GRAY, Cond.SHOP, 0, null, "Toile TECH : Déco industrielle");
+        t("styliste", "Styliste", ChatFormatting.LIGHT_PURPLE, Cond.SHOP, 0, null, "Toile TECH : Peintures");
+        t("maitre_toile", "Maître de la toile", ChatFormatting.DARK_AQUA, Cond.SHOP, 0, null, "Toile TECH : TOUTES les recherches");
     }
 
     // ------------------------------------------------------------------ cosmetiques
