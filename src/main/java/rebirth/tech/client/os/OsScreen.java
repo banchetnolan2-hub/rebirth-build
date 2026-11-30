@@ -68,6 +68,8 @@ public class OsScreen extends Screen {
             l.add(a);
         }
         l.addAll(EXTRA);
+        // v9 : la Bourse (REBIRTH TRADE) se trouve sur le PC
+        if (pc && net.minecraftforge.fml.ModList.get().isLoaded("rebirthtrade")) l.add(new App("bourse", "Bourse", 0xFF22C55E, "app_bourse", false));
         if (!pc) for (PlusApps.Info i : PlusApps.tabletApps()) l.add(new App(i.id(), i.name(), i.color(), null, true));
         if (pc) for (PlusApps.Info i : PlusApps.phoneApps()) l.add(new App(i.id(), i.name(), i.color(), null, true));
         return l;
@@ -223,6 +225,16 @@ public class OsScreen extends Screen {
 
     private void openApp(String id) {
         startMenu = false;
+        if (id.equals("bourse")) {
+            click();
+            try {
+                Class<?> c = Class.forName("rebirth.trade.client.BourseScreen");
+                Minecraft.getInstance().setScreen((net.minecraft.client.gui.screens.Screen) c.getConstructor(net.minecraft.client.gui.screens.Screen.class).newInstance(this));
+            } catch (Throwable t) {
+                org.slf4j.LoggerFactory.getLogger("rebirthtech").warn("Bourse introuvable", t);
+            }
+            return;
+        }
         if (id.equals("recherche_arbre")) {
             click();
             ClientResearch.openTreeFrom(this);

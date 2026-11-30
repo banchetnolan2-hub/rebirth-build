@@ -346,12 +346,195 @@ public final class ShotHarness {
             rebirth.plus.server.Logic.syncMe(p);
         }));
         then(20, m -> { installAll(); rebirth.plus.client.ClientState.netinfra = new net.minecraft.nbt.CompoundTag(); });
-        // v7 : objectifs, cinematique, /manger (+ v6 pour verifier que rien n'a casse)
-        planV9(mc);
-        planV7(mc);
-        planV7Tech(mc);
-        planV7Apps(mc);
-        planV6(mc);
+        // TECH 3.2 : la grande toile (les anciens plans restent disponibles avec -Pshotset=all)
+        planToile(mc);
+        if ("all".equals(System.getProperty("rebirthtech.shotset", "new"))) {
+            planV9(mc);
+            planV7(mc);
+            planV7Tech(mc);
+            planV7Apps(mc);
+            planV6(mc);
+        }
+    }
+
+    // ================================================================== TECH 3.2 : la grande toile
+    private static final MachineType[] TOILE = {MachineType.ROLLING_MILL, MachineType.WIRE_DRAWER, MachineType.CIRCUIT_FACTORY, MachineType.REFINERY,
+            MachineType.CHEM_PLANT, MachineType.ASSEMBLY_LINE, MachineType.GREENHOUSE, MachineType.LAUNCHER, MachineType.SOUND, MachineType.VENDING};
+
+    private static void planToile(Minecraft mc) {
+        BlockPos base = new BlockPos(-60, 0, -60);
+        then(10, m -> server(m, (srv, p) -> {
+            ServerLevel l = srv.overworld();
+            BlockPos b = at(base);
+            for (int x = -4; x <= 34; x++) for (int z = -6; z <= 12; z++) {
+                l.setBlock(b.offset(x, -1, z), Blocks.SMOOTH_STONE.defaultBlockState(), 3);
+                for (int y = 0; y <= 6; y++) l.setBlock(b.offset(x, y, z), Blocks.AIR.defaultBlockState(), 3);
+            }
+            TechData.P d = TechData.get().of(p.getUUID());
+            d.done.addAll(Research.NODES.keySet());
+            d.points = 1234;
+            // les 10 machines en ligne
+            for (int i = 0; i < TOILE.length; i++) {
+                MachineType t = TOILE[i];
+                BlockPos q = b.offset(i * 3, 0, 0);
+                MachineBE be = put(l, p, q, t, Direction.SOUTH);
+                be.energy.set(be.energy.capacity());
+                switch (t) {
+                    case ROLLING_MILL -> be.inv.setStackInSlot(0, new ItemStack(Items.IRON_INGOT, 64));
+                    case WIRE_DRAWER -> be.inv.setStackInSlot(0, new ItemStack(Reg.COPPER_ROD.get(), 64));
+                    case CIRCUIT_FACTORY -> { be.inv.setStackInSlot(0, new ItemStack(Reg.COPPER_PLATE.get(), 32)); be.inv.setStackInSlot(1, new ItemStack(Reg.COPPER_WIRE.get(), 64)); }
+                    case REFINERY -> be.inv.setStackInSlot(0, new ItemStack(Items.COAL, 64));
+                    case CHEM_PLANT -> { be.tank = 8000; be.inv.setStackInSlot(0, new ItemStack(Reg.TAR.get(), 64)); be.inv.setStackInSlot(1, new ItemStack(Items.SAND, 64)); }
+                    case ASSEMBLY_LINE -> {
+                        for (int k = 1; k <= 3; k++) l.setBlock(q.north(k), Reg.CONVEYOR.get().defaultBlockState()
+                                .setValue(ConveyorBlock.FACING, Direction.SOUTH), 3);
+                        be.inv.setStackInSlot(0, new ItemStack(Reg.IRON_PLATE.get(), 64));
+                        be.inv.setStackInSlot(1, new ItemStack(Reg.MOTOR.get(), 32));
+                        be.inv.setStackInSlot(2, new ItemStack(Reg.PROCESSOR.get(), 32));
+                    }
+                    case GREENHOUSE -> { be.inv.setStackInSlot(0, new ItemStack(Items.WHEAT_SEEDS)); be.inv.setStackInSlot(1, new ItemStack(Items.BONE_MEAL, 64)); }
+                    case LAUNCHER -> { be.inv.setStackInSlot(0, new ItemStack(Items.GUNPOWDER, 64)); be.inv.setStackInSlot(1, new ItemStack(Items.PINK_DYE, 16)); be.fwMode = 2; }
+                    case SOUND -> { be.urls.add("https://www.youtube.com/watch?v=dQw4w9WgXcQ"); be.urls.add("https://exemple.fr/musique.mp3"); be.urls.add("https://exemple.fr/radio.ogg"); }
+                    default -> {}
+                }
+            }
+            // deux machines repeintes (kits de peinture)
+            MachineBE g1 = put(l, p, b.offset(0, 0, 6), MachineType.CRUSHER, Direction.SOUTH); g1.setSkin("gold");
+            MachineBE g2 = put(l, p, b.offset(2, 0, 6), MachineType.CRUSHER, Direction.SOUTH); g2.setSkin("carbon");
+            MachineBE g3 = put(l, p, b.offset(4, 0, 6), MachineType.CRUSHER, Direction.SOUTH); g3.setSkin("retro");
+            MachineBE g4 = put(l, p, b.offset(6, 0, 6), MachineType.CRUSHER, Direction.SOUTH); g4.setSkin("ice");
+            MachineBE g5 = put(l, p, b.offset(8, 0, 6), MachineType.CRUSHER, Direction.SOUTH); g5.setSkin("rose");
+            put(l, p, b.offset(10, 0, 6), MachineType.CRUSHER, Direction.SOUTH);
+            l.setBlock(b.offset(12, 0, 6), Reg.ARCADE.get().defaultBlockState().setValue(net.minecraft.world.level.block.HorizontalDirectionalBlock.FACING, Direction.SOUTH), 3);
+            // mur de deco : neons, tubes, blocs industriels
+            BlockPos w = b.offset(16, 0, 8);
+            int i = 0;
+            for (var n : Reg.NEON.values()) { l.setBlock(w.offset(i % 16, i / 16, 0), n.get().defaultBlockState(), 3); i++; }
+            i = 0;
+            for (var n : Reg.NEON_TUBE.values()) { l.setBlock(w.offset(i, 2, -1), n.get().defaultBlockState(), 3); i++; }
+            i = 0;
+            for (var dd : Reg.DECO.values()) { l.setBlock(w.offset(i % 12, 3 + i / 12, 0), dd.get().defaultBlockState(), 3); i++; }
+            l.setBlock(w.offset(2, 0, -3), Reg.DECO.get("cage_lamp").get().defaultBlockState(), 3);
+            TechEvents.sync(p);
+        }));
+        then(300, m -> log("la toile tourne..."));
+        then(10, m -> server(m, (srv, p) -> {
+            if (srv.overworld().getBlockEntity(at(base.offset(21, 0, 0))) instanceof MachineBE be) be.config(p, "fire", new net.minecraft.nbt.CompoundTag());
+        }));
+        then(10, m -> server(m, (srv, p) -> { BlockPos q = at(base); p.teleportTo(srv.overworld(), q.getX() + 6.5, q.getY() + 2.5, q.getZ() + 6.5, 150, 25); }));
+        then(60, m -> {});
+        snap("toile_machines_1");
+        then(10, m -> server(m, (srv, p) -> { BlockPos q = at(base); p.teleportTo(srv.overworld(), q.getX() + 22.5, q.getY() + 2.5, q.getZ() + 6.5, 160, 25); }));
+        then(25, m -> {});
+        snap("toile_machines_2_feux");
+        then(10, m -> server(m, (srv, p) -> { BlockPos q = at(base); p.teleportTo(srv.overworld(), q.getX() + 15.5, q.getY() + 1.8, q.getZ() + 3.5, 180, 25); }));
+        then(40, m -> {});
+        snap("toile_chaine_serre");
+        then(10, m -> server(m, (srv, p) -> { BlockPos q = at(base); p.teleportTo(srv.overworld(), q.getX() + 6.5, q.getY() + 2.2, q.getZ() + 11.5, 180, 20); }));
+        then(40, m -> {});
+        snap("toile_peintures_arcade");
+        then(10, m -> server(m, (srv, p) -> { BlockPos q = at(base); p.teleportTo(srv.overworld(), q.getX() + 24.5, q.getY() + 2.5, q.getZ() + 1.5, 0, 10); }));
+        then(40, m -> {});
+        snap("toile_deco_neons");
+        // interfaces des 10 machines
+        String[] names = {"laminoir", "trefilerie", "usine_circuits", "raffinerie", "usine_chimique", "chaine_montage", "serre", "lance_feux", "sono", "distributeur"};
+        for (int i = 0; i < TOILE.length; i++) {
+            final int k = i;
+            then(15, m -> server(m, (srv, p) -> {
+                BlockPos q = at(base.offset(k * 3, 0, 0));
+                p.teleportTo(srv.overworld(), q.getX() + 0.5, q.getY() + 1, q.getZ() + 3.5, 180, 30);
+                if (srv.overworld().getBlockEntity(q) instanceof MachineBE be) NetworkHooks.openScreen(p, be, q);
+            }));
+            then(30, m -> {});
+            snap("toile_gui_" + names[k]);
+            then(5, m -> m.player.closeContainer());
+        }
+        for (String id : new String[]{"rolling_mill", "circuit_factory", "chemical_plant", "assembly_line", "greenhouse"}) {
+            then(30, m -> { try { rebirth.tech.compat.jei.TechJei.show(id); } catch (Throwable t) { log("jei : " + t); } });
+            then(30, m -> {});
+            snap("toile_jei_" + id);
+            then(5, m -> m.setScreen(null));
+        }
+        // la toile de recherche : une partie debloquee seulement, pour voir les 3 etats
+        then(10, m -> server(m, (srv, p) -> {
+            TechData.P d = TechData.get().of(p.getUUID());
+            d.done.clear();
+            for (String s : new String[]{"electricity", "storage", "crushing", "research", "smelting", "logistics", "workshop", "industry", "rolling", "copper_rods",
+                    "decoration", "neon_warm", "ind_grate", "leisure", "confetti", "sound", "agriculture", "greenhouse", "washing", "solar"}) d.done.add(s);
+            TechEvents.sync(p);
+        }));
+        then(30, m -> ClientResearch.openTree());
+        then(40, m -> {});
+        snap("toile_arbre_entier");
+        then(10, m -> { if (m.screen != null) for (int z = 0; z < 6; z++) m.screen.mouseScrolled(m.getWindow().getGuiScaledWidth() / 2.0, m.getWindow().getGuiScaledHeight() / 2.0, 1); });
+        then(30, m -> {});
+        snap("toile_arbre_zoom");
+        then(5, m -> m.setScreen(null));
+        then(10, m -> server(m, (srv, p) -> { TechData.get().of(p.getUUID()).done.addAll(Research.NODES.keySet()); TechEvents.sync(p); }));
+        // borne d'arcade
+        then(20, m -> ArcadeScreen.open());
+        then(30, m -> {});
+        snap("toile_arcade_menu");
+        then(10, m -> { if (m.screen != null) m.screen.mouseClicked(40, 46, 0); });
+        then(60, m -> {});
+        snap("toile_arcade_snake");
+        then(5, m -> m.setScreen(null));
+        // la Bourse sur le PC (si REBIRTH TRADE est la)
+        then(10, m -> server(m, (srv, p) -> {
+            var pd = rebirth.plus.server.Logic.pd(p);
+            pd.coins = 25000;
+            rebirth.plus.server.Logic.syncMe(p);
+        }));
+        then(10, m -> { installAll(); openOs(m, true, null); });
+        then(40, m -> {});
+        snap("toile_pc_bureau_bourse");
+        then(10, m -> openOs(m, true, "bourse"));
+        then(10, m -> bourse(m, "act", "ex_in", "v", 20000));
+        then(40, m -> {});
+        then(10, m -> bourse(m, "act", "buy", "a", "MINR"));
+        then(10, m -> bourse(m, "act", "buy", "a", "BLOC"));
+        then(10, m -> bourse(m, "act", "buy", "a", "PECH"));
+        then(60, m -> {});
+        snap("toile_bourse_marche");
+        then(10, m -> bourse(m, "detail", "MINR"));
+        then(80, m -> {});
+        snap("toile_bourse_detail");
+        then(10, m -> bourse(m, "tab", "wallet"));
+        then(30, m -> {});
+        snap("toile_bourse_portefeuille");
+        then(10, m -> bourse(m, "tab", "ranking"));
+        then(30, m -> {});
+        snap("toile_bourse_classement");
+        then(10, m -> bourse(m, "tab", "shop"));
+        then(30, m -> {});
+        snap("toile_bourse_boutique");
+        then(5, m -> m.setScreen(null));
+    }
+
+    /** pilote l'appli Bourse (REBIRTH TRADE) par reflexion : rien ne se passe si le mod n'est pas la */
+    private static void bourse(Minecraft m, String what, Object... a) {
+        try {
+            switch (what) {
+                case "act" -> {
+                    var tc = Class.forName("rebirth.trade.client.TradeClient");
+                    var t = new net.minecraft.nbt.CompoundTag();
+                    if (a[0].equals("ex_in")) t.putLong("v", ((Number) a[2]).longValue());
+                    else { t.putString("a", (String) a[2]); t.putDouble("v", 2500); }
+                    tc.getMethod("act", String.class, net.minecraft.nbt.CompoundTag.class).invoke(null, a[0], t);
+                }
+                case "detail" -> {
+                    var meth = m.screen.getClass().getDeclaredMethod("openDetail", String.class);
+                    meth.setAccessible(true);
+                    meth.invoke(m.screen, a[0]);
+                }
+                case "tab" -> {
+                    var f = m.screen.getClass().getDeclaredField("tab");
+                    f.setAccessible(true);
+                    f.set(m.screen, a[0]);
+                }
+                default -> {}
+            }
+        } catch (Throwable t) { log("bourse : " + t); }
     }
 
     /** v9 : arbres Explo / Nature (rework) */
@@ -900,7 +1083,7 @@ public final class ShotHarness {
 
     /** toutes les applis installees sur les 3 appareils */
     private static void installAll() {
-        java.util.List<String> ids = new java.util.ArrayList<>(java.util.List.of("usine", "recherche", "contrats", "boutique", "guide", "jeux", "style", "metier", "store"));
+        java.util.List<String> ids = new java.util.ArrayList<>(java.util.List.of("usine", "recherche", "contrats", "boutique", "guide", "jeux", "style", "metier", "store", "bourse"));
         for (var a : rebirth.plus.client.apps.AppView.APPS) ids.add(a.id());
         for (var a : rebirth.plus.client.apps.AppView.PC_ONLY) ids.add(a.id());
         for (var a : rebirth.plus.client.apps.AppView.PRO) ids.add(a.id());
