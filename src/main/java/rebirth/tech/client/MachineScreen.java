@@ -50,7 +50,7 @@ public class MachineScreen extends AbstractContainerScreen<MachineMenu> {
         if (type == MachineType.SOUND) {
             urlBox = new net.minecraft.client.gui.components.EditBox(font, leftPos + 26, topPos + 18, 114, 12, Component.literal("Lien"));
             urlBox.setMaxLength(300);
-            urlBox.setHint(Component.literal("Colle un lien YouTube / MP3"));
+            urlBox.setHint(Component.literal("Lien YouTube / MP3"));
             addRenderableWidget(urlBox);
         }
     }
@@ -147,12 +147,13 @@ public class MachineScreen extends AbstractContainerScreen<MachineMenu> {
             case LAUNCHER -> {
                 for (int i = 0; i < 4; i++) {
                     boolean unl = (be.clientUnlocked & (1 << i)) != 0;
-                    button(g, 26 + i * 36, 18, 34, 12, MachineBE.FW_NAMES[i], be.fwMode == i, unl, mx, my);
+                    button(g, 26 + i * 36, 18, 34, 12, MachineBE.FW_SHORT[i], be.fwMode == i, unl, mx, my);
                 }
                 button(g, 80, 46, 70, 20, "✦ LANCER", false, true, mx, my);
-                Ui.text(g, font, be.fwMode == 0 ? "Papier" : "Poudre", 24, 45, 0xFF8E8BA0, 0.6f);
-                Ui.text(g, font, "Couleur", 42, 45, 0xFF8E8BA0, 0.6f);
-                Ui.text(g, font, "ou un signal redstone", 80, 36, 0xFF6B6880, 0.6f);
+                Ui.text(g, font, (be.fwMode == 0 ? "Papier" : "Poudre") + " + colorant", 25, 44, 0xFF8E8BA0, 0.55f);
+                Ui.text(g, font, "ou un signal redstone", 82, 36, 0xFF6B6880, 0.6f);
+                String info = be.fwMode == 0 ? "1 papier par spectacle" : be.fwMode == 1 ? "1 poudre = 1 fusée" : be.fwMode == 2 ? "5 poudres" : "16 poudres";
+                Ui.text(g, font, info, 82, 68 - 1, 0xFF6B6880, 0.55f);
             }
             case SOUND -> {
                 button(g, 142, 18, 26, 12, "+", false, true, mx, my);

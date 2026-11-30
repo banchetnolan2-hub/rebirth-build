@@ -553,7 +553,7 @@ def add_tint(model):
 
 # ---------------------------------------------------------------------- modeles speciaux
 def model_greenhouse(on):
-    tx = {"frame": "rebirthtech:block/frame", "glass": "rebirthtech:block/glass_tech", "top": "rebirthtech:block/machine_top2",
+    tx = {"frame": "rebirthtech:block/frame", "glass": "minecraft:block/glass", "top": "rebirthtech:block/machine_top2",
           "scr": f"rebirthtech:block/greenhouse_screen{'_on' if on else ''}", "soil": "minecraft:block/farmland_moist", "particle": "rebirthtech:block/frame"}
     els = [el([0, 0, 0], [16, 3, 16], faces({d: '#frame' for d in ('north', 'south', 'east', 'west', 'down')} | {'up': '#soil'}, tint=False)),
            el([0, 15, 0], [16, 16, 16], faces({d: '#frame' for d in ('north', 'south', 'east', 'west', 'up', 'down')})),
@@ -776,8 +776,25 @@ for c, (rgb, fr, en) in NEON.items():
     name(f'neon_{c}', fr, en)
     LOOT.append(f'neon_{c}')
     shaped(f'neon_{c}', ["GDG", "DSD", "GDG"], {'G': M_ + 'glass', 'D': M_ + 'glowstone_dust', 'S': M_ + DYE[c]}, 4)
+OLDRGB = {"cyan": (34, 211, 238), "pink": (255, 46, 136), "lime": (132, 240, 106), "amber": (255, 176, 32)}
+
+
+def tex_tube(rgb):
+    """tube neon : coeur presque blanc, bords de la couleur (16x16, lu en bande verticale)"""
+    im = new(16)
+    p = im.load()
+    for y in range(16):
+        for x in range(16):
+            d = min(1.0, abs(x - 7.5) / 2.0)
+            core = lerp((255, 255, 255), rgb, min(1.0, 0.25 + d * 0.9))
+            if y in (0, 15): core = shade(core, 0.8)
+            p[x, y] = core
+    return im
+
+
 for c in list(OLDN) + list(NEON):
-    rod(f'neon_tube_{c}', f'neon_{c}', 2, glow=True)
+    save(tex_tube(OLDRGB[c] if c in OLDRGB else NEON[c][0]), 'block', f'neon_tube_{c}')
+    rod(f'neon_tube_{c}', f'neon_tube_{c}', 2, glow=True)
     fr = OLDN[c][0] if c in OLDN else NEON[c][1]
     en = OLDN[c][1] if c in OLDN else NEON[c][2]
     name(f'neon_tube_{c}', 'Tube ' + fr[0].lower() + fr[1:], en + ' Tube')

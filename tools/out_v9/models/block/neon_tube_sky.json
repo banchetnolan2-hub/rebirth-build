@@ -2,8 +2,8 @@
  "parent": "minecraft:block/block",
  "render_type": "minecraft:cutout",
  "textures": {
-  "t": "rebirthtech:block/neon_sky",
-  "particle": "rebirthtech:block/neon_sky"
+  "t": "rebirthtech:block/neon_tube_sky",
+  "particle": "rebirthtech:block/neon_tube_sky"
  },
  "elements": [
   {

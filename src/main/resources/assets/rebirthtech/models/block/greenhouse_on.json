@@ -3,7 +3,7 @@
  "render_type": "minecraft:cutout",
  "textures": {
   "frame": "rebirthtech:block/frame",
-  "glass": "rebirthtech:block/glass_tech",
+  "glass": "minecraft:block/glass",
   "top": "rebirthtech:block/machine_top2",
   "scr": "rebirthtech:block/greenhouse_screen_on",
   "soil": "minecraft:block/farmland_moist",

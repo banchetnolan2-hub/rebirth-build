@@ -1088,6 +1088,7 @@ public class MachineBE extends BlockEntity implements MenuProvider {
     /** modes : 0 confettis, 1 fusee, 2 salve, 3 grand final */
     public static final String[] FW_NODES = {"confetti", "fw_rockets", "fw_salvo", "fw_finale"};
     public static final String[] FW_NAMES = {"Confettis", "Fusée", "Salve x5", "Grand final"};
+    public static final String[] FW_SHORT = {"Confettis", "Fusée", "Salve", "Final"};
     private static final int[] FW_COUNT = {0, 1, 5, 16};
 
     private String fire(ServerPlayer who) {

@@ -509,6 +509,43 @@ public final class ShotHarness {
         then(30, m -> {});
         snap("toile_bourse_boutique");
         then(5, m -> m.setScreen(null));
+        // REBIRTH+ : appli Visio (appel video simule avec soi-meme, pour voir le rendu) et Lives
+        then(10, m -> openPhone(m, "visio"));
+        then(30, m -> {});
+        snap("visio_appel_choix");
+        then(10, m -> {
+            var t = new net.minecraft.nbt.CompoundTag();
+            t.putString("state", "active");
+            t.putString("host", m.player.getGameProfile().getName());
+            var l = new net.minecraft.nbt.ListTag();
+            for (int i = 0; i < 3; i++) { var c = new net.minecraft.nbt.CompoundTag(); c.putUUID("u", m.player.getUUID()); c.putString("n", "Joueur " + (i + 1)); l.add(c); }
+            t.put("members", l);
+            t.putLong("since", System.currentTimeMillis() - 83_000);
+            t.putBoolean("voice", true);
+            rebirth.plus.client.VisioClient.onVisio(t);
+            openPhone(m, "visio");
+        });
+        then(40, m -> {});
+        snap("visio_appel_groupe_tel");
+        then(10, m -> m.setScreen(new rebirth.plus.client.VisioScreen(null)));
+        then(40, m -> {});
+        snap("visio_appel_grand_ecran");
+        then(10, m -> m.setScreen(null));
+        then(30, m -> {});
+        snap("visio_vignette_jeu");
+        then(10, m -> {
+            var t = new net.minecraft.nbt.CompoundTag();
+            t.putString("state", "none");
+            rebirth.plus.client.VisioClient.onVisio(t);
+            rebirth.plus.client.ClientHooks.action("live_start", new net.minecraft.nbt.CompoundTag());
+        });
+        then(60, m -> {});
+        snap("visio_live_en_direct");
+        then(10, m -> { openPhone(m, "visio"); try { var f2 = Class.forName("rebirth.plus.client.apps.VisioApp").getDeclaredField("tab"); f2.setAccessible(true); f2.set(null, "live"); } catch (Exception ex) { log("visio " + ex); } });
+        then(30, m -> {});
+        snap("visio_lives");
+        then(10, m -> rebirth.plus.client.ClientHooks.action("live_stop", new net.minecraft.nbt.CompoundTag()));
+        then(10, m -> m.setScreen(null));
     }
 
     /** pilote l'appli Bourse (REBIRTH TRADE) par reflexion : rien ne se passe si le mod n'est pas la */

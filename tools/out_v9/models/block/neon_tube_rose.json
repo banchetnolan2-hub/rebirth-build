@@ -2,8 +2,8 @@
  "parent": "minecraft:block/block",
  "render_type": "minecraft:cutout",
  "textures": {
-  "t": "rebirthtech:block/neon_rose",
-  "particle": "rebirthtech:block/neon_rose"
+  "t": "rebirthtech:block/neon_tube_rose",
+  "particle": "rebirthtech:block/neon_tube_rose"
  },
  "elements": [
   {

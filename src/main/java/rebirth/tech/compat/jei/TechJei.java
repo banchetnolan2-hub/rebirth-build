@@ -123,7 +123,7 @@ public class TechJei implements IModPlugin {
             map.get(c.machine()).add(new R(in, List.of(c.out()), note.isBlank() ? null : note));
         }
         for (Item it : new Item[]{Items.WHEAT_SEEDS, Items.CARROT, Items.POTATO, Items.BEETROOT_SEEDS, Items.MELON_SEEDS, Items.PUMPKIN_SEEDS, Items.SUGAR_CANE, Items.OAK_SAPLING, Items.NETHER_WART})
-            map.get(MachineType.GREENHOUSE).add(new R(List.of(List.of(new ItemStack(it)), List.of(new ItemStack(Items.BONE_MEAL))), List.of(), "La graine reste ; engrais = récolte x2"));
+            map.get(MachineType.GREENHOUSE).add(new R(List.of(List.of(new ItemStack(it)), List.of(new ItemStack(Items.BONE_MEAL))), List.of(), "Engrais = récolte x2"));
         map.get(MachineType.RECYCLER).add(new R(List.of(List.of(new ItemStack(Items.IRON_CHESTPLATE), new ItemStack(Items.DIAMOND_PICKAXE), new ItemStack(Items.PISTON))),
                 List.of(new ItemStack(Items.IRON_INGOT, 6), new ItemStack(Items.DIAMOND, 2), new ItemStack(Items.COBBLESTONE, 3)), "Rend 75 % des ingrédients d'un objet fabriqué"));
         for (Cat c : CATS) reg.addRecipes(c.type, map.get(c.machine));

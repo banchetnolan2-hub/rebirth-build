@@ -47,7 +47,7 @@ public class ResearchScreen extends Screen {
             for (Research.Node n : Research.NODES.values()) { minX = Math.min(minX, n.x()); maxX = Math.max(maxX, n.x()); minY = Math.min(minY, n.y()); maxY = Math.max(maxY, n.y()); }
             panX = -(minX + maxX) / 2.0 * GX; panY = -(minY + maxY) / 2.0 * GY;
             double fit = Math.min((width - 24) / ((maxX - minX) * (double) GX + NW), (height - 56) / ((maxY - minY) * (double) GY + NH));
-            zoom = Math.max(0.25, Math.min(1.0, fit));
+            zoom = Math.max(0.12, Math.min(1.0, fit));
         }
     }
 
@@ -284,7 +284,7 @@ public class ResearchScreen extends Screen {
     @Override
     public boolean mouseScrolled(double mx, double my, double delta) {
         double before = zoom;
-        zoom = Math.max(0.25, Math.min(2.0, zoom * (delta > 0 ? 1.12 : 1 / 1.12)));
+        zoom = Math.max(0.12, Math.min(2.0, zoom * (delta > 0 ? 1.12 : 1 / 1.12)));
         // zoom centre sur la souris
         double wx = (mx - width / 2.0) / before - panX, wy = (my - height / 2.0 - 12) / before - panY;
         panX = (mx - width / 2.0) / zoom - wx;
