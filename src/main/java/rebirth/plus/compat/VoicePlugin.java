@@ -41,6 +41,20 @@ public class VoicePlugin implements VoicechatPlugin {
                 }
             }
 
+            public void joinAll(java.util.Collection<UUID> us, String name) {
+                if (api == null) return;
+                Group g = api.groupBuilder()
+                        .setName(name + " " + Long.toString(System.nanoTime() % 100000, 36))
+                        .setPassword(UUID.randomUUID().toString())
+                        .setPersistent(false)
+                        .setType(Group.Type.ISOLATED)
+                        .build();
+                for (UUID u : us) {
+                    VoicechatConnection c = api.getConnectionOf(u);
+                    if (c != null) c.setGroup(g);
+                }
+            }
+
             public void leave(UUID u) {
                 if (api == null) return;
                 VoicechatConnection c = api.getConnectionOf(u);

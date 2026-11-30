@@ -22,6 +22,12 @@ public final class Calls {
         boolean ready();
         void join(UUID a, UUID b, String name);
         void leave(UUID p);
+
+        /** v1.3.3 : appel video de groupe : tout le monde dans un meme groupe prive */
+        default void joinAll(java.util.Collection<UUID> us, String name) {
+            java.util.List<UUID> l = new java.util.ArrayList<>(us);
+            if (l.size() >= 2) join(l.get(0), l.get(1), name);
+        }
     }
     public static volatile Voice VOICE;
 

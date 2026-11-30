@@ -43,6 +43,7 @@ public class AppView {
             new App("wardrobe", "Garde-robe", "✦", 0xFFFF6FB5),
             new App("cosmetics", "Cosmétiques", "♛", 0xFFDB2777),
             new App("phone", "Téléphone", "✆", 0xFF30D158),
+            new App("visio", "Visio", "▶", 0xFFFF375F),
             new App("notes", "Notes", "✎", 0xFFFFD60A),
             new App("market", "Leboncoin", "⚑", 0xFFFF6E14),
             new App("garage", "Garage", "✈", 0xFF0EA5E9),
@@ -416,6 +417,7 @@ public class AppView {
                 case "profile" -> profile(g);
                 case "wardrobe" -> wardrobe(g);
                 case "phone" -> calls(g);
+                case "visio" -> VisioApp.render(this, g);
                 case "notes" -> notes(g);
                 case "market" -> MarketApp.render(this, g);
                 case "garage" -> GarageApp.render(this, g);

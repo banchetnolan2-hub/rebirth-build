@@ -63,11 +63,12 @@ public final class Events {
         Logic.syncMe(p);
         Logic.refreshName(p);
         RadioServer.sendList(p);
+        Visio.syncLives();
     }
 
     @SubscribeEvent
     public static void onLogout(PlayerEvent.PlayerLoggedOutEvent e) {
-        if (e.getEntity() instanceof ServerPlayer csp) { Calls.logout(csp); Casino.logout(csp); Races.logout(csp); rebirth.plus.server.ev.EvManager.logout(csp); }
+        if (e.getEntity() instanceof ServerPlayer csp) { Calls.logout(csp); Visio.logout(csp); Casino.logout(csp); Races.logout(csp); rebirth.plus.server.ev.EvManager.logout(csp); }
         if (e.getEntity() instanceof ServerPlayer sp) { Explore.forget(sp); MapStore.logout(sp.getUUID()); Logic.server().execute(Logic::broadcastWorld); }
     }
 
@@ -194,6 +195,7 @@ public final class Events {
             try { rebirth.plus.wild.ExploGear.tick(p); } catch (Exception ex) { rebirth.plus.server.ev.Ev.log("gear", ex); }
         }
         if (ticks % 5 == 0) Casino.tick();
+        Visio.tick(ticks);
         if (ticks % 2 == 0) Races.tick();
         if (ticks % 20 == 0) {
             for (ServerPlayer p : Logic.server().getPlayerList().getPlayers()) perSecond(p);

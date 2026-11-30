@@ -49,6 +49,7 @@ public final class Actions {
                 if (d.titles.contains(id)) { d.title = id; Logic.dirty(); Logic.refreshName(p); Logic.syncMe(p); }
             }
             case "call_start", "call_accept", "call_end" -> Calls.handle(p, d, action, a);
+            case "visio_start", "visio_invite", "visio_accept", "visio_end", "live_start", "live_stop", "live_watch", "live_unwatch", "live_frame" -> Visio.handle(p, action, a);
             case "mk_sync", "mk_sell", "mk_buy", "mk_bid", "mk_offer", "mk_accept", "mk_refuse", "mk_cancel", "mk_claim", "mk_rate", "mk_admdel" -> Market.handle(p, d, action, a);
             case "note_save" -> {
                 String x = a.getString("x");

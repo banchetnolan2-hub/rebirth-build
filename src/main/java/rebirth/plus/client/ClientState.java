@@ -70,6 +70,10 @@ public final class ClientState {
             case "tripod" -> Camera.tripod(t);
             case "repeater" -> Minecraft.getInstance().setScreen(new RepeaterScreen(t));
             case "call" -> CallClient.onCall(t);
+            case "visio" -> VisioClient.onVisio(t);
+            case "visio_pose" -> VisioClient.onPose(t);
+            case "lives" -> VisioClient.onLives(t);
+            case "live_frame" -> VisioClient.onFrame(t);
             case "market" -> market = t;
             case "casino" -> rebirth.plus.client.apps.CasinoApp.onResult(t);
             case "agenda" -> rebirth.plus.client.apps.AgendaApps.agenda = t;
