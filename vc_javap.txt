@@ -1,0 +1,100 @@
+=== de/maxhenkel/voicechat/api/VoicechatServerApi
+Compiled from "VoicechatServerApi.java"
+public interface de.maxhenkel.voicechat.api.VoicechatServerApi extends de.maxhenkel.voicechat.api.VoicechatApi {
+  public abstract void sendEntitySoundPacketTo(de.maxhenkel.voicechat.api.VoicechatConnection, de.maxhenkel.voicechat.api.packets.EntitySoundPacket);
+  public abstract void sendLocationalSoundPacketTo(de.maxhenkel.voicechat.api.VoicechatConnection, de.maxhenkel.voicechat.api.packets.LocationalSoundPacket);
+  public abstract void sendStaticSoundPacketTo(de.maxhenkel.voicechat.api.VoicechatConnection, de.maxhenkel.voicechat.api.packets.StaticSoundPacket);
+  public abstract de.maxhenkel.voicechat.api.audiochannel.EntityAudioChannel createEntityAudioChannel(java.util.UUID, de.maxhenkel.voicechat.api.Entity);
+  public abstract de.maxhenkel.voicechat.api.audiochannel.LocationalAudioChannel createLocationalAudioChannel(java.util.UUID, de.maxhenkel.voicechat.api.ServerLevel, de.maxhenkel.voicechat.api.Position);
+  public abstract de.maxhenkel.voicechat.api.audiochannel.StaticAudioChannel createStaticAudioChannel(java.util.UUID, de.maxhenkel.voicechat.api.ServerLevel, de.maxhenkel.voicechat.api.VoicechatConnection);
+  public abstract de.maxhenkel.voicechat.api.audiochannel.AudioPlayer createAudioPlayer(de.maxhenkel.voicechat.api.audiochannel.AudioChannel, de.maxhenkel.voicechat.api.opus.OpusEncoder, java.util.function.Supplier<short[]>);
+  public abstract de.maxhenkel.voicechat.api.audiochannel.AudioPlayer createAudioPlayer(de.maxhenkel.voicechat.api.audiochannel.AudioChannel, de.maxhenkel.voicechat.api.opus.OpusEncoder, short[]);
+  public abstract de.maxhenkel.voicechat.api.audiosender.AudioSender createAudioSender(de.maxhenkel.voicechat.api.VoicechatConnection);
+  public abstract boolean registerAudioSender(de.maxhenkel.voicechat.api.audiosender.AudioSender);
+  public abstract boolean unregisterAudioSender(de.maxhenkel.voicechat.api.audiosender.AudioSender);
+  public abstract de.maxhenkel.voicechat.api.audiolistener.PlayerAudioListener$Builder playerAudioListenerBuilder();
+  public abstract boolean registerAudioListener(de.maxhenkel.voicechat.api.audiolistener.AudioListener);
+  public abstract boolean unregisterAudioListener(de.maxhenkel.voicechat.api.audiolistener.AudioListener);
+  public abstract boolean unregisterAudioListener(java.util.UUID);
+  public abstract de.maxhenkel.voicechat.api.VoicechatConnection getConnectionOf(java.util.UUID);
+  public default de.maxhenkel.voicechat.api.VoicechatConnection getConnectionOf(de.maxhenkel.voicechat.api.ServerPlayer);
+  public abstract de.maxhenkel.voicechat.api.Group createGroup(java.lang.String, java.lang.String);
+  public abstract de.maxhenkel.voicechat.api.Group createGroup(java.lang.String, java.lang.String, boolean);
+  public abstract de.maxhenkel.voicechat.api.Group$Builder groupBuilder();
+  public abstract boolean removeGroup(java.util.UUID);
+  public abstract de.maxhenkel.voicechat.api.Group getGroup(java.util.UUID);
+  public abstract java.util.Collection<de.maxhenkel.voicechat.api.Group> getGroups();
+  public abstract java.util.UUID getSecret(java.util.UUID);
+  public abstract java.util.Collection<de.maxhenkel.voicechat.api.ServerPlayer> getPlayersInRange(de.maxhenkel.voicechat.api.ServerLevel, de.maxhenkel.voicechat.api.Position, double, java.util.function.Predicate<de.maxhenkel.voicechat.api.ServerPlayer>);
+  public abstract double getBroadcastRange();
+  public default java.util.Collection<de.maxhenkel.voicechat.api.ServerPlayer> getPlayersInRange(de.maxhenkel.voicechat.api.ServerLevel, de.maxhenkel.voicechat.api.Position, double);
+  public abstract void registerVolumeCategory(de.maxhenkel.voicechat.api.VolumeCategory);
+  public default void unregisterVolumeCategory(de.maxhenkel.voicechat.api.VolumeCategory);
+  public abstract void unregisterVolumeCategory(java.lang.String);
+  public abstract java.util.Collection<de.maxhenkel.voicechat.api.VolumeCategory> getVolumeCategories();
+  public abstract de.maxhenkel.voicechat.api.config.ConfigAccessor getServerConfig();
+  private static boolean lambda$getPlayersInRange$0(de.maxhenkel.voicechat.api.ServerPlayer);
+}
+=== de/maxhenkel/voicechat/api/Group
+Compiled from "Group.java"
+public interface de.maxhenkel.voicechat.api.Group {
+  public abstract java.lang.String getName();
+  public abstract boolean hasPassword();
+  public abstract java.util.UUID getId();
+  public abstract boolean isPersistent();
+  public abstract boolean isHidden();
+  public abstract de.maxhenkel.voicechat.api.Group$Type getType();
+}
+=== de/maxhenkel/voicechat/api/Group$Builder
+Compiled from "Group.java"
+public interface de.maxhenkel.voicechat.api.Group$Builder {
+  public abstract de.maxhenkel.voicechat.api.Group$Builder setId(java.util.UUID);
+  public abstract de.maxhenkel.voicechat.api.Group$Builder setName(java.lang.String);
+  public abstract de.maxhenkel.voicechat.api.Group$Builder setPassword(java.lang.String);
+  public abstract de.maxhenkel.voicechat.api.Group$Builder setPersistent(boolean);
+  public abstract de.maxhenkel.voicechat.api.Group$Builder setHidden(boolean);
+  public abstract de.maxhenkel.voicechat.api.Group$Builder setType(de.maxhenkel.voicechat.api.Group$Type);
+  public abstract de.maxhenkel.voicechat.api.Group build();
+}
+=== de/maxhenkel/voicechat/api/VoicechatPlugin
+Compiled from "VoicechatPlugin.java"
+public interface de.maxhenkel.voicechat.api.VoicechatPlugin {
+  public abstract java.lang.String getPluginId();
+  public default void initialize(de.maxhenkel.voicechat.api.VoicechatApi);
+  public default void registerEvents(de.maxhenkel.voicechat.api.events.EventRegistration);
+}
+=== de/maxhenkel/voicechat/api/VoicechatConnection
+Compiled from "VoicechatConnection.java"
+public interface de.maxhenkel.voicechat.api.VoicechatConnection {
+  public abstract de.maxhenkel.voicechat.api.Group getGroup();
+  public abstract boolean isInGroup();
+  public abstract void setGroup(de.maxhenkel.voicechat.api.Group);
+  public abstract boolean isConnected();
+  public abstract void setConnected(boolean);
+  public abstract boolean isDisabled();
+  public abstract void setDisabled(boolean);
+  public abstract boolean isInstalled();
+  public abstract de.maxhenkel.voicechat.api.ServerPlayer getPlayer();
+}
+=== de/maxhenkel/voicechat/api/events/EventRegistration
+Compiled from "EventRegistration.java"
+public interface de.maxhenkel.voicechat.api.events.EventRegistration {
+  public abstract <T extends de.maxhenkel.voicechat.api.events.Event> void registerEvent(java.lang.Class<T>, java.util.function.Consumer<T>, int);
+  public default <T extends de.maxhenkel.voicechat.api.events.Event> void registerEvent(java.lang.Class<T>, java.util.function.Consumer<T>);
+}
+=== de/maxhenkel/voicechat/api/VoicechatApi
+Compiled from "VoicechatApi.java"
+public interface de.maxhenkel.voicechat.api.VoicechatApi {
+  public abstract de.maxhenkel.voicechat.api.opus.OpusEncoder createEncoder();
+  public abstract de.maxhenkel.voicechat.api.opus.OpusEncoder createEncoder(de.maxhenkel.voicechat.api.opus.OpusEncoderMode);
+  public abstract de.maxhenkel.voicechat.api.opus.OpusDecoder createDecoder();
+  public abstract de.maxhenkel.voicechat.api.mp3.Mp3Encoder createMp3Encoder(javax.sound.sampled.AudioFormat, int, int, java.io.OutputStream);
+  public abstract de.maxhenkel.voicechat.api.mp3.Mp3Decoder createMp3Decoder(java.io.InputStream);
+  public abstract de.maxhenkel.voicechat.api.audio.AudioConverter getAudioConverter();
+  public abstract de.maxhenkel.voicechat.api.Entity fromEntity(java.lang.Object);
+  public abstract de.maxhenkel.voicechat.api.ServerLevel fromServerLevel(java.lang.Object);
+  public abstract de.maxhenkel.voicechat.api.ServerPlayer fromServerPlayer(java.lang.Object);
+  public abstract de.maxhenkel.voicechat.api.Position createPosition(double, double, double);
+  public abstract de.maxhenkel.voicechat.api.VolumeCategory$Builder volumeCategoryBuilder();
+  public abstract double getVoiceChatDistance();
+}

@@ -1,0 +1,10 @@
+total 41308
+drwxr-xr-x  5 runner runner     4096 Nov 30 15:06 .
+drwxrwxrwt 14 root   root       4096 Nov 30 15:06 ..
+-rw-r--r--  1 runner runner  4923439 Nov 30 15:05 simple-voice-chat.jar
+-rw-r--r--  1 runner runner    44347 Jan 25  2024 vcapi.jar
+-rw-r--r--  1 runner runner   255481 Nov 30 15:05 waterframes.jar
+-rw-r--r--  1 runner runner 37046674 Nov 30 15:05 watermedia.jar
+drwxr-xr-x  4 runner runner     4096 Nov 30 15:06 x_vc
+drwxr-xr-x  6 runner runner     4096 Nov 30 15:05 x_waterframes
+drwxr-xr-x  7 runner runner     4096 Nov 30 15:05 x_watermedia

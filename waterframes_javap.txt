@@ -1,0 +1,1317 @@
+=== me/srrapero720/waterframes/DisplaysConfig
+Compiled from "DisplaysConfig.java"
+public class me.srrapero720.waterframes.DisplaysConfig {
+  private static final java.util.regex.Pattern HOSTS_PATTERN;
+  private static final net.minecraftforge.common.ForgeConfigSpec$Builder SERVER;
+  private static final net.minecraftforge.common.ForgeConfigSpec$Builder CLIENT;
+  private static final java.lang.String[] WHITELIST;
+  private static final net.minecraftforge.common.ForgeConfigSpec$DoubleValue maxWidth;
+  private static final net.minecraftforge.common.ForgeConfigSpec$DoubleValue maxHeight;
+  private static final net.minecraftforge.common.ForgeConfigSpec$IntValue maxRenderDistance;
+  private static final net.minecraftforge.common.ForgeConfigSpec$DoubleValue maxProjectionDistance;
+  private static final net.minecraftforge.common.ForgeConfigSpec$IntValue maxVolumeDistance;
+  private static final net.minecraftforge.common.ForgeConfigSpec$IntValue maxVolume;
+  private static final net.minecraftforge.common.ForgeConfigSpec$BooleanValue useMasterVolume;
+  private static final net.minecraftforge.common.ForgeConfigSpec$BooleanValue useVSEurekaCompat;
+  private static final net.minecraftforge.common.ForgeConfigSpec$BooleanValue useMultimedia;
+  private static final net.minecraftforge.common.ForgeConfigSpec$BooleanValue keepRendering;
+  private static final net.minecraftforge.common.ForgeConfigSpec$BooleanValue useLightsOnPlay;
+  private static final net.minecraftforge.common.ForgeConfigSpec$BooleanValue forceLightsOnPlay;
+  private static final net.minecraftforge.common.ForgeConfigSpec$BooleanValue useLagTickCorrection;
+  private static final net.minecraftforge.common.ForgeConfigSpec$BooleanValue useRedstone;
+  private static final net.minecraftforge.common.ForgeConfigSpec$BooleanValue useMasterModeOnRedstone;
+  public static final net.minecraftforge.common.ForgeConfigSpec$BooleanValue useExperimentalPlaylistMode;
+  private static final net.minecraftforge.common.ForgeConfigSpec$IntValue remoteDistance;
+  private static final net.minecraftforge.common.ForgeConfigSpec$BooleanValue usePermissionsAPI;
+  private static final net.minecraftforge.common.ForgeConfigSpec$BooleanValue useInAdventure;
+  private static final net.minecraftforge.common.ForgeConfigSpec$BooleanValue useInSurvival;
+  private static final net.minecraftforge.common.ForgeConfigSpec$BooleanValue useForAnyone;
+  private static final net.minecraftforge.common.ForgeConfigSpec$BooleanValue useBindingRemotes;
+  private static final net.minecraftforge.common.ForgeConfigSpec$BooleanValue useRemotes;
+  private static final net.minecraftforge.common.ForgeConfigSpec$BooleanValue useWhitelist;
+  private static final net.minecraftforge.common.ForgeConfigSpec$BooleanValue blackWhitelist;
+  private static final net.minecraftforge.common.ForgeConfigSpec$BooleanValue allowSaving;
+  private static final net.minecraftforge.common.ForgeConfigSpec$ConfigValue<java.util.List<? extends java.lang.String>> whitelist;
+  private static final net.minecraftforge.common.ForgeConfigSpec$BooleanValue overrideServerConfig;
+  private static final net.minecraftforge.common.ForgeConfigSpec$BooleanValue clientUseMultimedia;
+  private static final net.minecraftforge.common.ForgeConfigSpec$BooleanValue clientKeepsRendering;
+  private static final net.minecraftforge.common.ForgeConfigSpec$BooleanValue clientShaderMode;
+  private static final net.minecraftforge.common.ForgeConfigSpec$BooleanValue forceDevMode;
+  private static final net.minecraftforge.common.ForgeConfigSpec SERVER_SPEC;
+  private static final net.minecraftforge.common.ForgeConfigSpec CLIENT_SPEC;
+  public me.srrapero720.waterframes.DisplaysConfig();
+  public static void init(net.minecraftforge.fml.ModLoadingContext);
+  public static float maxWidth();
+  public static float maxHeight();
+  public static float maxWidth(float);
+  public static float maxHeight(float);
+  public static int maxRenDis();
+  public static int maxRenDis(int);
+  public static float maxProjDis();
+  public static float maxProjDis(float);
+  public static boolean keepsRendering();
+  public static boolean useLightOnPlay();
+  public static boolean forceLightOnPlay();
+  public static boolean useLagTickCorrection();
+  public static int maxVolDis();
+  public static int maxVolDis(int);
+  public static boolean useMasterVolume();
+  public static boolean vsEurekaCompat();
+  public static int maxVol();
+  public static int maxVol(int);
+  public static boolean useMultimedia();
+  public static boolean useRedstone();
+  public static boolean useMasterModeRedstone();
+  public static int maxRcDis();
+  public static boolean shaderMode();
+  public static void shaderMode(boolean);
+  public static boolean useInAdv();
+  public static boolean useInSurv();
+  public static boolean useForAnyone();
+  public static boolean useWhitelist();
+  public static boolean useWhitelist(boolean);
+  public static boolean toggleWhitelist();
+  public static void addOnWhitelist(java.lang.String);
+  public static boolean removeOnWhitelist(java.lang.String);
+  public static boolean isWhiteListed(java.net.URI);
+  public static <T> java.util.Set<T> mutableSet(java.util.Iterator<T>);
+  public static boolean canSave(net.minecraft.world.entity.player.Player, java.lang.String);
+  public static boolean canInteractBlock(net.minecraft.world.entity.player.Player, me.srrapero720.waterframes.common.block.DisplayBlock);
+  public static boolean canInteractRemote(net.minecraft.world.entity.player.Player);
+  public static boolean canBindRemote(net.minecraft.world.entity.player.Player);
+  public static boolean isAdmin(net.minecraft.world.entity.player.Player);
+  public static boolean isOwner(net.minecraft.world.entity.player.Player);
+  public static boolean isDevMode();
+  public static void setPlaylistMode(boolean);
+  private static boolean lambda$static$0(java.lang.Object);
+  static {};
+}
+=== me/srrapero720/waterframes/DisplaysRegistry
+Compiled from "DisplaysRegistry.java"
+public class me.srrapero720.waterframes.DisplaysRegistry {
+  private static final net.minecraftforge.registries.DeferredRegister<net.minecraft.world.item.CreativeModeTab> TABS;
+  private static final net.minecraftforge.registries.DeferredRegister<net.minecraft.world.item.Item> ITEMS;
+  private static final net.minecraftforge.registries.DeferredRegister<net.minecraft.world.level.block.Block> BLOCKS;
+  private static final net.minecraftforge.registries.DeferredRegister<net.minecraft.world.level.block.entity.BlockEntityType<?>> TILES;
+  public static final net.minecraftforge.registries.RegistryObject<me.srrapero720.waterframes.common.block.DisplayBlock> FRAME;
+  public static final net.minecraftforge.registries.RegistryObject<me.srrapero720.waterframes.common.block.DisplayBlock> PROJECTOR;
+  public static final net.minecraftforge.registries.RegistryObject<me.srrapero720.waterframes.common.block.DisplayBlock> TV;
+  public static final net.minecraftforge.registries.RegistryObject<me.srrapero720.waterframes.common.block.DisplayBlock> BIG_TV;
+  public static final net.minecraftforge.registries.RegistryObject<me.srrapero720.waterframes.common.block.DisplayBlock> TV_BOX;
+  public static final net.minecraftforge.registries.RegistryObject<net.minecraft.world.item.Item> REMOTE_ITEM;
+  public static final net.minecraftforge.registries.RegistryObject<net.minecraft.world.item.Item> FRAME_ITEM;
+  public static final net.minecraftforge.registries.RegistryObject<net.minecraft.world.item.Item> PROJECTOR_ITEM;
+  public static final net.minecraftforge.registries.RegistryObject<net.minecraft.world.item.Item> TV_ITEM;
+  public static final net.minecraftforge.registries.RegistryObject<net.minecraft.world.item.Item> BIG_TV_ITEM;
+  public static final net.minecraftforge.registries.RegistryObject<net.minecraft.world.item.Item> TV_BOX_ITEM;
+  public static final net.minecraftforge.registries.RegistryObject<net.minecraft.world.level.block.entity.BlockEntityType<me.srrapero720.waterframes.common.block.entity.DisplayTile>> TILE_FRAME;
+  public static final net.minecraftforge.registries.RegistryObject<net.minecraft.world.level.block.entity.BlockEntityType<me.srrapero720.waterframes.common.block.entity.DisplayTile>> TILE_PROJECTOR;
+  public static final net.minecraftforge.registries.RegistryObject<net.minecraft.world.level.block.entity.BlockEntityType<me.srrapero720.waterframes.common.block.entity.DisplayTile>> TILE_TV;
+  public static final net.minecraftforge.registries.RegistryObject<net.minecraft.world.level.block.entity.BlockEntityType<me.srrapero720.waterframes.common.block.entity.DisplayTile>> TILE_BIG_TV;
+  public static final net.minecraftforge.registries.RegistryObject<net.minecraft.world.level.block.entity.BlockEntityType<me.srrapero720.waterframes.common.block.entity.DisplayTile>> TILE_TV_BOX;
+  public static final net.minecraftforge.registries.RegistryObject<net.minecraft.world.item.CreativeModeTab> WATERTAB;
+  public static final net.minecraftforge.server.permission.nodes.PermissionNode<java.lang.Boolean> PERM_DISPLAYS_EDIT;
+  public static final net.minecraftforge.server.permission.nodes.PermissionNode<java.lang.Boolean> PERM_DISPLAYS_INTERACT;
+  public static final net.minecraftforge.server.permission.nodes.PermissionNode<java.lang.Boolean> PERM_DISPLAYS_INTERACT_FRAME;
+  public static final net.minecraftforge.server.permission.nodes.PermissionNode<java.lang.Boolean> PERM_DISPLAYS_INTERACT_PROJECTOR;
+  public static final net.minecraftforge.server.permission.nodes.PermissionNode<java.lang.Boolean> PERM_DISPLAYS_INTERACT_TV;
+  public static final net.minecraftforge.server.permission.nodes.PermissionNode<java.lang.Boolean> PERM_REMOTE_INTERACT;
+  public static final net.minecraftforge.server.permission.nodes.PermissionNode<java.lang.Boolean> PERM_REMOTE_BIND;
+  public static final net.minecraftforge.server.permission.nodes.PermissionNode<java.lang.Boolean> PERM_WHITELIST_BYPASS;
+  public me.srrapero720.waterframes.DisplaysRegistry();
+  private static net.minecraftforge.server.permission.nodes.PermissionNode<java.lang.Boolean> permission(java.lang.String, boolean, java.lang.String, java.lang.String);
+  public static boolean getPermBoolean(java.util.UUID, net.minecraftforge.server.permission.nodes.PermissionNode<java.lang.Boolean>);
+  private static net.minecraftforge.registries.RegistryObject<net.minecraft.world.level.block.entity.BlockEntityType<me.srrapero720.waterframes.common.block.entity.DisplayTile>> tile(java.lang.String, net.minecraft.world.level.block.entity.BlockEntityType$BlockEntitySupplier<me.srrapero720.waterframes.common.block.entity.DisplayTile>, java.util.function.Supplier<me.srrapero720.waterframes.common.block.DisplayBlock>);
+  private static net.minecraft.world.item.Item$Properties remoteProp();
+  private static net.minecraft.world.item.Item$Properties prop();
+  public static void init(net.minecraftforge.eventbus.api.IEventBus);
+  public static void registerPermissions(net.minecraftforge.server.permission.events.PermissionGatherEvent$Nodes);
+  public static void registerCommands(net.minecraftforge.event.RegisterCommandsEvent);
+  public static void registerCommands(net.minecraftforge.client.event.RegisterClientCommandsEvent);
+  public static void registerTexture(net.minecraft.resources.ResourceLocation, net.minecraft.client.renderer.texture.AbstractTexture);
+  public static void unregisterTexture(net.minecraft.resources.ResourceLocation);
+  private static net.minecraft.world.level.block.entity.BlockEntityType lambda$tile$9(net.minecraft.world.level.block.entity.BlockEntityType$BlockEntitySupplier, java.util.function.Supplier);
+  private static java.lang.Boolean lambda$permission$8(boolean, net.minecraft.server.level.ServerPlayer, java.util.UUID, net.minecraftforge.server.permission.nodes.PermissionDynamicContext[]);
+  private static net.minecraft.world.item.CreativeModeTab lambda$static$7();
+  private static net.minecraft.world.item.ItemStack lambda$static$6();
+  private static net.minecraft.world.item.Item lambda$static$5();
+  private static net.minecraft.world.item.Item lambda$static$4();
+  private static net.minecraft.world.item.Item lambda$static$3();
+  private static net.minecraft.world.item.Item lambda$static$2();
+  private static net.minecraft.world.item.Item lambda$static$1();
+  private static net.minecraft.world.item.Item lambda$static$0();
+  static {};
+}
+=== me/srrapero720/waterframes/WaterFrames
+Compiled from "WaterFrames.java"
+public class me.srrapero720.waterframes.WaterFrames {
+  public static final java.lang.String ID;
+  public static final java.lang.String NAME;
+  public static final org.apache.logging.log4j.Logger LOGGER;
+  public static final net.minecraft.resources.ResourceLocation LOADING_ANIMATION;
+  public static final long SYNC_TIME;
+  private static int ticks;
+  public me.srrapero720.waterframes.WaterFrames(net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext);
+  public static net.minecraft.resources.ResourceLocation asResource(java.lang.String);
+  public static net.minecraft.resources.ResourceLocation asResource(int);
+  public static boolean isInstalled(java.lang.String);
+  public static java.net.URI createURI(java.lang.String);
+  public static java.lang.String composeURIString(java.util.LinkedList<java.net.URI>);
+  public static java.util.LinkedList<java.net.URI> decomposeURIString(java.lang.String);
+  public static boolean isInstalled(java.lang.String...);
+  public static double getDistance(me.srrapero720.waterframes.common.block.entity.DisplayTile, net.minecraft.core.Position);
+  public static double getDistance(net.minecraft.world.level.Level, net.minecraft.core.BlockPos, net.minecraft.core.Position);
+  public static float deltaFrames();
+  public static void tick();
+  public static int getTicks();
+  public static void onClientTickEvent(net.minecraftforge.event.TickEvent$ClientTickEvent);
+  static {};
+}
+=== me/srrapero720/waterframes/client/display/Display
+Compiled from "Display.java"
+public class me.srrapero720.waterframes.client.display.Display {
+  private static final org.apache.logging.log4j.Marker IT;
+  private static final it.unimi.dsi.fastutil.ints.Int2ObjectOpenHashMap<net.minecraft.resources.ResourceLocation> TEXTURES;
+  private org.watermedia.api.player.videolan.VideoPlayer mediaPlayer;
+  private final org.watermedia.api.image.ImageCache imageCache;
+  private final me.srrapero720.waterframes.common.block.entity.DisplayTile tile;
+  private boolean notVideo;
+  private int currentVolume;
+  private long currentLastTime;
+  private me.srrapero720.waterframes.client.display.Display$Mode displayMode;
+  private boolean stream;
+  private boolean synced;
+  private boolean released;
+  public me.srrapero720.waterframes.client.display.Display(me.srrapero720.waterframes.common.block.entity.DisplayTile);
+  private void switchVideoMode();
+  public int width();
+  public int height();
+  public int texture();
+  public void preRender();
+  public net.minecraft.resources.ResourceLocation getTextureId();
+  public int durationInTicks();
+  public long duration();
+  public boolean canTick();
+  public boolean canRender();
+  public void syncDuration();
+  public void forceSeek();
+  public void tick();
+  public boolean isReady();
+  public boolean isBuffering();
+  public boolean isBroken();
+  public boolean isNotVideo();
+  public boolean isLoading();
+  public boolean isReleased();
+  public void setPauseMode(boolean);
+  public void setMuteMode(boolean);
+  public void release();
+  public int rangedVol(int, int, int);
+  private static net.minecraft.resources.ResourceLocation lambda$getTextureId$1(int, java.lang.Integer);
+  private static void lambda$new$0(org.watermedia.api.image.ImageRenderer);
+  static {};
+}
+=== me/srrapero720/waterframes/client/display/DisplayList
+Compiled from "DisplayList.java"
+public class me.srrapero720.waterframes.client.display.DisplayList {
+  public static final java.lang.Integer DEFAULT_SIZE;
+  private static volatile me.srrapero720.waterframes.client.display.Display[] displays;
+  private static int position;
+  private static boolean checkSize;
+  private static boolean paused;
+  public me.srrapero720.waterframes.client.display.DisplayList();
+  public static void add(me.srrapero720.waterframes.client.display.Display);
+  public static void pause();
+  public static void resume();
+  public static void remove(int);
+  public static void remove(me.srrapero720.waterframes.client.display.Display);
+  public static void release();
+  private static int copyData$resetPosition(me.srrapero720.waterframes.client.display.Display[], me.srrapero720.waterframes.client.display.Display[]);
+  public static void onUnloadingLevel(net.minecraftforge.event.level.LevelEvent$Unload);
+  public static void onClientPause(boolean);
+  static {};
+}
+=== me/srrapero720/waterframes/client/rendering/DisplayRenderer
+Compiled from "DisplayRenderer.java"
+public class me.srrapero720.waterframes.client.rendering.DisplayRenderer implements net.minecraft.client.renderer.blockentity.BlockEntityRenderer<me.srrapero720.waterframes.common.block.entity.DisplayTile> {
+  private static final java.util.function.Function<net.minecraft.resources.ResourceLocation, net.minecraft.client.renderer.RenderType> BLOCK_TRANSLUCENT_CULL_CUSTOM_TEXTURE;
+  private final net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider$Context context;
+  public me.srrapero720.waterframes.client.rendering.DisplayRenderer(net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider$Context);
+  public boolean shouldRenderOffScreen(me.srrapero720.waterframes.common.block.entity.DisplayTile);
+  public boolean shouldRender(me.srrapero720.waterframes.common.block.entity.DisplayTile, net.minecraft.world.phys.Vec3);
+  public void render(me.srrapero720.waterframes.common.block.entity.DisplayTile, float, com.mojang.blaze3d.vertex.PoseStack, net.minecraft.client.renderer.MultiBufferSource, int, int);
+  public void vertex(com.mojang.blaze3d.vertex.PoseStack, net.minecraft.client.renderer.MultiBufferSource, team.creative.creativecore.common.util.math.box.AlignedBox, team.creative.creativecore.common.util.math.box.BoxFace, team.creative.creativecore.common.util.math.base.Facing, int, int, boolean, boolean, boolean, boolean, int, int, int, int, net.minecraft.resources.ResourceLocation);
+  public void vertex(com.mojang.blaze3d.vertex.PoseStack, com.mojang.blaze3d.vertex.VertexConsumer, team.creative.creativecore.common.util.math.box.AlignedBox, team.creative.creativecore.common.util.math.box.BoxFace, team.creative.creativecore.common.util.math.box.BoxCorner, team.creative.creativecore.common.util.math.base.Facing, int, int, boolean, boolean, int, int, int, int);
+  public team.creative.creativecore.common.util.math.box.AlignedBox getLoadingBox(me.srrapero720.waterframes.common.block.entity.DisplayTile, team.creative.creativecore.common.util.math.box.AlignedBox, team.creative.creativecore.common.util.math.base.Facing);
+  public boolean m_142756_(net.minecraft.world.level.block.entity.BlockEntity, net.minecraft.world.phys.Vec3);
+  public boolean m_5932_(net.minecraft.world.level.block.entity.BlockEntity);
+  public void m_6922_(net.minecraft.world.level.block.entity.BlockEntity, float, com.mojang.blaze3d.vertex.PoseStack, net.minecraft.client.renderer.MultiBufferSource, int, int);
+  private static net.minecraft.client.renderer.RenderType lambda$static$0(net.minecraft.resources.ResourceLocation);
+  static {};
+}
+=== me/srrapero720/waterframes/client/rendering/TextureWrapper
+Compiled from "TextureWrapper.java"
+public class me.srrapero720.waterframes.client.rendering.TextureWrapper extends net.minecraft.client.renderer.texture.AbstractTexture {
+  public me.srrapero720.waterframes.client.rendering.TextureWrapper(int);
+  public int m_117963_();
+  public void m_6704_(net.minecraft.server.packs.resources.ResourceManager);
+  public void m_117964_();
+  public void close();
+}
+=== me/srrapero720/waterframes/common/block/BigTvBlock
+Compiled from "BigTvBlock.java"
+public class me.srrapero720.waterframes.common.block.BigTvBlock extends me.srrapero720.waterframes.common.block.DisplayBlock {
+  public me.srrapero720.waterframes.common.block.BigTvBlock();
+  public net.minecraft.world.level.block.state.properties.DirectionProperty getFacing();
+  public net.minecraftforge.server.permission.nodes.PermissionNode<java.lang.Boolean> getPermissionNode();
+  public static team.creative.creativecore.common.util.math.box.AlignedBox box(net.minecraft.core.Direction, net.minecraft.core.Direction, boolean);
+  public net.minecraft.world.phys.shapes.VoxelShape m_5940_(net.minecraft.world.level.block.state.BlockState, net.minecraft.world.level.BlockGetter, net.minecraft.core.BlockPos, net.minecraft.world.phys.shapes.CollisionContext);
+  public net.minecraft.world.level.block.state.BlockState m_5573_(net.minecraft.world.item.context.BlockPlaceContext);
+  public net.minecraft.world.level.block.entity.BlockEntity m_142194_(net.minecraft.core.BlockPos, net.minecraft.world.level.block.state.BlockState);
+}
+=== me/srrapero720/waterframes/common/block/DisplayBlock
+Compiled from "DisplayBlock.java"
+public abstract class me.srrapero720.waterframes.common.block.DisplayBlock extends net.minecraft.world.level.block.BaseEntityBlock implements team.creative.creativecore.common.gui.creator.BlockGuiCreator,net.minecraft.world.level.block.SimpleWaterloggedBlock {
+  public static final net.minecraft.world.level.block.state.properties.BooleanProperty WATERLOGGED;
+  public static final net.minecraft.world.level.block.state.properties.BooleanProperty POWERED;
+  public static final net.minecraft.world.level.block.state.properties.BooleanProperty VISIBLE;
+  public static final net.minecraft.world.level.block.state.properties.DirectionProperty ATTACHED_FACE;
+  protected static final net.minecraft.world.level.block.state.BlockBehaviour$Properties PROPERTIES;
+  protected me.srrapero720.waterframes.common.block.DisplayBlock();
+  protected me.srrapero720.waterframes.common.block.DisplayBlock(net.minecraft.world.level.block.state.BlockBehaviour$Properties);
+  public abstract net.minecraft.world.level.block.state.properties.DirectionProperty getFacing();
+  public net.minecraftforge.server.permission.nodes.PermissionNode<java.lang.Boolean> getPermissionNode();
+  public team.creative.creativecore.common.gui.GuiLayer create(net.minecraft.nbt.CompoundTag, net.minecraft.world.level.Level, net.minecraft.core.BlockPos, net.minecraft.world.level.block.state.BlockState, net.minecraft.world.entity.player.Player);
+  public net.minecraft.world.level.block.state.BlockState m_7417_(net.minecraft.world.level.block.state.BlockState, net.minecraft.core.Direction, net.minecraft.world.level.block.state.BlockState, net.minecraft.world.level.LevelAccessor, net.minecraft.core.BlockPos, net.minecraft.core.BlockPos);
+  public net.minecraft.world.InteractionResult m_6227_(net.minecraft.world.level.block.state.BlockState, net.minecraft.world.level.Level, net.minecraft.core.BlockPos, net.minecraft.world.entity.player.Player, net.minecraft.world.InteractionHand, net.minecraft.world.phys.BlockHitResult);
+  private double randomNegative(double);
+  public boolean canConnectRedstone(net.minecraft.world.level.block.state.BlockState, net.minecraft.world.level.BlockGetter, net.minecraft.core.BlockPos, net.minecraft.core.Direction);
+  public void m_49959_(net.minecraft.world.level.block.state.BlockState);
+  protected void m_7926_(net.minecraft.world.level.block.state.StateDefinition$Builder<net.minecraft.world.level.block.Block, net.minecraft.world.level.block.state.BlockState>);
+  public net.minecraft.world.level.block.state.BlockState m_5573_(net.minecraft.world.item.context.BlockPlaceContext);
+  public net.minecraft.world.level.block.RenderShape m_7514_(net.minecraft.world.level.block.state.BlockState);
+  public net.minecraft.world.phys.shapes.VoxelShape m_6079_(net.minecraft.world.level.block.state.BlockState, net.minecraft.world.level.BlockGetter, net.minecraft.core.BlockPos);
+  public <T extends net.minecraft.world.level.block.entity.BlockEntity> net.minecraft.world.level.block.entity.BlockEntityTicker<T> m_142354_(net.minecraft.world.level.Level, net.minecraft.world.level.block.state.BlockState, net.minecraft.world.level.block.entity.BlockEntityType<T>);
+  public void m_6861_(net.minecraft.world.level.block.state.BlockState, net.minecraft.world.level.Level, net.minecraft.core.BlockPos, net.minecraft.world.level.block.Block, net.minecraft.core.BlockPos, boolean);
+  public boolean m_7278_(net.minecraft.world.level.block.state.BlockState);
+  public int m_6782_(net.minecraft.world.level.block.state.BlockState, net.minecraft.world.level.Level, net.minecraft.core.BlockPos);
+  public int getLightEmission(net.minecraft.world.level.block.state.BlockState, net.minecraft.world.level.BlockGetter, net.minecraft.core.BlockPos);
+  public float m_7749_(net.minecraft.world.level.block.state.BlockState, net.minecraft.world.level.BlockGetter, net.minecraft.core.BlockPos);
+  public boolean m_180643_(net.minecraft.world.level.block.state.BlockState, net.minecraft.world.level.BlockGetter, net.minecraft.core.BlockPos);
+  public net.minecraft.world.level.material.PushReaction getPistonPushReaction(net.minecraft.world.level.block.state.BlockState);
+  public net.minecraft.world.level.material.FluidState m_5888_(net.minecraft.world.level.block.state.BlockState);
+  public net.minecraft.world.level.block.state.BlockState rotate(net.minecraft.world.level.block.state.BlockState, net.minecraft.world.level.LevelAccessor, net.minecraft.core.BlockPos, net.minecraft.world.level.block.Rotation);
+  public net.minecraft.world.level.block.state.BlockState m_6843_(net.minecraft.world.level.block.state.BlockState, net.minecraft.world.level.block.Rotation);
+  public net.minecraft.world.level.block.state.BlockState m_6943_(net.minecraft.world.level.block.state.BlockState, net.minecraft.world.level.block.Mirror);
+  private static void lambda$getTicker$0(net.minecraft.world.level.Level, net.minecraft.core.BlockPos, net.minecraft.world.level.block.state.BlockState, net.minecraft.world.level.block.entity.BlockEntity);
+  static {};
+}
+=== me/srrapero720/waterframes/common/block/FrameBlock
+Compiled from "FrameBlock.java"
+public class me.srrapero720.waterframes.common.block.FrameBlock extends me.srrapero720.waterframes.common.block.DisplayBlock {
+  public static final float THICKNESS;
+  public me.srrapero720.waterframes.common.block.FrameBlock();
+  public net.minecraft.world.level.block.state.properties.DirectionProperty getFacing();
+  public net.minecraftforge.server.permission.nodes.PermissionNode<java.lang.Boolean> getPermissionNode();
+  public net.minecraft.world.phys.shapes.VoxelShape m_5940_(net.minecraft.world.level.block.state.BlockState, net.minecraft.world.level.BlockGetter, net.minecraft.core.BlockPos, net.minecraft.world.phys.shapes.CollisionContext);
+  protected void m_7926_(net.minecraft.world.level.block.state.StateDefinition$Builder<net.minecraft.world.level.block.Block, net.minecraft.world.level.block.state.BlockState>);
+  public void m_49959_(net.minecraft.world.level.block.state.BlockState);
+  public net.minecraft.world.level.block.state.BlockState m_5573_(net.minecraft.world.item.context.BlockPlaceContext);
+  public net.minecraft.world.level.block.entity.BlockEntity m_142194_(net.minecraft.core.BlockPos, net.minecraft.world.level.block.state.BlockState);
+}
+=== me/srrapero720/waterframes/common/block/ProjectorBlock
+Compiled from "ProjectorBlock.java"
+public class me.srrapero720.waterframes.common.block.ProjectorBlock extends me.srrapero720.waterframes.common.block.DisplayBlock {
+  public me.srrapero720.waterframes.common.block.ProjectorBlock();
+  public net.minecraft.world.level.block.state.properties.DirectionProperty getFacing();
+  public net.minecraftforge.server.permission.nodes.PermissionNode<java.lang.Boolean> getPermissionNode();
+  public net.minecraft.world.phys.shapes.VoxelShape m_5940_(net.minecraft.world.level.block.state.BlockState, net.minecraft.world.level.BlockGetter, net.minecraft.core.BlockPos, net.minecraft.world.phys.shapes.CollisionContext);
+  public void m_49959_(net.minecraft.world.level.block.state.BlockState);
+  protected void m_7926_(net.minecraft.world.level.block.state.StateDefinition$Builder<net.minecraft.world.level.block.Block, net.minecraft.world.level.block.state.BlockState>);
+  public net.minecraft.world.level.block.entity.BlockEntity m_142194_(net.minecraft.core.BlockPos, net.minecraft.world.level.block.state.BlockState);
+}
+=== me/srrapero720/waterframes/common/block/TVBoxBlock
+Compiled from "TVBoxBlock.java"
+public class me.srrapero720.waterframes.common.block.TVBoxBlock extends me.srrapero720.waterframes.common.block.DisplayBlock {
+  private static final team.creative.creativecore.common.util.math.box.AlignedBox STATIC_BOX;
+  protected static final net.minecraft.world.level.block.state.BlockBehaviour$Properties TV_BOX_PROPERTIES;
+  public me.srrapero720.waterframes.common.block.TVBoxBlock();
+  public net.minecraft.world.level.block.state.properties.DirectionProperty getFacing();
+  public net.minecraftforge.server.permission.nodes.PermissionNode<java.lang.Boolean> getPermissionNode();
+  public static team.creative.creativecore.common.util.math.box.AlignedBox box(net.minecraft.core.Direction, boolean);
+  public net.minecraft.world.level.block.state.BlockState m_5573_(net.minecraft.world.item.context.BlockPlaceContext);
+  public net.minecraft.world.phys.shapes.VoxelShape m_5940_(net.minecraft.world.level.block.state.BlockState, net.minecraft.world.level.BlockGetter, net.minecraft.core.BlockPos, net.minecraft.world.phys.shapes.CollisionContext);
+  public float m_7749_(net.minecraft.world.level.block.state.BlockState, net.minecraft.world.level.BlockGetter, net.minecraft.core.BlockPos);
+  public boolean m_180643_(net.minecraft.world.level.block.state.BlockState, net.minecraft.world.level.BlockGetter, net.minecraft.core.BlockPos);
+  public net.minecraft.world.level.material.PushReaction getPistonPushReaction(net.minecraft.world.level.block.state.BlockState);
+  public net.minecraft.world.level.block.entity.BlockEntity m_142194_(net.minecraft.core.BlockPos, net.minecraft.world.level.block.state.BlockState);
+  static {};
+}
+=== me/srrapero720/waterframes/common/block/TvBlock
+Compiled from "TvBlock.java"
+public class me.srrapero720.waterframes.common.block.TvBlock extends me.srrapero720.waterframes.common.block.DisplayBlock {
+  public me.srrapero720.waterframes.common.block.TvBlock();
+  public net.minecraft.world.level.block.state.properties.DirectionProperty getFacing();
+  public net.minecraftforge.server.permission.nodes.PermissionNode<java.lang.Boolean> getPermissionNode();
+  public static team.creative.creativecore.common.util.math.box.AlignedBox box(net.minecraft.core.Direction, net.minecraft.core.Direction, boolean);
+  public net.minecraft.world.phys.shapes.VoxelShape m_5940_(net.minecraft.world.level.block.state.BlockState, net.minecraft.world.level.BlockGetter, net.minecraft.core.BlockPos, net.minecraft.world.phys.shapes.CollisionContext);
+  public net.minecraft.world.level.block.state.BlockState m_5573_(net.minecraft.world.item.context.BlockPlaceContext);
+  public net.minecraft.world.level.block.entity.BlockEntity m_142194_(net.minecraft.core.BlockPos, net.minecraft.world.level.block.state.BlockState);
+}
+=== me/srrapero720/waterframes/common/block/data/DisplayCaps
+Compiled from "DisplayCaps.java"
+public final class me.srrapero720.waterframes.common.block.data.DisplayCaps extends java.lang.Record {
+  private final boolean renderBehind;
+  private final boolean projects;
+  private final boolean resizes;
+  private final float growSize;
+  private final me.srrapero720.waterframes.common.block.data.DisplayCaps$DisplayGrowMax growMax;
+  private final me.srrapero720.waterframes.common.block.data.DisplayCaps$Display2BoolFunction invertedFace;
+  private final me.srrapero720.waterframes.common.block.data.DisplayCaps$BoxFunction box;
+  public static final me.srrapero720.waterframes.common.block.data.DisplayCaps$Display2BoolFunction FALSE;
+  public static final me.srrapero720.waterframes.common.block.data.DisplayCaps$Display2BoolFunction TRUE;
+  public static final me.srrapero720.waterframes.common.block.data.DisplayCaps$DisplayGrowMax DEFAULT_GROW;
+  public static final me.srrapero720.waterframes.common.block.data.DisplayCaps FRAME;
+  public static final me.srrapero720.waterframes.common.block.data.DisplayCaps PROJECTOR;
+  public static final me.srrapero720.waterframes.common.block.data.DisplayCaps TV;
+  public static final me.srrapero720.waterframes.common.block.data.DisplayCaps BIG_TV;
+  public static final me.srrapero720.waterframes.common.block.data.DisplayCaps TV_BOX;
+  public me.srrapero720.waterframes.common.block.data.DisplayCaps(boolean, boolean, boolean, float, me.srrapero720.waterframes.common.block.data.DisplayCaps$BoxFunction);
+  public me.srrapero720.waterframes.common.block.data.DisplayCaps(boolean, boolean, boolean, float, me.srrapero720.waterframes.common.block.data.DisplayCaps$DisplayGrowMax, me.srrapero720.waterframes.common.block.data.DisplayCaps$Display2BoolFunction, me.srrapero720.waterframes.common.block.data.DisplayCaps$BoxFunction);
+  public boolean invertedFace(me.srrapero720.waterframes.common.block.entity.DisplayTile);
+  public boolean growMax(me.srrapero720.waterframes.common.block.entity.DisplayTile, team.creative.creativecore.common.util.math.base.Facing, boolean);
+  public team.creative.creativecore.common.util.math.box.AlignedBox getBox(me.srrapero720.waterframes.common.block.entity.DisplayTile, net.minecraft.core.Direction, net.minecraft.core.Direction, boolean);
+  public final java.lang.String toString();
+  public final int hashCode();
+  public final boolean equals(java.lang.Object);
+  public boolean renderBehind();
+  public boolean projects();
+  public boolean resizes();
+  public float growSize();
+  public me.srrapero720.waterframes.common.block.data.DisplayCaps$DisplayGrowMax growMax();
+  public me.srrapero720.waterframes.common.block.data.DisplayCaps$Display2BoolFunction invertedFace();
+  public me.srrapero720.waterframes.common.block.data.DisplayCaps$BoxFunction box();
+  private static team.creative.creativecore.common.util.math.box.AlignedBox lambda$static$9(me.srrapero720.waterframes.common.block.entity.DisplayTile, net.minecraft.core.Direction, net.minecraft.core.Direction, boolean);
+  private static team.creative.creativecore.common.util.math.box.AlignedBox lambda$static$8(me.srrapero720.waterframes.common.block.entity.DisplayTile, net.minecraft.core.Direction, net.minecraft.core.Direction, boolean);
+  private static team.creative.creativecore.common.util.math.box.AlignedBox lambda$static$7(me.srrapero720.waterframes.common.block.entity.DisplayTile, net.minecraft.core.Direction, net.minecraft.core.Direction, boolean);
+  private static boolean lambda$static$6(me.srrapero720.waterframes.common.block.entity.DisplayTile);
+  private static boolean lambda$static$5(me.srrapero720.waterframes.common.block.entity.DisplayTile, team.creative.creativecore.common.util.math.base.Facing, boolean);
+  private static team.creative.creativecore.common.util.math.box.AlignedBox lambda$static$4(me.srrapero720.waterframes.common.block.entity.DisplayTile, net.minecraft.core.Direction, net.minecraft.core.Direction, boolean);
+  private static team.creative.creativecore.common.util.math.box.AlignedBox lambda$static$3(me.srrapero720.waterframes.common.block.entity.DisplayTile, net.minecraft.core.Direction, net.minecraft.core.Direction, boolean);
+  private static boolean lambda$static$2(me.srrapero720.waterframes.common.block.entity.DisplayTile, team.creative.creativecore.common.util.math.base.Facing, boolean);
+  private static boolean lambda$static$1(me.srrapero720.waterframes.common.block.entity.DisplayTile);
+  private static boolean lambda$static$0(me.srrapero720.waterframes.common.block.entity.DisplayTile);
+  static {};
+}
+=== me/srrapero720/waterframes/common/block/data/DisplayData
+Compiled from "DisplayData.java"
+public class me.srrapero720.waterframes.common.block.data.DisplayData {
+  public static final java.lang.String URL;
+  public static final java.lang.String URI_LIST;
+  public static final java.lang.String URI_INDEX;
+  public static final java.lang.String PLAYER_UUID;
+  public static final java.lang.String ACTIVE;
+  public static final java.lang.String MIN_X;
+  public static final java.lang.String MIN_Y;
+  public static final java.lang.String MAX_X;
+  public static final java.lang.String MAX_Y;
+  public static final java.lang.String FLIP_X;
+  public static final java.lang.String FLIP_Y;
+  public static final java.lang.String ROTATION;
+  public static final java.lang.String ALPHA;
+  public static final java.lang.String BRIGHTNESS;
+  public static final java.lang.String RENDER_DISTANCE;
+  public static final java.lang.String VOLUME;
+  public static final java.lang.String VOL_RANGE_MIN;
+  public static final java.lang.String VOL_RANGE_MAX;
+  public static final java.lang.String LOOP;
+  public static final java.lang.String PAUSED;
+  public static final java.lang.String MUTED;
+  public static final java.lang.String TICK;
+  public static final java.lang.String TIME;
+  public static final java.lang.String TICK_MAX;
+  public static final java.lang.String LIT;
+  public static final java.lang.String DATA_V;
+  public static final java.lang.String RENDER_BOTH_SIDES;
+  public static final java.lang.String PROJECTION_DISTANCE;
+  public static final java.lang.String AUDIO_OFFSET;
+  public static final short V;
+  public java.net.URI uri;
+  public java.util.LinkedList<java.net.URI> uris;
+  public int uri_index;
+  public java.util.UUID uuid;
+  public boolean active;
+  public org.joml.Vector2f min;
+  public org.joml.Vector2f max;
+  public boolean flipX;
+  public boolean flipY;
+  public float rotation;
+  public int alpha;
+  public int brightness;
+  public int renderDistance;
+  public int volume;
+  public int maxVolumeDistance;
+  public int minVolumeDistance;
+  public boolean loop;
+  public boolean paused;
+  public boolean muted;
+  public boolean lit;
+  public int tick;
+  public int tickMax;
+  public boolean renderBothSides;
+  public float projectionDistance;
+  public float audioOffset;
+  public me.srrapero720.waterframes.common.block.data.DisplayData();
+  public boolean nextUri();
+  public boolean prevUri();
+  public boolean hasUri();
+  public java.net.URI getUri();
+  public me.srrapero720.waterframes.common.block.data.types.PositionHorizontal getPosX();
+  public me.srrapero720.waterframes.common.block.data.types.PositionVertical getPosY();
+  public float getWidth();
+  public float getHeight();
+  public void save(net.minecraft.nbt.CompoundTag, me.srrapero720.waterframes.common.block.entity.DisplayTile);
+  public void load(net.minecraft.nbt.CompoundTag, me.srrapero720.waterframes.common.block.entity.DisplayTile);
+  public void setAudioPosition(me.srrapero720.waterframes.common.block.data.types.AudioPosition);
+  public me.srrapero720.waterframes.common.block.data.types.AudioPosition getAudioPosition();
+  public void setWidth(float);
+  public void setWidth(me.srrapero720.waterframes.common.block.data.types.PositionHorizontal, float);
+  public void setHeight(float);
+  public void setHeight(me.srrapero720.waterframes.common.block.data.types.PositionVertical, float);
+  private void restrictWidth();
+  public me.srrapero720.waterframes.common.block.data.DisplayData setProjectionDistance(float);
+  private void restrictHeight();
+  public static net.minecraft.nbt.CompoundTag build(me.srrapero720.waterframes.common.screens.PlayListScreen, me.srrapero720.waterframes.common.block.entity.DisplayTile);
+  public static net.minecraft.nbt.CompoundTag build(me.srrapero720.waterframes.common.screens.DisplayScreen, me.srrapero720.waterframes.common.block.entity.DisplayTile);
+  public static void syncList(me.srrapero720.waterframes.common.block.entity.DisplayTile, net.minecraft.world.entity.player.Player, net.minecraft.nbt.CompoundTag);
+  public static void sync(me.srrapero720.waterframes.common.block.entity.DisplayTile, net.minecraft.world.entity.player.Player, net.minecraft.nbt.CompoundTag);
+}
+=== me/srrapero720/waterframes/common/block/data/types/AudioPosition
+Compiled from "AudioPosition.java"
+public final class me.srrapero720.waterframes.common.block.data.types.AudioPosition extends java.lang.Enum<me.srrapero720.waterframes.common.block.data.types.AudioPosition> {
+  public static final me.srrapero720.waterframes.common.block.data.types.AudioPosition BLOCK;
+  public static final me.srrapero720.waterframes.common.block.data.types.AudioPosition PROJECTION;
+  public static final me.srrapero720.waterframes.common.block.data.types.AudioPosition CENTER;
+  public static final me.srrapero720.waterframes.common.block.data.types.AudioPosition[] VALUES;
+  private static final me.srrapero720.waterframes.common.block.data.types.AudioPosition[] $VALUES;
+  public static me.srrapero720.waterframes.common.block.data.types.AudioPosition[] values();
+  public static me.srrapero720.waterframes.common.block.data.types.AudioPosition valueOf(java.lang.String);
+  private me.srrapero720.waterframes.common.block.data.types.AudioPosition();
+  private static me.srrapero720.waterframes.common.block.data.types.AudioPosition[] $values();
+  static {};
+}
+=== me/srrapero720/waterframes/common/block/data/types/PositionHorizontal
+Compiled from "PositionHorizontal.java"
+public final class me.srrapero720.waterframes.common.block.data.types.PositionHorizontal extends java.lang.Enum<me.srrapero720.waterframes.common.block.data.types.PositionHorizontal> {
+  public static final me.srrapero720.waterframes.common.block.data.types.PositionHorizontal LEFT;
+  public static final me.srrapero720.waterframes.common.block.data.types.PositionHorizontal RIGHT;
+  public static final me.srrapero720.waterframes.common.block.data.types.PositionHorizontal CENTER;
+  public static final me.srrapero720.waterframes.common.block.data.types.PositionHorizontal[] VALUES;
+  private static final me.srrapero720.waterframes.common.block.data.types.PositionHorizontal[] $VALUES;
+  public static me.srrapero720.waterframes.common.block.data.types.PositionHorizontal[] values();
+  public static me.srrapero720.waterframes.common.block.data.types.PositionHorizontal valueOf(java.lang.String);
+  private me.srrapero720.waterframes.common.block.data.types.PositionHorizontal();
+  public me.srrapero720.waterframes.common.block.data.types.PositionHorizontal right();
+  public me.srrapero720.waterframes.common.block.data.types.PositionHorizontal left();
+  private static me.srrapero720.waterframes.common.block.data.types.PositionHorizontal[] $values();
+  static {};
+}
+=== me/srrapero720/waterframes/common/block/data/types/PositionVertical
+Compiled from "PositionVertical.java"
+public final class me.srrapero720.waterframes.common.block.data.types.PositionVertical extends java.lang.Enum<me.srrapero720.waterframes.common.block.data.types.PositionVertical> {
+  public static final me.srrapero720.waterframes.common.block.data.types.PositionVertical TOP;
+  public static final me.srrapero720.waterframes.common.block.data.types.PositionVertical BOTTOM;
+  public static final me.srrapero720.waterframes.common.block.data.types.PositionVertical CENTER;
+  public static final me.srrapero720.waterframes.common.block.data.types.PositionVertical[] VALUES;
+  private static final me.srrapero720.waterframes.common.block.data.types.PositionVertical[] $VALUES;
+  public static me.srrapero720.waterframes.common.block.data.types.PositionVertical[] values();
+  public static me.srrapero720.waterframes.common.block.data.types.PositionVertical valueOf(java.lang.String);
+  private me.srrapero720.waterframes.common.block.data.types.PositionVertical();
+  public me.srrapero720.waterframes.common.block.data.types.PositionVertical down();
+  public me.srrapero720.waterframes.common.block.data.types.PositionVertical up();
+  private static me.srrapero720.waterframes.common.block.data.types.PositionVertical[] $values();
+  static {};
+}
+=== me/srrapero720/waterframes/common/block/entity/BigTvTile
+Compiled from "BigTvTile.java"
+public class me.srrapero720.waterframes.common.block.entity.BigTvTile extends me.srrapero720.waterframes.common.block.entity.DisplayTile {
+  public me.srrapero720.waterframes.common.block.entity.BigTvTile(net.minecraft.core.BlockPos, net.minecraft.world.level.block.state.BlockState);
+}
+=== me/srrapero720/waterframes/common/block/entity/DisplayTile
+Compiled from "DisplayTile.java"
+public class me.srrapero720.waterframes.common.block.entity.DisplayTile extends net.minecraft.world.level.block.entity.BlockEntity {
+  private static int lagTickTime;
+  private static int lagTickCompensate;
+  public final me.srrapero720.waterframes.common.block.data.DisplayData data;
+  public final me.srrapero720.waterframes.common.block.data.DisplayCaps caps;
+  public org.watermedia.api.image.ImageCache imageCache;
+  public me.srrapero720.waterframes.client.display.Display display;
+  private boolean isReleased;
+  private int lightLevel;
+  private int analogRedstoneLevel;
+  public me.srrapero720.waterframes.common.block.entity.DisplayTile(me.srrapero720.waterframes.common.block.data.DisplayData, me.srrapero720.waterframes.common.block.data.DisplayCaps, net.minecraft.world.level.block.entity.BlockEntityType<?>, net.minecraft.core.BlockPos, net.minecraft.world.level.block.state.BlockState);
+  public static void setLagTickTime(long);
+  public static void clearLagTickTime();
+  public static void onTickLast(net.minecraftforge.event.TickEvent$ServerTickEvent);
+  public me.srrapero720.waterframes.client.display.Display activeDisplay();
+  public me.srrapero720.waterframes.client.display.Display requestDisplay();
+  public void m_183515_(net.minecraft.nbt.CompoundTag);
+  public void m_142466_(net.minecraft.nbt.CompoundTag);
+  private void cleanDisplay();
+  private void release();
+  public team.creative.creativecore.common.util.math.box.AlignedBox getRenderBox();
+  public net.minecraft.world.phys.AABB getRenderBoundingBox();
+  public void m_7651_();
+  public void onChunkUnloaded();
+  public net.minecraft.world.level.chunk.LevelChunk getChunk();
+  public int getLightLevel();
+  public int getAnalogOutput();
+  private int getLightLevel$internal();
+  private int getAnalogOutput$internal();
+  public void setActive(boolean, boolean);
+  public void setMute(boolean, boolean);
+  public void setPause(boolean, boolean);
+  public void setStop(boolean);
+  public void volumeUp(boolean);
+  public void volumeDown(boolean);
+  public void fastFoward(boolean);
+  public void rewind(boolean);
+  public void nextUri(boolean);
+  public void prevUri(boolean);
+  public void syncTime(boolean, int, int);
+  public void loop(boolean, boolean);
+  public void position(boolean, me.srrapero720.waterframes.common.block.data.types.PositionHorizontal, me.srrapero720.waterframes.common.block.data.types.PositionVertical);
+  public void tick(net.minecraft.world.level.block.state.BlockState);
+  public boolean isClient();
+  public boolean isServer();
+  public net.minecraft.core.Direction getDirection();
+  public net.minecraft.core.Direction getAttachedFace();
+  public boolean canHideModel();
+  public boolean isVisible();
+  public void setVisibility(boolean);
+  public me.srrapero720.waterframes.common.block.DisplayBlock getDisplayBlock();
+  public boolean isPowered();
+  public void handleUpdateTag(net.minecraft.nbt.CompoundTag);
+  public net.minecraft.nbt.CompoundTag m_5995_();
+  public net.minecraft.network.protocol.Packet<net.minecraft.network.protocol.game.ClientGamePacketListener> m_58483_();
+  public void setDirty();
+  public static team.creative.creativecore.common.util.math.box.AlignedBox getBasicBox(me.srrapero720.waterframes.common.block.entity.DisplayTile);
+}
+=== me/srrapero720/waterframes/common/block/entity/FrameTile
+Compiled from "FrameTile.java"
+public class me.srrapero720.waterframes.common.block.entity.FrameTile extends me.srrapero720.waterframes.common.block.entity.DisplayTile {
+  public me.srrapero720.waterframes.common.block.entity.FrameTile(net.minecraft.core.BlockPos, net.minecraft.world.level.block.state.BlockState);
+}
+=== me/srrapero720/waterframes/common/block/entity/ProjectorTile
+Compiled from "ProjectorTile.java"
+public class me.srrapero720.waterframes.common.block.entity.ProjectorTile extends me.srrapero720.waterframes.common.block.entity.DisplayTile {
+  public me.srrapero720.waterframes.common.block.entity.ProjectorTile(net.minecraft.core.BlockPos, net.minecraft.world.level.block.state.BlockState);
+}
+=== me/srrapero720/waterframes/common/block/entity/TVBoxTile
+Compiled from "TVBoxTile.java"
+public class me.srrapero720.waterframes.common.block.entity.TVBoxTile extends me.srrapero720.waterframes.common.block.entity.DisplayTile {
+  public me.srrapero720.waterframes.common.block.entity.TVBoxTile(net.minecraft.core.BlockPos, net.minecraft.world.level.block.state.BlockState);
+}
+=== me/srrapero720/waterframes/common/block/entity/TvTile
+Compiled from "TvTile.java"
+public class me.srrapero720.waterframes.common.block.entity.TvTile extends me.srrapero720.waterframes.common.block.entity.DisplayTile {
+  public me.srrapero720.waterframes.common.block.entity.TvTile(net.minecraft.core.BlockPos, net.minecraft.world.level.block.state.BlockState);
+}
+=== me/srrapero720/waterframes/common/commands/WaterFramesCommand
+Compiled from "WaterFramesCommand.java"
+public class me.srrapero720.waterframes.common.commands.WaterFramesCommand {
+  private static final org.apache.logging.log4j.Marker IT;
+  public static final net.minecraft.network.chat.Component ACTIVATED;
+  public static final net.minecraft.network.chat.Component DEACTIVATED;
+  public static net.minecraft.commands.arguments.item.ItemInput[] DEFAULT_INPUTS;
+  public me.srrapero720.waterframes.common.commands.WaterFramesCommand();
+  public static void register(com.mojang.brigadier.CommandDispatcher<net.minecraft.commands.CommandSourceStack>);
+  private static int enablePlaylistMode(net.minecraft.commands.CommandSourceStack, boolean);
+  public static void registerClient(com.mojang.brigadier.CommandDispatcher<net.minecraft.commands.CommandSourceStack>);
+  public static int setUrl(me.srrapero720.waterframes.common.block.entity.DisplayTile, net.minecraft.commands.CommandSourceStack, java.lang.String);
+  public static int setSize(me.srrapero720.waterframes.common.block.entity.DisplayTile, net.minecraft.commands.CommandSourceStack, float, float);
+  public static int setPosition(me.srrapero720.waterframes.common.block.entity.DisplayTile, net.minecraft.commands.CommandSourceStack, me.srrapero720.waterframes.common.block.data.types.PositionVertical, me.srrapero720.waterframes.common.block.data.types.PositionHorizontal);
+  public static int setRotation(me.srrapero720.waterframes.common.block.entity.DisplayTile, net.minecraft.commands.CommandSourceStack, float);
+  public static int setAlpha(me.srrapero720.waterframes.common.block.entity.DisplayTile, net.minecraft.commands.CommandSourceStack, int);
+  public static int setBrightness(me.srrapero720.waterframes.common.block.entity.DisplayTile, net.minecraft.commands.CommandSourceStack, int);
+  public static int setRenderDistance(me.srrapero720.waterframes.common.block.entity.DisplayTile, net.minecraft.commands.CommandSourceStack, int);
+  public static int setProjectionDistance(me.srrapero720.waterframes.common.block.entity.DisplayTile, net.minecraft.commands.CommandSourceStack, float);
+  public static int setPauseState(me.srrapero720.waterframes.common.block.entity.DisplayTile, net.minecraft.commands.CommandSourceStack, boolean);
+  public static int setTimeTick(me.srrapero720.waterframes.common.block.entity.DisplayTile, net.minecraft.commands.CommandSourceStack, long);
+  public static int auditURLAuthor(me.srrapero720.waterframes.common.block.entity.DisplayTile, net.minecraft.commands.CommandSourceStack);
+  public static int auditFramesRange(net.minecraft.commands.CommandSourceStack, net.minecraft.server.level.ServerPlayer, int);
+  public static int setVolume(me.srrapero720.waterframes.common.block.entity.DisplayTile, net.minecraft.commands.CommandSourceStack, int, int, int);
+  public static int giveSelfKit(net.minecraft.commands.CommandSourceStack) throws com.mojang.brigadier.exceptions.CommandSyntaxException;
+  public static int giveKit(net.minecraft.commands.CommandSourceStack, java.util.List<net.minecraft.server.level.ServerPlayer>) throws com.mojang.brigadier.exceptions.CommandSyntaxException;
+  public static int whitelist$toggle(net.minecraft.commands.CommandSourceStack);
+  public static int whitelist$remove(net.minecraft.commands.CommandSourceStack, java.lang.String);
+  public static int whitelist$add(net.minecraft.commands.CommandSourceStack, java.lang.String);
+  public static int watermedia$reloadAll(net.minecraft.commands.CommandSourceStack);
+  public static <E extends java.lang.Enum<E>> E getEnum(com.mojang.brigadier.context.CommandContext<net.minecraft.commands.CommandSourceStack>, java.lang.String, java.lang.Class<E>);
+  public static java.lang.String getStr(com.mojang.brigadier.context.CommandContext<net.minecraft.commands.CommandSourceStack>, java.lang.String);
+  public static byte getByte(com.mojang.brigadier.context.CommandContext<net.minecraft.commands.CommandSourceStack>, java.lang.String);
+  public static double getShort(com.mojang.brigadier.context.CommandContext<net.minecraft.commands.CommandSourceStack>, java.lang.String);
+  public static int getInt(com.mojang.brigadier.context.CommandContext<net.minecraft.commands.CommandSourceStack>, java.lang.String);
+  public static boolean getBoolean(com.mojang.brigadier.context.CommandContext<net.minecraft.commands.CommandSourceStack>, java.lang.String);
+  public static long getLong(com.mojang.brigadier.context.CommandContext<net.minecraft.commands.CommandSourceStack>, java.lang.String);
+  public static int getIntOr(com.mojang.brigadier.context.CommandContext<net.minecraft.commands.CommandSourceStack>, java.lang.String, int);
+  public static float getFloat(com.mojang.brigadier.context.CommandContext<net.minecraft.commands.CommandSourceStack>, java.lang.String);
+  public static double getDouble(com.mojang.brigadier.context.CommandContext<net.minecraft.commands.CommandSourceStack>, java.lang.String);
+  private static me.srrapero720.waterframes.common.block.entity.DisplayTile getTile(com.mojang.brigadier.context.CommandContext<net.minecraft.commands.CommandSourceStack>) throws com.mojang.brigadier.exceptions.CommandSyntaxException;
+  private static net.minecraft.network.chat.MutableComponent msgFailed(java.lang.String);
+  private static net.minecraft.network.chat.MutableComponent msgFailed(java.lang.String, java.lang.String);
+  private static java.util.function.Supplier<net.minecraft.network.chat.Component> msgSuccess(java.lang.String);
+  private static java.util.function.Supplier<net.minecraft.network.chat.Component> msgSuccess(java.lang.String, net.minecraft.network.chat.Component);
+  private static java.util.function.Supplier<net.minecraft.network.chat.Component> msgSuccess(java.lang.String, java.lang.String...);
+  private static net.minecraft.network.chat.MutableComponent msgSuccessSimple(java.lang.String, java.lang.String...);
+  public static boolean hasPermissions(net.minecraft.commands.CommandSourceStack);
+  private static net.minecraft.network.chat.Component lambda$msgSuccess$28(java.lang.String, java.lang.String[]);
+  private static net.minecraft.network.chat.Component lambda$msgSuccess$27(java.lang.String, net.minecraft.network.chat.Component);
+  private static net.minecraft.network.chat.Component lambda$msgSuccess$26(java.lang.String);
+  private static net.minecraft.network.chat.Component lambda$auditFramesRange$25(net.minecraft.network.chat.MutableComponent);
+  private static void lambda$auditFramesRange$24(java.util.Set, net.minecraft.core.BlockPos, net.minecraft.world.level.block.entity.BlockEntity);
+  private static int lambda$registerClient$23(com.mojang.brigadier.context.CommandContext) throws com.mojang.brigadier.exceptions.CommandSyntaxException;
+  private static int lambda$register$22(com.mojang.brigadier.context.CommandContext) throws com.mojang.brigadier.exceptions.CommandSyntaxException;
+  private static int lambda$register$21(com.mojang.brigadier.context.CommandContext) throws com.mojang.brigadier.exceptions.CommandSyntaxException;
+  private static int lambda$register$20(com.mojang.brigadier.context.CommandContext) throws com.mojang.brigadier.exceptions.CommandSyntaxException;
+  private static int lambda$register$19(com.mojang.brigadier.context.CommandContext) throws com.mojang.brigadier.exceptions.CommandSyntaxException;
+  private static int lambda$register$18(com.mojang.brigadier.context.CommandContext) throws com.mojang.brigadier.exceptions.CommandSyntaxException;
+  private static int lambda$register$17(com.mojang.brigadier.context.CommandContext) throws com.mojang.brigadier.exceptions.CommandSyntaxException;
+  private static int lambda$register$16(com.mojang.brigadier.context.CommandContext) throws com.mojang.brigadier.exceptions.CommandSyntaxException;
+  private static int lambda$register$15(com.mojang.brigadier.context.CommandContext) throws com.mojang.brigadier.exceptions.CommandSyntaxException;
+  private static int lambda$register$14(com.mojang.brigadier.context.CommandContext) throws com.mojang.brigadier.exceptions.CommandSyntaxException;
+  private static int lambda$register$13(com.mojang.brigadier.context.CommandContext) throws com.mojang.brigadier.exceptions.CommandSyntaxException;
+  private static int lambda$register$12(com.mojang.brigadier.context.CommandContext) throws com.mojang.brigadier.exceptions.CommandSyntaxException;
+  private static int lambda$register$11(com.mojang.brigadier.context.CommandContext) throws com.mojang.brigadier.exceptions.CommandSyntaxException;
+  private static int lambda$register$10(com.mojang.brigadier.context.CommandContext) throws com.mojang.brigadier.exceptions.CommandSyntaxException;
+  private static int lambda$register$9(com.mojang.brigadier.context.CommandContext) throws com.mojang.brigadier.exceptions.CommandSyntaxException;
+  private static int lambda$register$8(com.mojang.brigadier.context.CommandContext) throws com.mojang.brigadier.exceptions.CommandSyntaxException;
+  private static int lambda$register$7(com.mojang.brigadier.context.CommandContext) throws com.mojang.brigadier.exceptions.CommandSyntaxException;
+  private static int lambda$register$6(com.mojang.brigadier.context.CommandContext) throws com.mojang.brigadier.exceptions.CommandSyntaxException;
+  private static int lambda$register$5(com.mojang.brigadier.context.CommandContext) throws com.mojang.brigadier.exceptions.CommandSyntaxException;
+  private static int lambda$register$4(com.mojang.brigadier.context.CommandContext) throws com.mojang.brigadier.exceptions.CommandSyntaxException;
+  private static int lambda$register$3(com.mojang.brigadier.context.CommandContext) throws com.mojang.brigadier.exceptions.CommandSyntaxException;
+  private static int lambda$register$2(com.mojang.brigadier.context.CommandContext) throws com.mojang.brigadier.exceptions.CommandSyntaxException;
+  private static int lambda$register$1(com.mojang.brigadier.context.CommandContext) throws com.mojang.brigadier.exceptions.CommandSyntaxException;
+  private static int lambda$register$0(com.mojang.brigadier.context.CommandContext) throws com.mojang.brigadier.exceptions.CommandSyntaxException;
+  static {};
+}
+=== me/srrapero720/waterframes/common/compat/valkyrienskies/VSCompat
+Compiled from "VSCompat.java"
+public class me.srrapero720.waterframes.common.compat.valkyrienskies.VSCompat {
+  public static final boolean VS_MODE;
+  public me.srrapero720.waterframes.common.compat.valkyrienskies.VSCompat();
+  public static boolean installed();
+  public static double getSquaredDistance(net.minecraft.world.level.Level, net.minecraft.core.BlockPos, net.minecraft.core.Position);
+  public static double getSquaredDistance(net.minecraft.world.level.Level, net.minecraft.world.phys.Vec3, net.minecraft.core.Position);
+  static {};
+}
+=== me/srrapero720/waterframes/common/compat/watervision/WVCompat
+Compiled from "WVCompat.java"
+public class me.srrapero720.waterframes.common.compat.watervision.WVCompat {
+  public static final boolean INSTALLED;
+  public me.srrapero720.waterframes.common.compat.watervision.WVCompat();
+  public static boolean installed();
+  public static void openScreen(java.net.URI, int);
+  static {};
+}
+=== me/srrapero720/waterframes/common/item/RemoteControl
+Compiled from "RemoteControl.java"
+public class me.srrapero720.waterframes.common.item.RemoteControl extends net.minecraft.world.item.Item implements team.creative.creativecore.common.gui.creator.ItemGuiCreator {
+  private static final java.lang.String POSITION;
+  private static final java.lang.String DIMENSION;
+  private static final org.apache.logging.log4j.Marker IT;
+  public me.srrapero720.waterframes.common.item.RemoteControl(net.minecraft.world.item.Item$Properties);
+  public net.minecraft.world.InteractionResultHolder<net.minecraft.world.item.ItemStack> m_7203_(net.minecraft.world.level.Level, net.minecraft.world.entity.player.Player, net.minecraft.world.InteractionHand);
+  public net.minecraft.world.InteractionResult m_6225_(net.minecraft.world.item.context.UseOnContext);
+  private void sendSuccess(net.minecraft.world.entity.player.Player, net.minecraft.network.chat.MutableComponent);
+  private void sendFailed(net.minecraft.world.entity.player.Player, net.minecraft.network.chat.MutableComponent);
+  private void sendFatal(net.minecraft.world.entity.player.Player, net.minecraft.network.chat.MutableComponent);
+  public boolean hasPosition(net.minecraft.nbt.CompoundTag);
+  public boolean hasDimension(net.minecraft.nbt.CompoundTag);
+  public int[] getPosition(net.minecraft.nbt.CompoundTag);
+  public java.lang.String getDimension(net.minecraft.nbt.CompoundTag);
+  public void setPosition(net.minecraft.nbt.CompoundTag, net.minecraft.core.BlockPos);
+  public void setDimension(net.minecraft.nbt.CompoundTag, net.minecraft.world.level.Level);
+  public team.creative.creativecore.common.gui.GuiLayer create(net.minecraft.nbt.CompoundTag, net.minecraft.world.entity.player.Player);
+  public net.minecraft.network.chat.Component getHighlightTip(net.minecraft.world.item.ItemStack, net.minecraft.network.chat.Component);
+  public void m_7373_(net.minecraft.world.item.ItemStack, net.minecraft.world.level.Level, java.util.List<net.minecraft.network.chat.Component>, net.minecraft.world.item.TooltipFlag);
+  public boolean m_5812_(net.minecraft.world.item.ItemStack);
+  public boolean m_6777_(net.minecraft.world.level.block.state.BlockState, net.minecraft.world.level.Level, net.minecraft.core.BlockPos, net.minecraft.world.entity.player.Player);
+  public boolean canDisableShield(net.minecraft.world.item.ItemStack, net.minecraft.world.item.ItemStack, net.minecraft.world.entity.LivingEntity, net.minecraft.world.entity.LivingEntity);
+  static {};
+}
+=== me/srrapero720/waterframes/common/network/DisplayNetwork
+Compiled from "DisplayNetwork.java"
+public class me.srrapero720.waterframes.common.network.DisplayNetwork {
+  public static final team.creative.creativecore.common.network.CreativeNetwork NET;
+  public me.srrapero720.waterframes.common.network.DisplayNetwork();
+  public static void sendServer(me.srrapero720.waterframes.common.network.packets.DisplayDataPacket);
+  public static void sendServer(me.srrapero720.waterframes.common.network.packets.DisplayControlPacket);
+  public static void sendClient(me.srrapero720.waterframes.common.network.packets.DisplayControlPacket, me.srrapero720.waterframes.common.block.entity.DisplayTile);
+  static {};
+}
+=== me/srrapero720/waterframes/common/network/packets/ActivePacket
+Compiled from "ActivePacket.java"
+public class me.srrapero720.waterframes.common.network.packets.ActivePacket extends me.srrapero720.waterframes.common.network.packets.DisplayControlPacket {
+  public boolean active;
+  public me.srrapero720.waterframes.common.network.packets.ActivePacket();
+  public me.srrapero720.waterframes.common.network.packets.ActivePacket(net.minecraft.core.BlockPos, boolean, boolean);
+  public void execServer(me.srrapero720.waterframes.common.block.entity.DisplayTile);
+  public void execClient(me.srrapero720.waterframes.common.block.entity.DisplayTile);
+  public void exec(me.srrapero720.waterframes.common.block.entity.DisplayTile);
+}
+=== me/srrapero720/waterframes/common/network/packets/DataListSyncPacket
+Compiled from "DataListSyncPacket.java"
+public class me.srrapero720.waterframes.common.network.packets.DataListSyncPacket extends me.srrapero720.waterframes.common.network.packets.DisplayDataPacket {
+  public net.minecraft.nbt.CompoundTag nbt;
+  public me.srrapero720.waterframes.common.network.packets.DataListSyncPacket();
+  public me.srrapero720.waterframes.common.network.packets.DataListSyncPacket(net.minecraft.core.BlockPos, net.minecraft.nbt.CompoundTag);
+  public void execServer(me.srrapero720.waterframes.common.block.entity.DisplayTile, net.minecraft.server.level.ServerPlayer);
+  public void execClient(me.srrapero720.waterframes.common.block.entity.DisplayTile, net.minecraft.world.entity.player.Player);
+  public void exec(me.srrapero720.waterframes.common.block.entity.DisplayTile, net.minecraft.world.entity.player.Player);
+}
+=== me/srrapero720/waterframes/common/network/packets/DataSyncPacket
+Compiled from "DataSyncPacket.java"
+public class me.srrapero720.waterframes.common.network.packets.DataSyncPacket extends me.srrapero720.waterframes.common.network.packets.DisplayDataPacket {
+  public net.minecraft.nbt.CompoundTag nbt;
+  public me.srrapero720.waterframes.common.network.packets.DataSyncPacket();
+  public me.srrapero720.waterframes.common.network.packets.DataSyncPacket(net.minecraft.core.BlockPos, net.minecraft.nbt.CompoundTag);
+  public void execServer(me.srrapero720.waterframes.common.block.entity.DisplayTile, net.minecraft.server.level.ServerPlayer);
+  public void execClient(me.srrapero720.waterframes.common.block.entity.DisplayTile, net.minecraft.world.entity.player.Player);
+  public void exec(me.srrapero720.waterframes.common.block.entity.DisplayTile, net.minecraft.world.entity.player.Player);
+}
+=== me/srrapero720/waterframes/common/network/packets/DisplayControlPacket
+Compiled from "DisplayControlPacket.java"
+public abstract class me.srrapero720.waterframes.common.network.packets.DisplayControlPacket extends team.creative.creativecore.common.network.CreativePacket {
+  public net.minecraft.core.BlockPos pos;
+  public boolean bounce;
+  public me.srrapero720.waterframes.common.network.packets.DisplayControlPacket();
+  public me.srrapero720.waterframes.common.network.packets.DisplayControlPacket(net.minecraft.core.BlockPos, boolean);
+  public abstract void execServer(me.srrapero720.waterframes.common.block.entity.DisplayTile);
+  public abstract void execClient(me.srrapero720.waterframes.common.block.entity.DisplayTile);
+  public abstract void exec(me.srrapero720.waterframes.common.block.entity.DisplayTile);
+  public void execute(me.srrapero720.waterframes.common.block.entity.DisplayTile, boolean);
+  public void execute(net.minecraft.world.entity.player.Player);
+  public void executeClient(net.minecraft.world.entity.player.Player);
+  public void executeServer(net.minecraft.server.level.ServerPlayer);
+}
+=== me/srrapero720/waterframes/common/network/packets/DisplayDataPacket
+Compiled from "DisplayDataPacket.java"
+public abstract class me.srrapero720.waterframes.common.network.packets.DisplayDataPacket extends team.creative.creativecore.common.network.CreativePacket {
+  public net.minecraft.core.BlockPos pos;
+  public me.srrapero720.waterframes.common.network.packets.DisplayDataPacket();
+  public me.srrapero720.waterframes.common.network.packets.DisplayDataPacket(net.minecraft.core.BlockPos);
+  public abstract void execServer(me.srrapero720.waterframes.common.block.entity.DisplayTile, net.minecraft.server.level.ServerPlayer);
+  public abstract void execClient(me.srrapero720.waterframes.common.block.entity.DisplayTile, net.minecraft.world.entity.player.Player);
+  public abstract void exec(me.srrapero720.waterframes.common.block.entity.DisplayTile, net.minecraft.world.entity.player.Player);
+  public void execute(net.minecraft.world.entity.player.Player);
+  public void executeClient(net.minecraft.world.entity.player.Player);
+  public void executeServer(net.minecraft.server.level.ServerPlayer);
+}
+=== me/srrapero720/waterframes/common/network/packets/LoopPacket
+Compiled from "LoopPacket.java"
+public class me.srrapero720.waterframes.common.network.packets.LoopPacket extends me.srrapero720.waterframes.common.network.packets.DisplayControlPacket {
+  public boolean loop;
+  public me.srrapero720.waterframes.common.network.packets.LoopPacket();
+  public me.srrapero720.waterframes.common.network.packets.LoopPacket(net.minecraft.core.BlockPos, boolean, boolean);
+  public void execServer(me.srrapero720.waterframes.common.block.entity.DisplayTile);
+  public void execClient(me.srrapero720.waterframes.common.block.entity.DisplayTile);
+  public void exec(me.srrapero720.waterframes.common.block.entity.DisplayTile);
+}
+=== me/srrapero720/waterframes/common/network/packets/MutePacket
+Compiled from "MutePacket.java"
+public class me.srrapero720.waterframes.common.network.packets.MutePacket extends me.srrapero720.waterframes.common.network.packets.DisplayControlPacket {
+  public boolean muted;
+  public me.srrapero720.waterframes.common.network.packets.MutePacket();
+  public me.srrapero720.waterframes.common.network.packets.MutePacket(net.minecraft.core.BlockPos, boolean, boolean);
+  public void execServer(me.srrapero720.waterframes.common.block.entity.DisplayTile);
+  public void execClient(me.srrapero720.waterframes.common.block.entity.DisplayTile);
+  public void exec(me.srrapero720.waterframes.common.block.entity.DisplayTile);
+}
+=== me/srrapero720/waterframes/common/network/packets/NextPacket
+Compiled from "NextPacket.java"
+public class me.srrapero720.waterframes.common.network.packets.NextPacket extends me.srrapero720.waterframes.common.network.packets.DisplayControlPacket {
+  public me.srrapero720.waterframes.common.network.packets.NextPacket();
+  public me.srrapero720.waterframes.common.network.packets.NextPacket(net.minecraft.core.BlockPos, boolean);
+  public void execServer(me.srrapero720.waterframes.common.block.entity.DisplayTile);
+  public void execClient(me.srrapero720.waterframes.common.block.entity.DisplayTile);
+  public void exec(me.srrapero720.waterframes.common.block.entity.DisplayTile);
+}
+=== me/srrapero720/waterframes/common/network/packets/PausePacket
+Compiled from "PausePacket.java"
+public class me.srrapero720.waterframes.common.network.packets.PausePacket extends me.srrapero720.waterframes.common.network.packets.DisplayControlPacket {
+  public boolean paused;
+  public int tick;
+  public me.srrapero720.waterframes.common.network.packets.PausePacket();
+  public me.srrapero720.waterframes.common.network.packets.PausePacket(net.minecraft.core.BlockPos, boolean, int, boolean);
+  public void execServer(me.srrapero720.waterframes.common.block.entity.DisplayTile);
+  public void execClient(me.srrapero720.waterframes.common.block.entity.DisplayTile);
+  public void exec(me.srrapero720.waterframes.common.block.entity.DisplayTile);
+}
+=== me/srrapero720/waterframes/common/network/packets/PositionPacket
+Compiled from "PositionPacket.java"
+public class me.srrapero720.waterframes.common.network.packets.PositionPacket extends me.srrapero720.waterframes.common.network.packets.DisplayControlPacket {
+  public int positionHorizontal;
+  public int positionVertical;
+  public me.srrapero720.waterframes.common.network.packets.PositionPacket();
+  public me.srrapero720.waterframes.common.network.packets.PositionPacket(net.minecraft.core.BlockPos, me.srrapero720.waterframes.common.block.data.types.PositionHorizontal, me.srrapero720.waterframes.common.block.data.types.PositionVertical, boolean);
+  public void execServer(me.srrapero720.waterframes.common.block.entity.DisplayTile);
+  public void execClient(me.srrapero720.waterframes.common.block.entity.DisplayTile);
+  public void exec(me.srrapero720.waterframes.common.block.entity.DisplayTile);
+}
+=== me/srrapero720/waterframes/common/network/packets/PreviousPacket
+Compiled from "PreviousPacket.java"
+public class me.srrapero720.waterframes.common.network.packets.PreviousPacket extends me.srrapero720.waterframes.common.network.packets.DisplayControlPacket {
+  public me.srrapero720.waterframes.common.network.packets.PreviousPacket();
+  public me.srrapero720.waterframes.common.network.packets.PreviousPacket(net.minecraft.core.BlockPos, boolean);
+  public void execServer(me.srrapero720.waterframes.common.block.entity.DisplayTile);
+  public void execClient(me.srrapero720.waterframes.common.block.entity.DisplayTile);
+  public void exec(me.srrapero720.waterframes.common.block.entity.DisplayTile);
+}
+=== me/srrapero720/waterframes/common/network/packets/TimePacket
+Compiled from "TimePacket.java"
+public class me.srrapero720.waterframes.common.network.packets.TimePacket extends me.srrapero720.waterframes.common.network.packets.DisplayControlPacket {
+  public int tick;
+  public int tickMax;
+  public me.srrapero720.waterframes.common.network.packets.TimePacket();
+  public me.srrapero720.waterframes.common.network.packets.TimePacket(net.minecraft.core.BlockPos, int, int, boolean);
+  public void execServer(me.srrapero720.waterframes.common.block.entity.DisplayTile);
+  public void execClient(me.srrapero720.waterframes.common.block.entity.DisplayTile);
+  public void exec(me.srrapero720.waterframes.common.block.entity.DisplayTile);
+}
+=== me/srrapero720/waterframes/common/network/packets/VolumePacket
+Compiled from "VolumePacket.java"
+public class me.srrapero720.waterframes.common.network.packets.VolumePacket extends me.srrapero720.waterframes.common.network.packets.DisplayControlPacket {
+  public int volume;
+  public me.srrapero720.waterframes.common.network.packets.VolumePacket();
+  public me.srrapero720.waterframes.common.network.packets.VolumePacket(net.minecraft.core.BlockPos, int, boolean);
+  public void execServer(me.srrapero720.waterframes.common.block.entity.DisplayTile);
+  public void execClient(me.srrapero720.waterframes.common.block.entity.DisplayTile);
+  public void exec(me.srrapero720.waterframes.common.block.entity.DisplayTile);
+}
+=== me/srrapero720/waterframes/common/network/packets/VolumeRangePacket
+Compiled from "VolumeRangePacket.java"
+public class me.srrapero720.waterframes.common.network.packets.VolumeRangePacket extends me.srrapero720.waterframes.common.network.packets.DisplayControlPacket {
+  public int min;
+  public int max;
+  public me.srrapero720.waterframes.common.network.packets.VolumeRangePacket();
+  public me.srrapero720.waterframes.common.network.packets.VolumeRangePacket(net.minecraft.core.BlockPos, int, int, boolean);
+  public void execServer(me.srrapero720.waterframes.common.block.entity.DisplayTile);
+  public void execClient(me.srrapero720.waterframes.common.block.entity.DisplayTile);
+  public void exec(me.srrapero720.waterframes.common.block.entity.DisplayTile);
+}
+=== me/srrapero720/waterframes/common/screens/DisplayScreen
+Compiled from "DisplayScreen.java"
+public class me.srrapero720.waterframes.common.screens.DisplayScreen extends team.creative.creativecore.common.gui.GuiLayer {
+  protected static final float SCALE;
+  protected static final int WIDTH;
+  protected static final int HEIGHT;
+  public final me.srrapero720.waterframes.common.block.entity.DisplayTile tile;
+  private final team.creative.creativecore.common.gui.controls.simple.GuiLabel url_l;
+  private final team.creative.creativecore.common.gui.controls.simple.GuiIcon rot_i;
+  private final team.creative.creativecore.common.gui.controls.simple.GuiIcon vis_i;
+  private final team.creative.creativecore.common.gui.controls.simple.GuiIcon bright_i;
+  private final team.creative.creativecore.common.gui.controls.simple.GuiIcon render_i;
+  private final team.creative.creativecore.common.gui.controls.simple.GuiIcon project_i;
+  private final team.creative.creativecore.common.gui.controls.simple.GuiIcon vol_i;
+  private final team.creative.creativecore.common.gui.controls.simple.GuiIcon vol_min_i;
+  private final team.creative.creativecore.common.gui.controls.simple.GuiIcon vol_max_i;
+  public final team.creative.creativecore.common.gui.controls.simple.GuiButtonIcon save;
+  public final me.srrapero720.waterframes.common.screens.widgets.WidgetURLTextField url;
+  public final team.creative.creativecore.common.gui.controls.simple.GuiCounterDecimal widthField;
+  public final team.creative.creativecore.common.gui.controls.simple.GuiCounterDecimal heightField;
+  public final team.creative.creativecore.common.gui.controls.simple.GuiSlider rotation;
+  public final team.creative.creativecore.common.gui.controls.simple.GuiSteppedSlider alpha;
+  public final team.creative.creativecore.common.gui.controls.simple.GuiSteppedSlider brightness;
+  public final team.creative.creativecore.common.gui.controls.simple.GuiSteppedSlider render_distance;
+  public final team.creative.creativecore.common.gui.controls.simple.GuiSlider projection_distance;
+  public final team.creative.creativecore.common.gui.controls.simple.GuiCheckBox show_model;
+  public final team.creative.creativecore.common.gui.controls.simple.GuiCheckBox lit;
+  private final team.creative.creativecore.common.gui.controls.simple.GuiCheckBox shaderMode;
+  public final team.creative.creativecore.common.gui.controls.simple.GuiCheckButtonIcon mirror;
+  public final team.creative.creativecore.common.gui.controls.simple.GuiCheckButtonIcon loop;
+  public final team.creative.creativecore.common.gui.controls.simple.GuiCheckButtonIcon playback;
+  public final team.creative.creativecore.common.gui.GuiControl stop;
+  public final team.creative.creativecore.common.gui.controls.simple.GuiStateButtonIcon audio_offset;
+  public final team.creative.creativecore.common.gui.controls.simple.GuiButtonIcon watervision;
+  public final team.creative.creativecore.common.gui.controls.simple.GuiButtonIcon reload;
+  public final team.creative.creativecore.common.gui.controls.simple.GuiSeekBar seekbar;
+  public final team.creative.creativecore.common.gui.controls.simple.GuiCheckBox flip_x;
+  public final team.creative.creativecore.common.gui.controls.simple.GuiCheckBox flip_y;
+  public final team.creative.creativecore.common.gui.controls.simple.GuiSteppedSlider volume;
+  public final team.creative.creativecore.common.gui.controls.simple.GuiSteppedSlider volume_min;
+  public final team.creative.creativecore.common.gui.controls.simple.GuiSteppedSlider volume_max;
+  public final me.srrapero720.waterframes.common.screens.widgets.WidgetClickableArea pos_view;
+  public me.srrapero720.waterframes.common.screens.DisplayScreen(me.srrapero720.waterframes.common.block.entity.DisplayTile);
+  public boolean isClient();
+  public void create();
+  public void resizeYOnRatio(int);
+  public void resizeXOnRation(int);
+  public float getYSizeRatio();
+  public float getXSizeRatio();
+  public void tick();
+  public boolean enableReload();
+  public boolean enableWaterVision();
+  public team.creative.creativecore.common.gui.style.display.StyleDisplay getBackground(team.creative.creativecore.common.gui.style.GuiStyle, team.creative.creativecore.common.gui.style.display.StyleDisplay);
+  public team.creative.creativecore.common.gui.style.display.StyleDisplay getBorder(team.creative.creativecore.common.gui.style.GuiStyle, team.creative.creativecore.common.gui.style.display.StyleDisplay);
+  public team.creative.creativecore.common.gui.style.GuiStyle getStyle();
+  private static void lambda$create$27(team.creative.creativecore.common.gui.controls.parent.GuiColumn);
+  private team.creative.creativecore.common.gui.GuiControl lambda$create$26();
+  private team.creative.creativecore.common.gui.GuiControl lambda$create$25();
+  private team.creative.creativecore.common.gui.GuiControl lambda$create$24();
+  private team.creative.creativecore.common.gui.GuiControl lambda$create$23();
+  private static void lambda$create$22(team.creative.creativecore.common.gui.controls.parent.GuiColumn);
+  private team.creative.creativecore.common.gui.GuiControl lambda$create$21();
+  private team.creative.creativecore.common.gui.GuiControl lambda$create$20();
+  private team.creative.creativecore.common.gui.GuiControl lambda$create$19();
+  private team.creative.creativecore.common.gui.GuiControl lambda$create$18();
+  private team.creative.creativecore.common.gui.GuiControl lambda$create$17();
+  private team.creative.creativecore.common.gui.GuiControl lambda$create$16();
+  private team.creative.creativecore.common.gui.GuiControl lambda$create$15();
+  private team.creative.creativecore.common.gui.GuiControl lambda$create$14();
+  private void lambda$create$13(java.lang.Integer);
+  private static void lambda$new$12(me.srrapero720.waterframes.common.block.entity.DisplayTile, java.lang.Integer);
+  private void lambda$new$11(me.srrapero720.waterframes.common.block.entity.DisplayTile, java.lang.Integer);
+  private static void lambda$new$10(me.srrapero720.waterframes.common.block.entity.DisplayTile, java.lang.Integer);
+  private static void lambda$new$9(me.srrapero720.waterframes.common.block.entity.DisplayTile, long);
+  private static void lambda$new$8(me.srrapero720.waterframes.common.block.entity.DisplayTile, long);
+  private static long lambda$new$7(me.srrapero720.waterframes.common.block.entity.DisplayTile);
+  private static long lambda$new$6(me.srrapero720.waterframes.common.block.entity.DisplayTile);
+  private static java.lang.String lambda$new$5(int, int);
+  private static void lambda$new$4(me.srrapero720.waterframes.common.block.entity.DisplayTile, java.lang.Integer);
+  private static void lambda$new$3(me.srrapero720.waterframes.common.block.entity.DisplayTile, java.lang.Integer);
+  private static void lambda$new$2(me.srrapero720.waterframes.common.block.entity.DisplayTile, java.lang.Integer);
+  private static java.lang.String lambda$new$1(int, int);
+  private static java.lang.String lambda$new$0(int, int);
+}
+=== me/srrapero720/waterframes/common/screens/PlayListScreen
+Compiled from "PlayListScreen.java"
+public class me.srrapero720.waterframes.common.screens.PlayListScreen extends team.creative.creativecore.common.gui.GuiLayer {
+  protected static final int WIDTH;
+  protected static final int HEIGHT;
+  public final me.srrapero720.waterframes.common.block.entity.DisplayTile tile;
+  private final team.creative.creativecore.common.gui.controls.simple.GuiButtonIcon save;
+  public java.util.LinkedList<java.net.URI> uris;
+  public final team.creative.creativecore.common.gui.controls.parent.GuiScrollY scrollY;
+  public final team.creative.creativecore.common.gui.GuiParent list;
+  public final me.srrapero720.waterframes.common.screens.widgets.WidgetURLTextField urlTextField;
+  public final team.creative.creativecore.common.gui.controls.simple.GuiButtonIcon addButton;
+  public final team.creative.creativecore.common.gui.controls.simple.GuiButtonIcon prevButton;
+  public final team.creative.creativecore.common.gui.controls.simple.GuiButtonIcon nextButton;
+  public final team.creative.creativecore.common.gui.controls.simple.GuiCheckButtonIcon playButton;
+  public me.srrapero720.waterframes.common.screens.PlayListScreen(me.srrapero720.waterframes.common.block.entity.DisplayTile);
+  public java.util.LinkedList<java.net.URI> getUris();
+  public void create();
+  public void tick();
+  public team.creative.creativecore.common.gui.style.display.StyleDisplay getBackground(team.creative.creativecore.common.gui.style.GuiStyle, team.creative.creativecore.common.gui.style.display.StyleDisplay);
+  public team.creative.creativecore.common.gui.style.display.StyleDisplay getBorder(team.creative.creativecore.common.gui.style.GuiStyle, team.creative.creativecore.common.gui.style.display.StyleDisplay);
+  public team.creative.creativecore.common.gui.style.GuiStyle getStyle();
+  private static void lambda$new$4(me.srrapero720.waterframes.common.block.entity.DisplayTile, java.lang.Integer);
+  private static void lambda$new$3(me.srrapero720.waterframes.common.block.entity.DisplayTile, java.lang.Integer);
+  private static void lambda$new$2(me.srrapero720.waterframes.common.block.entity.DisplayTile, java.lang.Integer);
+  private void lambda$new$1(me.srrapero720.waterframes.common.block.entity.DisplayTile, java.lang.Integer);
+  private void lambda$new$0(me.srrapero720.waterframes.common.block.entity.DisplayTile, java.lang.Integer);
+}
+=== me/srrapero720/waterframes/common/screens/RemoteControlScreen
+Compiled from "RemoteControlScreen.java"
+public class me.srrapero720.waterframes.common.screens.RemoteControlScreen extends team.creative.creativecore.common.gui.GuiLayer {
+  private static final int WIDTH;
+  private static final int HEIGHT;
+  private static final int BUTTON_SIZE;
+  public team.creative.creativecore.common.gui.controls.simple.GuiButtonIcon active;
+  public team.creative.creativecore.common.gui.controls.simple.GuiButtonIcon muted;
+  public team.creative.creativecore.common.gui.controls.simple.GuiButtonIcon reload;
+  public team.creative.creativecore.common.gui.controls.simple.GuiIcon signal;
+  public team.creative.creativecore.common.gui.controls.simple.GuiButtonIcon arrowUp;
+  public team.creative.creativecore.common.gui.controls.simple.GuiButtonIcon arrowDown;
+  public team.creative.creativecore.common.gui.controls.simple.GuiButtonIcon arrowLeft;
+  public team.creative.creativecore.common.gui.controls.simple.GuiButtonIcon arrowRight;
+  public team.creative.creativecore.common.gui.controls.simple.GuiButtonIcon arrowCenter;
+  public team.creative.creativecore.common.gui.controls.simple.GuiButtonIcon play;
+  public team.creative.creativecore.common.gui.controls.simple.GuiButtonIcon pause;
+  public team.creative.creativecore.common.gui.controls.simple.GuiButtonIcon stop;
+  public team.creative.creativecore.common.gui.controls.simple.GuiButtonIcon volumeUp;
+  public team.creative.creativecore.common.gui.controls.simple.GuiButtonIcon volumeDown;
+  public team.creative.creativecore.common.gui.controls.simple.GuiButtonIcon channelUp;
+  public team.creative.creativecore.common.gui.controls.simple.GuiButtonIcon channelDown;
+  public team.creative.creativecore.common.gui.controls.simple.GuiButtonIcon rewind;
+  public team.creative.creativecore.common.gui.controls.simple.GuiButtonIcon fastfoward;
+  private boolean allEnabled;
+  protected final me.srrapero720.waterframes.common.block.entity.DisplayTile tile;
+  private final net.minecraft.world.entity.player.Player player;
+  private final net.minecraft.nbt.CompoundTag nbt;
+  private final net.minecraft.world.item.Item item;
+  public me.srrapero720.waterframes.common.screens.RemoteControlScreen(net.minecraft.world.entity.player.Player, me.srrapero720.waterframes.common.block.entity.DisplayTile, net.minecraft.nbt.CompoundTag, net.minecraft.world.item.Item);
+  public void create();
+  public void tick();
+  public team.creative.creativecore.common.gui.style.GuiStyle getStyle();
+  public team.creative.creativecore.common.gui.style.display.StyleDisplay getBackground(team.creative.creativecore.common.gui.style.GuiStyle, team.creative.creativecore.common.gui.style.display.StyleDisplay);
+  public team.creative.creativecore.common.gui.style.display.StyleDisplay getBorder(team.creative.creativecore.common.gui.style.GuiStyle, team.creative.creativecore.common.gui.style.display.StyleDisplay);
+  public static void hyperIterate(java.util.Iterator<team.creative.creativecore.common.gui.GuiChildControl>, java.util.function.Consumer<team.creative.creativecore.common.gui.GuiControl>);
+  private void lambda$tick$18(team.creative.creativecore.common.gui.GuiControl);
+  private void lambda$tick$17(team.creative.creativecore.common.gui.GuiControl);
+  private static void lambda$new$16(me.srrapero720.waterframes.common.block.entity.DisplayTile, java.lang.Integer);
+  private static void lambda$new$15(me.srrapero720.waterframes.common.block.entity.DisplayTile, java.lang.Integer);
+  private static void lambda$new$14(me.srrapero720.waterframes.common.block.entity.DisplayTile, java.lang.Integer);
+  private static void lambda$new$13(me.srrapero720.waterframes.common.block.entity.DisplayTile, java.lang.Integer);
+  private static void lambda$new$12(me.srrapero720.waterframes.common.block.entity.DisplayTile, java.lang.Integer);
+  private static void lambda$new$11(me.srrapero720.waterframes.common.block.entity.DisplayTile, java.lang.Integer);
+  private static void lambda$new$10(me.srrapero720.waterframes.common.block.entity.DisplayTile, java.lang.Integer);
+  private static void lambda$new$9(me.srrapero720.waterframes.common.block.entity.DisplayTile, java.lang.Integer);
+  private static void lambda$new$8(me.srrapero720.waterframes.common.block.entity.DisplayTile, java.lang.Integer);
+  private static void lambda$new$7(me.srrapero720.waterframes.common.block.entity.DisplayTile, java.lang.Integer);
+  private static void lambda$new$6(me.srrapero720.waterframes.common.block.entity.DisplayTile, java.lang.Integer);
+  private static void lambda$new$5(me.srrapero720.waterframes.common.block.entity.DisplayTile, java.lang.Integer);
+  private static void lambda$new$4(me.srrapero720.waterframes.common.block.entity.DisplayTile, java.lang.Integer);
+  private static void lambda$new$3(me.srrapero720.waterframes.common.block.entity.DisplayTile, java.lang.Integer);
+  private static void lambda$new$2(me.srrapero720.waterframes.common.block.entity.DisplayTile, java.lang.Integer);
+  private static void lambda$new$1(me.srrapero720.waterframes.common.block.entity.DisplayTile, java.lang.Integer);
+  private static void lambda$new$0(me.srrapero720.waterframes.common.block.entity.DisplayTile, java.lang.Integer);
+}
+=== me/srrapero720/waterframes/common/screens/styles/IconStyles
+Compiled from "IconStyles.java"
+public class me.srrapero720.waterframes.common.screens.styles.IconStyles {
+  public static final net.minecraft.resources.ResourceLocation location;
+  public static final team.creative.creativecore.common.gui.style.Icon VOLUME;
+  public static final team.creative.creativecore.common.gui.style.Icon VOLUME_0;
+  public static final team.creative.creativecore.common.gui.style.Icon VOLUME_1;
+  public static final team.creative.creativecore.common.gui.style.Icon VOLUME_2;
+  public static final team.creative.creativecore.common.gui.style.Icon VOLUME_3;
+  public static final team.creative.creativecore.common.gui.style.Icon VOLUME_OVERFLOW;
+  public static final team.creative.creativecore.common.gui.style.Icon VOLUME_RANGE_MIN;
+  public static final team.creative.creativecore.common.gui.style.Icon VOLUME_RANGE_MAX;
+  public static final team.creative.creativecore.common.gui.style.Icon POS_ICON;
+  public static final team.creative.creativecore.common.gui.style.Icon POS_BASE;
+  public static final team.creative.creativecore.common.gui.style.Icon EXPAND_X;
+  public static final team.creative.creativecore.common.gui.style.Icon EXPAND_Y;
+  public static final team.creative.creativecore.common.gui.style.Icon ROTATION;
+  public static final team.creative.creativecore.common.gui.style.Icon BRIGHTNESS;
+  public static final team.creative.creativecore.common.gui.style.Icon TRANSPARENCY;
+  public static final team.creative.creativecore.common.gui.style.Icon REPEAT_ON;
+  public static final team.creative.creativecore.common.gui.style.Icon REPEAT_OFF;
+  public static final team.creative.creativecore.common.gui.style.Icon PROJECTION_DISTANCE;
+  public static final team.creative.creativecore.common.gui.style.Icon RENDER_DISTANCE;
+  public static final team.creative.creativecore.common.gui.style.Icon SAVE;
+  public static final team.creative.creativecore.common.gui.style.Icon RELOAD;
+  public static final team.creative.creativecore.common.gui.style.Icon VIDEOPLAYER_PLAY;
+  public static final team.creative.creativecore.common.gui.style.Icon STATUS_OK;
+  public static final team.creative.creativecore.common.gui.style.Icon STATUS_OK_CACHE;
+  public static final team.creative.creativecore.common.gui.style.Icon STATUS_WARN;
+  public static final team.creative.creativecore.common.gui.style.Icon STATUS_ERROR;
+  public static final team.creative.creativecore.common.gui.style.Icon STATUS_IDLE;
+  public static final team.creative.creativecore.common.gui.style.Icon STATUS_LOADING;
+  public static final team.creative.creativecore.common.gui.style.Icon STATUS_PEM;
+  public static final team.creative.creativecore.common.gui.style.Icon STATUS_OFF;
+  public static final team.creative.creativecore.common.gui.style.Icon STATUS_INTERNAL_ERROR;
+  public static final team.creative.creativecore.common.gui.style.Icon STATUS_INTERNAL_ERROR_2;
+  public static final team.creative.creativecore.common.gui.style.Icon STATUS_CASSETE_MODE;
+  public static final team.creative.creativecore.common.gui.style.Icon STATUS_BUFFERING;
+  public static final team.creative.creativecore.common.gui.style.Icon AUDIO_POS_BLOCK;
+  public static final team.creative.creativecore.common.gui.style.Icon AUDIO_POS_CENTER;
+  public static final team.creative.creativecore.common.gui.style.Icon AUDIO_POS_PICTURE;
+  public static final team.creative.creativecore.common.gui.style.Icon SIGNAL_4;
+  public static final team.creative.creativecore.common.gui.style.Icon SIGNAL_3;
+  public static final team.creative.creativecore.common.gui.style.Icon SIGNAL_2;
+  public static final team.creative.creativecore.common.gui.style.Icon SIGNAL_1;
+  public static final team.creative.creativecore.common.gui.style.Icon SIGNAL_0;
+  public static final team.creative.creativecore.common.gui.style.Icon MIRROR_ON;
+  public static final team.creative.creativecore.common.gui.style.Icon MIRROR_OFF;
+  public static final team.creative.creativecore.common.gui.style.Icon ARROW_UP;
+  public static final team.creative.creativecore.common.gui.style.Icon ARROW_DOWN;
+  public static final team.creative.creativecore.common.gui.style.Icon ARROW_LEFT;
+  public static final team.creative.creativecore.common.gui.style.Icon ARROW_RIGHT;
+  public static final team.creative.creativecore.common.gui.style.Icon ARROW_CENTER;
+  public static final team.creative.creativecore.common.gui.style.Icon PLAY;
+  public static final team.creative.creativecore.common.gui.style.Icon PAUSE;
+  public static final team.creative.creativecore.common.gui.style.Icon STOP;
+  public static final team.creative.creativecore.common.gui.style.Icon FAST_FOWARD;
+  public static final team.creative.creativecore.common.gui.style.Icon FAST_BACKWARD;
+  public static final team.creative.creativecore.common.gui.style.Icon NEXT_MEDIA;
+  public static final team.creative.creativecore.common.gui.style.Icon BACK_MEDIA;
+  public static final team.creative.creativecore.common.gui.style.Icon ADD;
+  public static final team.creative.creativecore.common.gui.style.Icon OFF_ON;
+  public static final team.creative.creativecore.common.gui.style.Icon REMOVE;
+  public static final team.creative.creativecore.common.gui.style.Icon VOLUME_DOWN;
+  public static final team.creative.creativecore.common.gui.style.Icon VOLUME_UP;
+  public static final team.creative.creativecore.common.gui.style.Icon CHANNEL_UP;
+  public static final team.creative.creativecore.common.gui.style.Icon CHANNEL_DOWN;
+  public me.srrapero720.waterframes.common.screens.styles.IconStyles();
+  private static team.creative.creativecore.common.gui.style.Icon create(int, int);
+  private static team.creative.creativecore.common.gui.style.Icon create(int, int, int);
+  private static team.creative.creativecore.common.gui.style.Icon create(int, int, int, int);
+  public static team.creative.creativecore.common.gui.style.Icon getVolumeIcon(int, boolean);
+  static {};
+}
+=== me/srrapero720/waterframes/common/screens/styles/ScreenStyles
+Compiled from "ScreenStyles.java"
+public class me.srrapero720.waterframes.common.screens.styles.ScreenStyles {
+  public static final team.creative.creativecore.common.gui.style.GuiStyle REMOTE_CONTROL;
+  public static final team.creative.creativecore.common.gui.style.GuiStyle DISPLAYS;
+  public static final team.creative.creativecore.common.gui.style.display.StyleDisplay BLUE_BORDER;
+  public static final team.creative.creativecore.common.gui.style.display.StyleDisplay BLUE_BACKGROUND;
+  public static final team.creative.creativecore.common.gui.style.display.StyleDisplay DARK_BLUE_BACKGROUND;
+  public static final team.creative.creativecore.common.gui.style.display.StyleDisplay DARK_BLUE_BACKGROUND_DISABLED;
+  public static final team.creative.creativecore.common.gui.style.display.StyleDisplay DARK_BLUE_HIGHLIGHT;
+  public static final team.creative.creativecore.common.gui.style.display.StyleDisplay RED_BORDER;
+  public static final team.creative.creativecore.common.gui.style.display.StyleDisplay RED_BACKGROUND;
+  public static final team.creative.creativecore.common.gui.style.display.StyleDisplay SCREEN_BACKGROUND;
+  public static final team.creative.creativecore.common.gui.style.display.StyleDisplay SCREEN_BORDER;
+  public me.srrapero720.waterframes.common.screens.styles.ScreenStyles();
+  public static float color(int);
+  static {};
+}
+=== me/srrapero720/waterframes/common/screens/widgets/WidgetClickableArea
+Compiled from "WidgetClickableArea.java"
+public class me.srrapero720.waterframes.common.screens.widgets.WidgetClickableArea extends team.creative.creativecore.common.gui.controls.simple.GuiIcon {
+  private me.srrapero720.waterframes.common.block.data.types.PositionHorizontal x;
+  private me.srrapero720.waterframes.common.block.data.types.PositionVertical y;
+  private boolean selected;
+  public me.srrapero720.waterframes.common.screens.widgets.WidgetClickableArea(java.lang.String, me.srrapero720.waterframes.common.block.data.types.PositionHorizontal, me.srrapero720.waterframes.common.block.data.types.PositionVertical);
+  protected void renderContent(net.minecraft.client.gui.GuiGraphics, team.creative.creativecore.common.gui.GuiChildControl, team.creative.creativecore.common.util.math.geo.Rect, int, int);
+  protected void renderSelector(com.mojang.blaze3d.vertex.PoseStack, team.creative.creativecore.common.gui.GuiChildControl, team.creative.creativecore.common.util.math.geo.Rect, int, int);
+  public boolean mouseClicked(team.creative.creativecore.common.util.math.geo.Rect, double, double, int);
+  public void mouseMoved(team.creative.creativecore.common.util.math.geo.Rect, double, double);
+  public void mouseReleased(team.creative.creativecore.common.util.math.geo.Rect, double, double, int);
+  public java.util.List<net.minecraft.network.chat.Component> getTooltip();
+  public me.srrapero720.waterframes.common.block.data.types.PositionHorizontal getX();
+  public me.srrapero720.waterframes.common.block.data.types.PositionVertical getY();
+}
+=== me/srrapero720/waterframes/common/screens/widgets/WidgetPairTable
+Compiled from "WidgetPairTable.java"
+public class me.srrapero720.waterframes.common.screens.widgets.WidgetPairTable extends team.creative.creativecore.common.gui.controls.parent.GuiTable {
+  protected team.creative.creativecore.common.gui.controls.parent.GuiColumn left;
+  protected team.creative.creativecore.common.gui.controls.parent.GuiColumn right;
+  protected boolean spaceBetween;
+  private final team.creative.creativecore.common.gui.flow.GuiFlow defaultFlow;
+  public me.srrapero720.waterframes.common.screens.widgets.WidgetPairTable(team.creative.creativecore.common.gui.flow.GuiFlow);
+  public me.srrapero720.waterframes.common.screens.widgets.WidgetPairTable(team.creative.creativecore.common.gui.flow.GuiFlow, int);
+  public me.srrapero720.waterframes.common.screens.widgets.WidgetPairTable(team.creative.creativecore.common.gui.flow.GuiFlow, team.creative.creativecore.common.gui.Align, int);
+  public me.srrapero720.waterframes.common.screens.widgets.WidgetPairTable applySelf(java.util.function.Consumer<me.srrapero720.waterframes.common.screens.widgets.WidgetPairTable>);
+  public me.srrapero720.waterframes.common.screens.widgets.WidgetPairTable applyOnLeft(java.util.function.Consumer<team.creative.creativecore.common.gui.controls.parent.GuiColumn>);
+  public me.srrapero720.waterframes.common.screens.widgets.WidgetPairTable applyOnRight(java.util.function.Consumer<team.creative.creativecore.common.gui.controls.parent.GuiColumn>);
+  public me.srrapero720.waterframes.common.screens.widgets.WidgetPairTable createRow();
+  public me.srrapero720.waterframes.common.screens.widgets.WidgetPairTable spaceBetween();
+  public me.srrapero720.waterframes.common.screens.widgets.WidgetPairTable createRow(team.creative.creativecore.common.gui.flow.GuiFlow);
+  protected team.creative.creativecore.common.gui.controls.parent.GuiRow row();
+  public me.srrapero720.waterframes.common.screens.widgets.WidgetPairTable addLeft(team.creative.creativecore.common.gui.GuiControl...);
+  public me.srrapero720.waterframes.common.screens.widgets.WidgetPairTable addRight(team.creative.creativecore.common.gui.GuiControl...);
+  public me.srrapero720.waterframes.common.screens.widgets.WidgetPairTable addLeft(boolean, java.util.function.Supplier<team.creative.creativecore.common.gui.GuiControl>);
+  public me.srrapero720.waterframes.common.screens.widgets.WidgetPairTable addRight(boolean, java.util.function.Supplier<team.creative.creativecore.common.gui.GuiControl>);
+  public me.srrapero720.waterframes.common.screens.widgets.WidgetPairTable setFlowLeft(team.creative.creativecore.common.gui.flow.GuiFlow);
+  public me.srrapero720.waterframes.common.screens.widgets.WidgetPairTable setAlignLeft(team.creative.creativecore.common.gui.Align);
+  public me.srrapero720.waterframes.common.screens.widgets.WidgetPairTable setVAlignLeft(team.creative.creativecore.common.gui.VAlign);
+  public me.srrapero720.waterframes.common.screens.widgets.WidgetPairTable setFlowRight(team.creative.creativecore.common.gui.flow.GuiFlow);
+  public me.srrapero720.waterframes.common.screens.widgets.WidgetPairTable setAlignRight(team.creative.creativecore.common.gui.Align);
+  public me.srrapero720.waterframes.common.screens.widgets.WidgetPairTable setVAlignRight(team.creative.creativecore.common.gui.VAlign);
+  public me.srrapero720.waterframes.common.screens.widgets.WidgetPairTable setVAlignAll(team.creative.creativecore.common.gui.VAlign);
+  public me.srrapero720.waterframes.common.screens.widgets.WidgetPairTable setFlow(team.creative.creativecore.common.gui.flow.GuiFlow);
+  public me.srrapero720.waterframes.common.screens.widgets.WidgetPairTable setSpacing(int);
+  public me.srrapero720.waterframes.common.screens.widgets.WidgetPairTable setAlign(team.creative.creativecore.common.gui.Align);
+  public me.srrapero720.waterframes.common.screens.widgets.WidgetPairTable setLeftExpandableX();
+  public me.srrapero720.waterframes.common.screens.widgets.WidgetPairTable setLeftExpandableY();
+  public me.srrapero720.waterframes.common.screens.widgets.WidgetPairTable setRightExpandableX();
+  public me.srrapero720.waterframes.common.screens.widgets.WidgetPairTable setRightExpandableY();
+  public me.srrapero720.waterframes.common.screens.widgets.WidgetPairTable setAllExpandableX();
+  public me.srrapero720.waterframes.common.screens.widgets.WidgetPairTable setAllExpandableY();
+  public team.creative.creativecore.common.gui.controls.parent.GuiColumn left();
+  public team.creative.creativecore.common.gui.controls.parent.GuiColumn right();
+  public team.creative.creativecore.common.gui.GuiParent setFlow(team.creative.creativecore.common.gui.flow.GuiFlow);
+  public team.creative.creativecore.common.gui.GuiParent setSpacing(int);
+  public team.creative.creativecore.common.gui.GuiParent setAlign(team.creative.creativecore.common.gui.Align);
+}
+=== me/srrapero720/waterframes/common/screens/widgets/WidgetPlaylistEntry
+Compiled from "WidgetPlaylistEntry.java"
+public class me.srrapero720.waterframes.common.screens.widgets.WidgetPlaylistEntry extends team.creative.creativecore.common.gui.GuiParent {
+  public final java.net.URI uri;
+  public final java.util.LinkedList<java.net.URI> list;
+  public final me.srrapero720.waterframes.common.block.entity.DisplayTile tile;
+  private final team.creative.creativecore.common.gui.controls.simple.GuiButtonIcon reload;
+  private boolean added;
+  public me.srrapero720.waterframes.common.screens.widgets.WidgetPlaylistEntry(me.srrapero720.waterframes.common.block.entity.DisplayTile, java.util.LinkedList<java.net.URI>, java.net.URI);
+  public team.creative.creativecore.common.gui.style.display.StyleDisplay getBackground(team.creative.creativecore.common.gui.style.GuiStyle, team.creative.creativecore.common.gui.style.display.StyleDisplay);
+  public boolean mouseClicked(team.creative.creativecore.common.util.math.geo.Rect, double, double, int);
+  public void tick();
+  private boolean checkReload();
+  private void lambda$new$2(java.util.LinkedList, java.net.URI, java.lang.Integer);
+  private team.creative.creativecore.common.gui.GuiControl lambda$new$1();
+  private static void lambda$new$0(me.srrapero720.waterframes.common.block.entity.DisplayTile, java.lang.Integer);
+}
+=== me/srrapero720/waterframes/common/screens/widgets/WidgetStatusIcon
+Compiled from "WidgetStatusIcon.java"
+public class me.srrapero720.waterframes.common.screens.widgets.WidgetStatusIcon extends team.creative.creativecore.common.gui.controls.simple.GuiIcon {
+  team.creative.creativecore.common.gui.style.Icon lastIcon;
+  private final me.srrapero720.waterframes.common.block.entity.DisplayTile tile;
+  public me.srrapero720.waterframes.common.screens.widgets.WidgetStatusIcon(java.lang.String, team.creative.creativecore.common.gui.style.Icon, me.srrapero720.waterframes.common.block.entity.DisplayTile);
+  public void tick();
+  public java.util.List<net.minecraft.network.chat.Component> getStatusTooltip();
+  public team.creative.creativecore.common.gui.style.Icon getStatusIcon();
+}
+=== me/srrapero720/waterframes/common/screens/widgets/WidgetTripleTable
+Compiled from "WidgetTripleTable.java"
+public class me.srrapero720.waterframes.common.screens.widgets.WidgetTripleTable extends me.srrapero720.waterframes.common.screens.widgets.WidgetPairTable {
+  private team.creative.creativecore.common.gui.controls.parent.GuiColumn center;
+  public me.srrapero720.waterframes.common.screens.widgets.WidgetTripleTable(team.creative.creativecore.common.gui.flow.GuiFlow);
+  public me.srrapero720.waterframes.common.screens.widgets.WidgetTripleTable spaceBetween();
+  protected team.creative.creativecore.common.gui.controls.parent.GuiRow row();
+  public me.srrapero720.waterframes.common.screens.widgets.WidgetTripleTable createRow();
+  public me.srrapero720.waterframes.common.screens.widgets.WidgetTripleTable createRow(team.creative.creativecore.common.gui.flow.GuiFlow);
+  public me.srrapero720.waterframes.common.screens.widgets.WidgetTripleTable addCenter(team.creative.creativecore.common.gui.GuiControl...);
+  public me.srrapero720.waterframes.common.screens.widgets.WidgetTripleTable addLeft(team.creative.creativecore.common.gui.GuiControl...);
+  public me.srrapero720.waterframes.common.screens.widgets.WidgetTripleTable addRight(team.creative.creativecore.common.gui.GuiControl...);
+  public me.srrapero720.waterframes.common.screens.widgets.WidgetTripleTable addCenter(boolean, java.util.function.Supplier<team.creative.creativecore.common.gui.GuiControl>);
+  public me.srrapero720.waterframes.common.screens.widgets.WidgetTripleTable setFlowCenter(team.creative.creativecore.common.gui.flow.GuiFlow);
+  public me.srrapero720.waterframes.common.screens.widgets.WidgetTripleTable setAlignCenter(team.creative.creativecore.common.gui.Align);
+  public me.srrapero720.waterframes.common.screens.widgets.WidgetTripleTable setVAlignCenter(team.creative.creativecore.common.gui.VAlign);
+  public me.srrapero720.waterframes.common.screens.widgets.WidgetTripleTable setCenterExpandableX();
+  public me.srrapero720.waterframes.common.screens.widgets.WidgetTripleTable setCenterExpandableY();
+  public me.srrapero720.waterframes.common.screens.widgets.WidgetTripleTable setAllExpandableX();
+  public me.srrapero720.waterframes.common.screens.widgets.WidgetTripleTable setAllExpandableY();
+  public team.creative.creativecore.common.gui.controls.parent.GuiColumn center();
+  public me.srrapero720.waterframes.common.screens.widgets.WidgetPairTable setAllExpandableY();
+  public me.srrapero720.waterframes.common.screens.widgets.WidgetPairTable setAllExpandableX();
+  public me.srrapero720.waterframes.common.screens.widgets.WidgetPairTable addRight(team.creative.creativecore.common.gui.GuiControl[]);
+  public me.srrapero720.waterframes.common.screens.widgets.WidgetPairTable addLeft(team.creative.creativecore.common.gui.GuiControl[]);
+  public me.srrapero720.waterframes.common.screens.widgets.WidgetPairTable createRow(team.creative.creativecore.common.gui.flow.GuiFlow);
+  public me.srrapero720.waterframes.common.screens.widgets.WidgetPairTable spaceBetween();
+  public me.srrapero720.waterframes.common.screens.widgets.WidgetPairTable createRow();
+}
+=== me/srrapero720/waterframes/common/screens/widgets/WidgetURLTextField
+Compiled from "WidgetURLTextField.java"
+public class me.srrapero720.waterframes.common.screens.widgets.WidgetURLTextField extends team.creative.creativecore.common.gui.controls.simple.GuiTextfield {
+  public me.srrapero720.waterframes.common.screens.widgets.WidgetURLTextField(me.srrapero720.waterframes.common.block.entity.DisplayTile);
+  public team.creative.creativecore.common.gui.style.display.StyleDisplay getBorder(team.creative.creativecore.common.gui.style.GuiStyle, team.creative.creativecore.common.gui.style.display.StyleDisplay);
+  public team.creative.creativecore.common.gui.style.display.StyleDisplay getBackground(team.creative.creativecore.common.gui.style.GuiStyle, team.creative.creativecore.common.gui.style.display.StyleDisplay);
+  public java.util.List<net.minecraft.network.chat.Component> getTooltip();
+  public java.net.URI getURI();
+  public boolean isUrlValid();
+}
+=== me/srrapero720/waterframes/mixin/MixinPlugin
+Compiled from "MixinPlugin.java"
+public class me.srrapero720.waterframes.mixin.MixinPlugin implements org.spongepowered.asm.mixin.extensibility.IMixinConfigPlugin {
+  public me.srrapero720.waterframes.mixin.MixinPlugin();
+  public void onLoad(java.lang.String);
+  public java.lang.String getRefMapperConfig();
+  public boolean shouldApplyMixin(java.lang.String, java.lang.String);
+  public void acceptTargets(java.util.Set<java.lang.String>, java.util.Set<java.lang.String>);
+  public java.util.List<java.lang.String> getMixins();
+  public void preApply(java.lang.String, org.objectweb.asm.tree.ClassNode, java.lang.String, org.spongepowered.asm.mixin.extensibility.IMixinInfo);
+  public void postApply(java.lang.String, org.objectweb.asm.tree.ClassNode, java.lang.String, org.spongepowered.asm.mixin.extensibility.IMixinInfo);
+}
+=== me/srrapero720/waterframes/mixin/impl/MinecraftMixin
+Compiled from "MinecraftMixin.java"
+public abstract class me.srrapero720.waterframes.mixin.impl.MinecraftMixin {
+  private volatile boolean f_91012_;
+  public me.srrapero720.waterframes.mixin.impl.MinecraftMixin();
+  public void injectRunTick(boolean, org.spongepowered.asm.mixin.injection.callback.CallbackInfo);
+}
+=== me/srrapero720/waterframes/mixin/impl/MinecraftServerMixin
+Compiled from "MinecraftServerMixin.java"
+public class me.srrapero720.waterframes.mixin.impl.MinecraftServerMixin {
+  private static long wf$lastWarnTime;
+  private static long wf$lastMillisTime;
+  private static long wf$timeStack;
+  public me.srrapero720.waterframes.mixin.impl.MinecraftServerMixin();
+  public long redirect$runServer$getMillis();
+  public long redirect$runServer$getMillisWhile();
+  static {};
+}

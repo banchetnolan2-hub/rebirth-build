@@ -1,0 +1,1748 @@
+=== org/watermedia/api/render/RenderAPI
+Compiled from "RenderAPI.java"
+public class org.watermedia.api.render.RenderAPI extends org.watermedia.api.WaterMediaAPI {
+  public static final org.apache.logging.log4j.Marker IT;
+  public static final int NONE;
+  public static final long NULL;
+  public static final boolean ADVANCED_LWJGL;
+  public org.watermedia.api.render.RenderAPI();
+  public static java.nio.ByteBuffer createByteBuffer(int);
+  public static java.nio.ByteBuffer createByteBuffer(int, int);
+  public static java.nio.ByteBuffer resizeByteBuffer(java.nio.ByteBuffer, int);
+  public static void freeByteBuffer(java.nio.ByteBuffer);
+  public static java.awt.image.BufferedImage formatToArgb(java.awt.image.BufferedImage);
+  public static java.nio.ByteBuffer[] getImageBuffer(java.awt.image.BufferedImage[]);
+  public static java.nio.ByteBuffer getImageBuffer(java.awt.image.BufferedImage);
+  public static int createTexture();
+  public static void uploadBuffer(java.nio.ByteBuffer, int, int, int, int, boolean);
+  public static java.nio.ByteBuffer downloadBuffer(int, int, int);
+  public static void deleteTexture(int);
+  public static void deleteTexture(int[]);
+  public static void bindTexture(int);
+  public static void bindTexture();
+  public org.watermedia.api.WaterMediaAPI$Priority priority();
+  public boolean prepare(org.watermedia.loaders.ILoader) throws java.lang.Exception;
+  public void start(org.watermedia.loaders.ILoader) throws java.lang.Exception;
+  public void release();
+  static {};
+}
+=== org/watermedia/api/network/patchs/AbstractPatch
+Compiled from "AbstractPatch.java"
+public abstract class org.watermedia.api.network.patchs.AbstractPatch {
+  public org.watermedia.api.network.patchs.AbstractPatch();
+  public java.lang.String name();
+  public abstract java.lang.String platform();
+  public abstract boolean isValid(java.net.URI);
+  public org.watermedia.api.network.patchs.AbstractPatch$Result patch(java.net.URI, org.watermedia.api.network.patchs.AbstractPatch$Quality) throws org.watermedia.api.network.patchs.AbstractPatch$FixingURLException;
+  public java.lang.String toString();
+}
+=== org/watermedia/api/network/patchs/DropboxPatch
+Compiled from "DropboxPatch.java"
+public class org.watermedia.api.network.patchs.DropboxPatch extends org.watermedia.api.network.patchs.AbstractPatch {
+  public org.watermedia.api.network.patchs.DropboxPatch();
+  public java.lang.String platform();
+  public boolean isValid(java.net.URI);
+  public org.watermedia.api.network.patchs.AbstractPatch$Result patch(java.net.URI, org.watermedia.api.network.patchs.AbstractPatch$Quality) throws org.watermedia.api.network.patchs.AbstractPatch$FixingURLException;
+}
+=== org/watermedia/api/network/patchs/TwitterPatch
+Compiled from "TwitterPatch.java"
+public class org.watermedia.api.network.patchs.TwitterPatch extends org.watermedia.api.network.patchs.AbstractPatch {
+  private static final java.lang.String API_URL;
+  private static final java.lang.String API_KEY;
+  private static final java.util.regex.Pattern ID_PATTERN;
+  private static final java.lang.String __TYPE_T;
+  private static final java.lang.String __TYTE_TOMB;
+  public org.watermedia.api.network.patchs.TwitterPatch();
+  public java.lang.String platform();
+  public boolean isValid(java.net.URI);
+  public org.watermedia.api.network.patchs.AbstractPatch$Result patch(java.net.URI, org.watermedia.api.network.patchs.AbstractPatch$Quality) throws org.watermedia.api.network.patchs.AbstractPatch$FixingURLException;
+  static {};
+}
+=== org/watermedia/api/network/patchs/kick/KickVideo
+Compiled from "KickVideo.java"
+public class org.watermedia.api.network.patchs.kick.KickVideo implements java.io.Serializable {
+  public int id;
+  public int streamId;
+  public java.lang.String url;
+  public org.watermedia.api.network.patchs.kick.KickVideo();
+}
+=== org/watermedia/api/network/patchs/kick/KickChannel
+Compiled from "KickChannel.java"
+public class org.watermedia.api.network.patchs.kick.KickChannel implements java.io.Serializable {
+  public int id;
+  public int userId;
+  public java.lang.String username;
+  public java.lang.String url;
+  public org.watermedia.api.network.patchs.kick.KickChannel$isLive livestream;
+  public org.watermedia.api.network.patchs.kick.KickChannel();
+}
+=== org/watermedia/api/network/patchs/TikTokPatch
+Compiled from "TikTokPatch.java"
+public class org.watermedia.api.network.patchs.TikTokPatch {
+  public org.watermedia.api.network.patchs.TikTokPatch();
+}
+=== org/watermedia/api/network/patchs/DiskPatch
+Compiled from "DiskPatch.java"
+public class org.watermedia.api.network.patchs.DiskPatch extends org.watermedia.api.network.patchs.AbstractPatch {
+  public org.watermedia.api.network.patchs.DiskPatch();
+  public java.lang.String platform();
+  public boolean isValid(java.net.URI);
+  public org.watermedia.api.network.patchs.AbstractPatch$Result patch(java.net.URI, org.watermedia.api.network.patchs.AbstractPatch$Quality) throws org.watermedia.api.network.patchs.AbstractPatch$FixingURLException;
+}
+=== org/watermedia/api/network/patchs/DrivePatch
+Compiled from "DrivePatch.java"
+public class org.watermedia.api.network.patchs.DrivePatch extends org.watermedia.api.network.patchs.AbstractPatch {
+  private static final java.lang.String DOWNLOAD_URL;
+  private static final java.lang.String API_URL;
+  private static final java.lang.String LUCK;
+  private static final java.util.regex.Pattern HTML_PATTERN;
+  public org.watermedia.api.network.patchs.DrivePatch();
+  public java.lang.String platform();
+  public boolean isValid(java.net.URI);
+  public org.watermedia.api.network.patchs.AbstractPatch$Result patch(java.net.URI, org.watermedia.api.network.patchs.AbstractPatch$Quality) throws org.watermedia.api.network.patchs.AbstractPatch$FixingURLException;
+  private org.watermedia.api.network.patchs.AbstractPatch$Result fallback(java.net.URI) throws org.watermedia.api.network.patchs.AbstractPatch$FixingURLException;
+  private java.lang.String getFileID(java.lang.String);
+  static {};
+}
+=== org/watermedia/api/network/patchs/PornHubPatch
+Compiled from "PornHubPatch.java"
+public class org.watermedia.api.network.patchs.PornHubPatch extends org.watermedia.api.network.patchs.AbstractPatch {
+  public static final java.util.regex.Pattern PATTERN;
+  public org.watermedia.api.network.patchs.PornHubPatch();
+  public java.lang.String platform();
+  public boolean isValid(java.net.URI);
+  public org.watermedia.api.network.patchs.AbstractPatch$Result patch(java.net.URI, org.watermedia.api.network.patchs.AbstractPatch$Quality) throws org.watermedia.api.network.patchs.AbstractPatch$FixingURLException;
+  static {};
+}
+=== org/watermedia/api/network/patchs/StreamablePatch
+Compiled from "StreamablePatch.java"
+public class org.watermedia.api.network.patchs.StreamablePatch extends org.watermedia.api.network.patchs.AbstractPatch {
+  private static final java.lang.String API_URL;
+  private static final com.google.gson.Gson GSON;
+  public org.watermedia.api.network.patchs.StreamablePatch();
+  public java.lang.String platform();
+  public boolean isValid(java.net.URI);
+  public org.watermedia.api.network.patchs.AbstractPatch$Result patch(java.net.URI, org.watermedia.api.network.patchs.AbstractPatch$Quality) throws org.watermedia.api.network.patchs.AbstractPatch$FixingURLException;
+  static {};
+}
+=== org/watermedia/api/network/patchs/KickPatch
+Compiled from "KickPatch.java"
+public class org.watermedia.api.network.patchs.KickPatch extends org.watermedia.api.network.patchs.AbstractPatch {
+  private static final java.lang.String API_URL;
+  private static final com.google.gson.Gson GSON;
+  public org.watermedia.api.network.patchs.KickPatch();
+  public java.lang.String platform();
+  public boolean isValid(java.net.URI);
+  public org.watermedia.api.network.patchs.AbstractPatch$Result patch(java.net.URI, org.watermedia.api.network.patchs.AbstractPatch$Quality) throws org.watermedia.api.network.patchs.AbstractPatch$FixingURLException;
+  public org.watermedia.api.network.patchs.kick.KickChannel getChannelInfo(java.lang.String) throws java.lang.Exception;
+  public org.watermedia.api.network.patchs.kick.KickVideo getVideoInfo(java.lang.String) throws java.lang.Exception;
+  public java.io.InputStream getInputStream(java.net.URI) throws java.io.IOException;
+  static {};
+}
+=== org/watermedia/api/network/patchs/TwitchPatch
+Compiled from "TwitchPatch.java"
+public class org.watermedia.api.network.patchs.TwitchPatch extends org.watermedia.api.network.patchs.AbstractPatch {
+  public org.watermedia.api.network.patchs.TwitchPatch();
+  public java.lang.String platform();
+  public boolean isValid(java.net.URI);
+  public org.watermedia.api.network.patchs.AbstractPatch$Result patch(java.net.URI, org.watermedia.api.network.patchs.AbstractPatch$Quality) throws org.watermedia.api.network.patchs.AbstractPatch$FixingURLException;
+  static {};
+}
+=== org/watermedia/api/network/patchs/onedrive/OneDriveItem
+Compiled from "OneDriveItem.java"
+public class org.watermedia.api.network.patchs.onedrive.OneDriveItem {
+  private java.lang.String id;
+  private java.lang.String name;
+  private long size;
+  private java.lang.String url;
+  public org.watermedia.api.network.patchs.onedrive.OneDriveItem();
+  public org.watermedia.api.network.patchs.onedrive.OneDriveItem(java.lang.String, java.lang.String, long, java.lang.String);
+  public java.lang.String getId();
+  public java.lang.String getName();
+  public long getSize();
+  public java.lang.String getUrl();
+}
+=== org/watermedia/api/network/patchs/onedrive/OneDriveUtil
+Compiled from "OneDriveUtil.java"
+public class org.watermedia.api.network.patchs.onedrive.OneDriveUtil {
+  private static final java.lang.String API_URL;
+  private static final java.lang.String API_MS;
+  public org.watermedia.api.network.patchs.onedrive.OneDriveUtil();
+  public static org.watermedia.api.network.patchs.onedrive.OneDriveItem getDownloableItem(java.lang.String) throws java.io.IOException;
+  private static java.lang.String formatURL(java.lang.String);
+  private static org.watermedia.api.network.patchs.onedrive.OneDriveItem getItem(java.lang.String) throws java.io.IOException;
+}
+=== org/watermedia/api/network/patchs/twitch/StreamQuality
+Compiled from "StreamQuality.java"
+public class org.watermedia.api.network.patchs.twitch.StreamQuality implements java.lang.Comparable<org.watermedia.api.network.patchs.twitch.StreamQuality> {
+  private static final java.util.regex.Pattern M3U8_STREAM_INF_RE;
+  private static final java.util.regex.Pattern M3U8_INF_VALUE_RE;
+  private static final java.util.regex.Pattern HTTP_URL_RE;
+  private int bandwidth;
+  private int width;
+  private int height;
+  private int framerate;
+  private java.lang.String codecs;
+  private java.lang.String url;
+  public org.watermedia.api.network.patchs.twitch.StreamQuality();
+  public void setWidth(int);
+  public void setHeight(int);
+  public void setFramerate(int);
+  public void setUrl(java.lang.String);
+  public void setBandwidth(int);
+  public void setCodecs(java.lang.String);
+  public void setResolution(java.lang.String);
+  public java.lang.String getCodecs();
+  public int getBandwidth();
+  public int getWidth();
+  public int getHeight();
+  public int getFramerate();
+  public java.lang.String getUrl();
+  public java.lang.String toString();
+  public int compareTo(org.watermedia.api.network.patchs.twitch.StreamQuality);
+  public boolean equals(java.lang.Object);
+  public int hashCode();
+  public static java.util.List<org.watermedia.api.network.patchs.twitch.StreamQuality> parse(java.lang.String);
+  public int compareTo(java.lang.Object);
+  private static int lambda$parse$0(org.watermedia.api.network.patchs.twitch.StreamQuality, org.watermedia.api.network.patchs.twitch.StreamQuality);
+  static {};
+}
+=== org/watermedia/api/network/patchs/twitch/TwitchAPI
+Compiled from "TwitchAPI.java"
+public class org.watermedia.api.network.patchs.twitch.TwitchAPI {
+  public static final java.lang.String GRAPH_QL_URL;
+  public static final java.lang.String TTV_LIVE_API_URL_TEMPLATE;
+  public static final java.lang.String TTV_PLAYLIST_API_URL_TEMPLATE;
+  public static final java.lang.String CLIENT_ID;
+  private static final com.google.gson.Gson gson;
+  private static final int DEFAULT_BUFFER_SIZE;
+  private static final int MAX_BUFFER_SIZE;
+  public org.watermedia.api.network.patchs.twitch.TwitchAPI();
+  public static java.util.List<org.watermedia.api.network.patchs.twitch.StreamQuality> getStream(java.lang.String) throws java.io.IOException, org.watermedia.api.network.patchs.twitch.TwitchAPI$StreamNotFound;
+  public static java.util.List<org.watermedia.api.network.patchs.twitch.StreamQuality> getVod(java.lang.String) throws java.io.IOException, org.watermedia.api.network.patchs.twitch.TwitchAPI$StreamNotFound;
+  private static java.lang.String buildApiUrl(java.lang.String, boolean) throws java.io.IOException;
+  private static java.lang.String buildUrlParameters(java.lang.String, java.lang.String) throws java.io.UnsupportedEncodingException;
+  private static java.lang.String performGetRequest(java.lang.String) throws java.io.IOException, org.watermedia.api.network.patchs.twitch.TwitchAPI$StreamNotFound;
+  private static com.google.gson.JsonElement post(java.lang.String, boolean) throws java.io.IOException;
+  private static java.net.HttpURLConnection initializeConnection(java.lang.String, java.lang.String) throws java.io.IOException;
+  private static java.lang.String buildJsonString(java.lang.String, boolean);
+  public static byte[] readAllBytes(java.io.InputStream) throws java.io.IOException;
+  static {};
+}
+=== org/watermedia/api/network/patchs/LightshotPatch
+Compiled from "LightshotPatch.java"
+public class org.watermedia.api.network.patchs.LightshotPatch extends org.watermedia.api.network.patchs.AbstractPatch {
+  private static final java.util.regex.Pattern HTML_PATTERN;
+  public org.watermedia.api.network.patchs.LightshotPatch();
+  public java.lang.String platform();
+  public boolean isValid(java.net.URI);
+  public org.watermedia.api.network.patchs.AbstractPatch$Result patch(java.net.URI, org.watermedia.api.network.patchs.AbstractPatch$Quality) throws org.watermedia.api.network.patchs.AbstractPatch$FixingURLException;
+  public java.lang.String connectToLightshot(java.net.URI) throws java.io.IOException;
+  static {};
+}
+=== org/watermedia/api/network/patchs/OnedrivePatch
+Compiled from "OnedrivePatch.java"
+public class org.watermedia.api.network.patchs.OnedrivePatch extends org.watermedia.api.network.patchs.AbstractPatch {
+  private static final java.util.regex.Pattern ONE_DRIVE_URL_PATTERN;
+  public org.watermedia.api.network.patchs.OnedrivePatch();
+  public java.lang.String platform();
+  public boolean isValid(java.net.URI);
+  public org.watermedia.api.network.patchs.AbstractPatch$Result patch(java.net.URI, org.watermedia.api.network.patchs.AbstractPatch$Quality) throws org.watermedia.api.network.patchs.AbstractPatch$FixingURLException;
+  static {};
+}
+=== org/watermedia/api/network/patchs/streamable/SAFiles
+Compiled from "SAFiles.java"
+public class org.watermedia.api.network.patchs.streamable.SAFiles {
+  public org.watermedia.api.network.patchs.streamable.SAFile mp4;
+  public org.watermedia.api.network.patchs.streamable.SAFile mp4_mobile;
+  public org.watermedia.api.network.patchs.streamable.SAFiles();
+}
+=== org/watermedia/api/network/patchs/streamable/SAVideo
+Compiled from "SAVideo.java"
+public class org.watermedia.api.network.patchs.streamable.SAVideo {
+  public int status;
+  public int percent;
+  public java.lang.String message;
+  public org.watermedia.api.network.patchs.streamable.SAFiles files;
+  public org.watermedia.api.network.patchs.streamable.SAVideo();
+}
+=== org/watermedia/api/network/patchs/streamable/SAFile
+Compiled from "SAFile.java"
+public class org.watermedia.api.network.patchs.streamable.SAFile {
+  public int status;
+  public java.lang.String url;
+  public int framerate;
+  public int width;
+  public int height;
+  public int bitrate;
+  public int size;
+  public float duration;
+  public org.watermedia.api.network.patchs.streamable.SAFile();
+}
+=== org/watermedia/api/network/patchs/MediaFirePatch
+Compiled from "MediaFirePatch.java"
+public class org.watermedia.api.network.patchs.MediaFirePatch extends org.watermedia.api.network.patchs.AbstractPatch {
+  private static final java.util.regex.Pattern PATTERN_POPSOK;
+  private static final java.util.regex.Pattern PATTERN_DATA_SCRAMBLED;
+  public org.watermedia.api.network.patchs.MediaFirePatch();
+  public java.lang.String platform();
+  public boolean isValid(java.net.URI);
+  public org.watermedia.api.network.patchs.AbstractPatch$Result patch(java.net.URI, org.watermedia.api.network.patchs.AbstractPatch$Quality) throws org.watermedia.api.network.patchs.AbstractPatch$FixingURLException;
+  static {};
+}
+=== org/watermedia/api/network/NetworkAPI
+Compiled from "NetworkAPI.java"
+public class org.watermedia.api.network.NetworkAPI extends org.watermedia.api.WaterMediaAPI {
+  public static final org.apache.logging.log4j.Marker IT;
+  private static final java.util.List<org.watermedia.api.network.patchs.AbstractPatch> FIXERS;
+  private static final java.util.Map<java.net.URI, org.watermedia.api.network.patchs.AbstractPatch$Result> CACHE;
+  public org.watermedia.api.network.NetworkAPI();
+  public static org.watermedia.api.network.patchs.AbstractPatch$Result patch(java.lang.String);
+  public static org.watermedia.api.network.patchs.AbstractPatch$Result patch(java.net.URI);
+  public static java.net.URI parseURI(java.lang.String);
+  public static java.lang.String[] getPatchPlatforms();
+  public static java.util.Map<java.lang.String, java.lang.String> parseQuery(java.lang.String);
+  public static void registerPatch(org.watermedia.api.network.patchs.AbstractPatch);
+  public static void unregisterPatch(org.watermedia.api.network.patchs.AbstractPatch);
+  public org.watermedia.api.WaterMediaAPI$Priority priority();
+  public boolean prepare(org.watermedia.loaders.ILoader) throws java.lang.Exception;
+  public void start(org.watermedia.loaders.ILoader) throws java.lang.Exception;
+  public void release();
+  static {};
+}
+=== org/watermedia/api/player/PlayerAPI
+Compiled from "PlayerAPI.java"
+public class org.watermedia.api.player.PlayerAPI extends org.watermedia.api.WaterMediaAPI {
+  private static final org.apache.logging.log4j.Marker IT;
+  public static final java.util.Map<java.lang.String, org.watermedia.videolan4j.factory.MediaPlayerFactory> FACTORIES;
+  private final java.nio.file.Path dir;
+  private final java.lang.String zipInput;
+  private final java.lang.String configInput;
+  private final java.io.File zipOutput;
+  private final java.io.File configOutput;
+  private boolean extract;
+  private final boolean wrapped;
+  public static boolean isReady();
+  public static org.watermedia.videolan4j.factory.MediaPlayerFactory getFactory();
+  public static org.watermedia.videolan4j.factory.MediaPlayerFactory getFactory(java.lang.String);
+  public static org.watermedia.videolan4j.factory.MediaPlayerFactory getFactorySoundOnly();
+  public static synchronized org.watermedia.videolan4j.factory.MediaPlayerFactory registerFactory(java.lang.String, java.lang.String[]);
+  public org.watermedia.api.player.PlayerAPI();
+  public org.watermedia.api.WaterMediaAPI$Priority priority();
+  public boolean prepare(org.watermedia.loaders.ILoader) throws java.lang.Exception;
+  public void start(org.watermedia.loaders.ILoader) throws java.lang.Exception;
+  public void release();
+  private static void lambda$release$0(java.lang.String, org.watermedia.videolan4j.factory.MediaPlayerFactory);
+  static {};
+}
+=== org/watermedia/api/player/videolan/BasePlayer
+Compiled from "BasePlayer.java"
+public abstract class org.watermedia.api.player.videolan.BasePlayer {
+  protected static final org.apache.logging.log4j.Marker IT;
+  protected static final org.watermedia.api.player.videolan.BasePlayer$WaterMediaPlayerEventListener LISTENER;
+  protected java.net.URI url;
+  private org.watermedia.videolan4j.player.component.CallbackMediaPlayerComponent raw;
+  protected boolean live;
+  protected java.util.concurrent.locks.ReentrantLock lock;
+  public org.watermedia.videolan4j.player.component.CallbackMediaPlayerComponent raw();
+  protected org.watermedia.api.player.videolan.BasePlayer(org.watermedia.videolan4j.factory.MediaPlayerFactory, org.watermedia.videolan4j.player.embedded.videosurface.callback.RenderCallback, org.watermedia.videolan4j.player.embedded.videosurface.callback.BufferFormatCallback, org.watermedia.videolan4j.player.embedded.videosurface.callback.BufferCleanupCallback);
+  protected org.watermedia.api.player.videolan.BasePlayer();
+  protected void init(org.watermedia.videolan4j.factory.MediaPlayerFactory, org.watermedia.videolan4j.player.embedded.videosurface.callback.RenderCallback, org.watermedia.videolan4j.player.embedded.videosurface.callback.BufferFormatCallback, org.watermedia.videolan4j.player.embedded.videosurface.callback.BufferCleanupCallback);
+  private boolean rpa(java.net.URI);
+  public void start(java.net.URI);
+  public void start(java.net.URI, java.lang.String[]);
+  public void startPaused(java.net.URI);
+  public void startPaused(java.net.URI, java.lang.String[]);
+  public void resume();
+  public void play();
+  public void pause();
+  public void togglePlayback();
+  public void setPauseMode(boolean);
+  public void stop();
+  public boolean isSafeUse();
+  public java.lang.String getStateName();
+  public boolean isWaiting();
+  public boolean isLoading();
+  public boolean isBuffering();
+  public boolean isReady();
+  public boolean isPaused();
+  public boolean isStopped();
+  public boolean isEnded();
+  public boolean isMuted();
+  public boolean isBroken();
+  public boolean isValid();
+  public boolean isPlaying();
+  public boolean isLive();
+  public boolean isSeekAble();
+  public void seekTo(long);
+  public void seekFastTo(long);
+  public void foward();
+  public void rewind();
+  public void setSpeed(float);
+  public int getVolume();
+  public void setVolume(int);
+  public void mute();
+  public void unmute();
+  public void setMuteMode(boolean);
+  public long getDuration();
+  public long getMediaInfoDuration();
+  public long getTime();
+  public boolean getRepeatMode();
+  public void setRepeatMode(boolean);
+  public void release();
+  private void lambda$release$2();
+  private void lambda$startPaused$1(java.net.URI, java.lang.String[]);
+  private void lambda$start$0(java.net.URI, java.lang.String[]);
+  static {};
+}
+=== org/watermedia/api/player/videolan/VideoPlayer
+Compiled from "VideoPlayer.java"
+public class org.watermedia.api.player.videolan.VideoPlayer extends org.watermedia.api.player.videolan.BasePlayer implements org.watermedia.videolan4j.player.embedded.videosurface.callback.RenderCallback,org.watermedia.videolan4j.player.embedded.videosurface.callback.BufferFormatCallback,org.watermedia.videolan4j.player.embedded.videosurface.callback.BufferCleanupCallback {
+  private static final org.apache.logging.log4j.Marker IT;
+  private int width;
+  private int height;
+  private int size;
+  private boolean first;
+  private final int texture;
+  private final java.util.concurrent.Semaphore semaphore;
+  private final java.util.concurrent.Executor renderExecutor;
+  private java.nio.ByteBuffer[] buffers;
+  public org.watermedia.api.player.videolan.VideoPlayer(java.util.concurrent.Executor);
+  public org.watermedia.api.player.videolan.VideoPlayer(org.watermedia.videolan4j.factory.MediaPlayerFactory, java.util.concurrent.Executor);
+  public void display(org.watermedia.videolan4j.player.base.MediaPlayer, java.nio.ByteBuffer[], org.watermedia.videolan4j.player.embedded.videosurface.callback.BufferFormat);
+  public void allocatedBuffers(java.nio.ByteBuffer[]);
+  public void cleanupBuffers(java.nio.ByteBuffer[]);
+  public org.watermedia.videolan4j.player.embedded.videosurface.callback.BufferFormat getBufferFormat(int, int);
+  public int size();
+  public int width();
+  public int height();
+  public int preRender();
+  public int texture();
+  public java.awt.Dimension dimension();
+  public void release();
+  private void lambda$release$1();
+  private void lambda$display$0();
+  static {};
+}
+=== org/watermedia/api/player/videolan/MusicPlayer
+Compiled from "MusicPlayer.java"
+public class org.watermedia.api.player.videolan.MusicPlayer extends org.watermedia.api.player.videolan.BasePlayer {
+  public org.watermedia.api.player.videolan.MusicPlayer(org.watermedia.videolan4j.factory.MediaPlayerFactory);
+  public org.watermedia.api.player.videolan.MusicPlayer();
+}
+=== org/watermedia/api/math/MathAPI
+Compiled from "MathAPI.java"
+public class org.watermedia.api.math.MathAPI extends org.watermedia.api.WaterMediaAPI {
+  public org.watermedia.api.math.MathAPI();
+  public static long tickToMs(long);
+  public static int tickToMs(float);
+  public static int msToTick(long);
+  public static double scaleTempo(long, long, long);
+  public static double scaleTempo(double, double, double);
+  public static double scaleTempoTick(int, int, int);
+  public static double scaleDesTempo(long, long, long);
+  public static double scaleDesTempo(double, double, double);
+  public static double scaleDesTempoTick(int, int, int);
+  public static long floorMod(long, long);
+  public static int floorMod(int, int);
+  public static int floorMod(long, int);
+  public static int floorMod(int, long);
+  public static short min(short, short);
+  public static byte min(byte, byte);
+  public static int argb(int, int, int, int);
+  public static int getColorARGB(int, int, int, int);
+  public static double easeIn(double, double, double);
+  public static double easeOut(double, double, double);
+  public static double easeInOut(double, double, double);
+  public static double easeOutIn(double, double, double);
+  public static double easeInCircle(double, double, double);
+  public static double easeOutCircle(double, double, double);
+  public static double easyEase(double, double, double);
+  public org.watermedia.api.WaterMediaAPI$Priority priority();
+  public boolean prepare(org.watermedia.loaders.ILoader) throws java.lang.Exception;
+  public void start(org.watermedia.loaders.ILoader) throws java.lang.Exception;
+  public void release();
+}
+=== org/watermedia/api/WaterInternalAPI
+Compiled from "WaterInternalAPI.java"
+public abstract class org.watermedia.api.WaterInternalAPI extends org.watermedia.api.WaterMediaAPI {
+  public org.watermedia.api.WaterInternalAPI();
+}
+=== org/watermedia/api/WaterMediaAPI
+Compiled from "WaterMediaAPI.java"
+public abstract class org.watermedia.api.WaterMediaAPI {
+  public org.watermedia.api.WaterMediaAPI();
+  public abstract org.watermedia.api.WaterMediaAPI$Priority priority();
+  public abstract boolean prepare(org.watermedia.loaders.ILoader) throws java.lang.Exception;
+  public abstract void start(org.watermedia.loaders.ILoader) throws java.lang.Exception;
+  public abstract void release();
+}
+=== org/watermedia/api/cache/CacheAPI
+Compiled from "CacheAPI.java"
+public class org.watermedia.api.cache.CacheAPI extends org.watermedia.api.WaterInternalAPI {
+  private static final org.apache.logging.log4j.Marker IT;
+  private static final java.util.Map<java.net.URI, org.watermedia.api.cache.CacheAPI$Entry> ENTRIES;
+  private static java.io.File dir;
+  private static java.io.File index;
+  private static boolean init;
+  public org.watermedia.api.cache.CacheAPI();
+  private static boolean refreshAll();
+  private static java.io.File entry$getFile(java.net.URI);
+  public static void saveFile(java.net.URI, java.lang.String, long, long, byte[]);
+  public static org.watermedia.api.cache.CacheAPI$Entry getEntry(java.net.URI);
+  public static void updateEntry(org.watermedia.api.cache.CacheAPI$Entry);
+  public static void deleteEntry(java.net.URI);
+  public org.watermedia.api.WaterMediaAPI$Priority priority();
+  public boolean prepare(org.watermedia.loaders.ILoader) throws java.lang.Exception;
+  public void start(org.watermedia.loaders.ILoader) throws java.lang.Exception;
+  public void release();
+  static java.io.File access$100(java.net.URI);
+  static {};
+}
+=== org/watermedia/api/image/ImageCache
+Compiled from "ImageCache.java"
+public class org.watermedia.api.image.ImageCache {
+  static final java.util.Map<java.net.URI, org.watermedia.api.image.ImageCache> CACHE;
+  public final java.net.URI uri;
+  private final org.watermedia.api.image.ImageFetch fetch;
+  private final java.util.concurrent.Executor renderThreadEx;
+  private final java.util.concurrent.atomic.AtomicInteger uses;
+  private volatile org.watermedia.api.image.ImageCache$Status status;
+  private volatile boolean video;
+  private volatile boolean cache;
+  private volatile org.watermedia.api.image.ImageRenderer renderer;
+  private volatile java.lang.Exception exception;
+  private final java.util.List<java.util.function.Consumer<org.watermedia.api.image.ImageRenderer>> releaseListeners;
+  org.watermedia.api.image.ImageCache(java.net.URI, java.util.concurrent.Executor);
+  org.watermedia.api.image.ImageCache(org.watermedia.api.image.ImageRenderer);
+  public boolean isCache();
+  public boolean isVideo();
+  public boolean isUsed();
+  public org.watermedia.api.image.ImageCache use();
+  public org.watermedia.api.image.ImageCache deuse();
+  public org.watermedia.api.image.ImageCache flush();
+  public org.watermedia.api.image.ImageCache reset();
+  public int getUsages();
+  public org.watermedia.api.image.ImageCache$Status getStatus();
+  public java.lang.Exception getException();
+  public org.watermedia.api.image.ImageRenderer getRenderer();
+  public org.watermedia.api.image.ImageCache addReleaseCallback(java.util.function.Consumer<org.watermedia.api.image.ImageRenderer>);
+  public void load();
+  public void reload();
+  public void release();
+  private static void lambda$release$2(org.watermedia.api.image.ImageRenderer, java.util.function.Consumer);
+  private void lambda$load$1(java.lang.Exception, java.lang.Boolean);
+  private void lambda$load$0(org.watermedia.api.image.ImageRenderer, java.lang.Boolean);
+  static {};
+}
+=== org/watermedia/api/image/decoders/GifDecoder
+Compiled from "GifDecoder.java"
+public class org.watermedia.api.image.decoders.GifDecoder {
+  public static final int STATUS_OK;
+  public static final int STATUS_FORMAT_ERROR;
+  public static final int STATUS_OPEN_ERROR;
+  protected java.io.BufferedInputStream in;
+  protected int status;
+  protected int width;
+  protected int height;
+  protected boolean gctFlag;
+  protected int gctSize;
+  protected int loopCount;
+  protected int[] gct;
+  protected int[] lct;
+  protected int[] act;
+  protected int bgIndex;
+  protected int bgColor;
+  protected int lastBgColor;
+  protected int pixelAspect;
+  protected boolean lctFlag;
+  protected boolean interlace;
+  protected int lctSize;
+  protected int ix;
+  protected int iy;
+  protected int iw;
+  protected int ih;
+  protected java.awt.Rectangle lastRect;
+  protected java.awt.image.BufferedImage image;
+  protected java.awt.image.BufferedImage lastImage;
+  protected byte[] block;
+  protected int blockSize;
+  protected int dispose;
+  protected int lastDispose;
+  protected boolean transparency;
+  protected int delay;
+  protected int transIndex;
+  protected static final int MaxStackSize;
+  protected short[] prefix;
+  protected byte[] suffix;
+  protected byte[] pixelStack;
+  protected byte[] pixels;
+  protected java.util.ArrayList<org.watermedia.api.image.decoders.GifDecoder$GifFrame> frames;
+  protected int frameCount;
+  protected long duration;
+  public org.watermedia.api.image.decoders.GifDecoder();
+  public int getDelay(int);
+  public int getFrameCount();
+  public java.awt.image.BufferedImage getImage();
+  public int getLoopCount();
+  protected void setPixels();
+  public java.awt.image.BufferedImage getFrame(int);
+  public java.awt.image.BufferedImage[] getFrames();
+  public long[] getDelayFrames();
+  public java.awt.Dimension getFrameSize();
+  public int getWidth();
+  public int getHeight();
+  public long getDuration();
+  public int read(java.io.BufferedInputStream);
+  public int read(byte[]);
+  public int read(java.io.InputStream);
+  public int read(java.lang.String);
+  protected void decodeImageData();
+  protected boolean err();
+  protected void init();
+  protected int read();
+  protected int readBlock();
+  protected int[] readColorTable(int);
+  protected void readContents();
+  protected void readGraphicControlExt();
+  protected void readHeader();
+  protected void readImage();
+  protected void readLSD();
+  protected void readNetscapeExt();
+  protected int readShort();
+  protected void resetFrame();
+  protected void skip();
+}
+=== org/watermedia/api/image/ImageAPI
+Compiled from "ImageAPI.java"
+public class org.watermedia.api.image.ImageAPI extends org.watermedia.api.WaterMediaAPI {
+  public static final org.apache.logging.log4j.Marker IT;
+  private static final java.util.Map<java.lang.String, org.watermedia.api.image.ImageRenderer> LOADING_CACHE;
+  private static org.watermedia.api.image.ImageRenderer IMG_LOADING;
+  private static org.watermedia.api.image.ImageRenderer IMG_VLC_FAIL;
+  private static org.watermedia.api.image.ImageRenderer IMG_VLC_FAIL_LAND;
+  private static org.watermedia.api.image.ImageRenderer IMG_BLACK;
+  private static org.watermedia.api.image.ImageCache IMG_CACHE_LOADING;
+  private static org.watermedia.api.image.ImageCache IMG_CACHE_VLC_FAIL;
+  private static org.watermedia.api.image.ImageCache IMG_CACHE_VLC_FAIL_LAND;
+  private java.nio.file.Path loadingGifPath;
+  public org.watermedia.api.image.ImageAPI();
+  public static org.watermedia.api.image.ImageRenderer failedVLC();
+  public static org.watermedia.api.image.ImageRenderer failedVLCLandscape();
+  public static org.watermedia.api.image.ImageCache cacheFailedVLC();
+  public static org.watermedia.api.image.ImageCache cacheFailedVLCLandscape();
+  public static org.watermedia.api.image.ImageRenderer loadingGif();
+  public static org.watermedia.api.image.ImageRenderer blackPicture();
+  public static org.watermedia.api.image.ImageCache cacheLoadingGif();
+  public static org.watermedia.api.image.ImageRenderer loadingGif(java.lang.String);
+  public static org.watermedia.api.image.ImageCache getCache(java.net.URI, java.util.concurrent.Executor);
+  public static org.watermedia.api.image.ImageCache createCache(org.watermedia.api.image.ImageRenderer);
+  public static org.watermedia.api.image.ImageCache createCache(java.awt.image.BufferedImage, boolean);
+  public static void reloadCache();
+  public static org.watermedia.api.image.ImageRenderer renderer(java.lang.String, java.lang.ClassLoader);
+  public static org.watermedia.api.image.ImageRenderer renderer(java.lang.String, java.lang.ClassLoader, boolean);
+  public static org.watermedia.api.image.ImageRenderer renderer(java.awt.image.BufferedImage);
+  public static org.watermedia.api.image.ImageRenderer renderer(java.awt.image.BufferedImage, boolean);
+  public static org.watermedia.api.image.ImageRenderer renderer(java.awt.image.BufferedImage[], long[]);
+  public static org.watermedia.api.image.ImageRenderer renderer(java.awt.image.BufferedImage[], long[], boolean);
+  public static org.watermedia.api.image.ImageRenderer renderer(org.watermedia.api.image.decoders.GifDecoder);
+  public static org.watermedia.api.image.ImageRenderer renderer(org.watermedia.api.image.decoders.GifDecoder, boolean);
+  public org.watermedia.api.WaterMediaAPI$Priority priority();
+  public boolean prepare(org.watermedia.loaders.ILoader) throws java.lang.Exception;
+  public void start(org.watermedia.loaders.ILoader) throws java.lang.Exception;
+  public void release();
+  static {};
+}
+=== org/watermedia/api/image/ImageRenderer
+Compiled from "ImageRenderer.java"
+public class org.watermedia.api.image.ImageRenderer {
+  public final int width;
+  public final int height;
+  public final int[] textures;
+  public final long[] delay;
+  public final long duration;
+  private java.nio.ByteBuffer[] images;
+  public boolean flushed;
+  public int remaining;
+  org.watermedia.api.image.ImageRenderer(java.awt.image.BufferedImage);
+  org.watermedia.api.image.ImageRenderer(java.awt.image.BufferedImage[], long[]);
+  org.watermedia.api.image.ImageRenderer(org.watermedia.api.image.decoders.GifDecoder);
+  public int texture(long);
+  public int texture(int);
+  public int texture(int, long, boolean);
+  public int texture(int, float, boolean);
+  public boolean isFlushed();
+  protected void flush();
+  public void reset();
+  public void release();
+}
+=== org/watermedia/api/image/ImageFetch
+Compiled from "ImageFetch.java"
+public class org.watermedia.api.image.ImageFetch implements java.lang.Runnable {
+  private static final java.text.DateFormat FORMAT;
+  private static final java.util.concurrent.ExecutorService EX;
+  private static final java.lang.String[] VID_MIMETYPES;
+  public final java.net.URI uri;
+  public java.util.function.BiConsumer<org.watermedia.api.image.ImageRenderer, java.lang.Boolean> successConsumer;
+  public java.util.function.BiConsumer<java.lang.Exception, java.lang.Boolean> errConsumer;
+  public org.watermedia.api.image.ImageFetch(java.net.URI);
+  public org.watermedia.api.image.ImageFetch setSuccessCallback(java.util.function.BiConsumer<org.watermedia.api.image.ImageRenderer, java.lang.Boolean>);
+  public org.watermedia.api.image.ImageFetch setErrorCallback(java.util.function.BiConsumer<java.lang.Exception, java.lang.Boolean>);
+  public void run();
+  public void start();
+  public org.watermedia.api.image.ImageRenderer readImages(org.watermedia.api.cache.CacheAPI$Entry) throws java.lang.Exception;
+  public org.watermedia.api.image.ImageRenderer readImages(byte[]) throws java.lang.Exception;
+  private static java.lang.String getEtagOr(java.net.URLConnection, java.lang.String);
+  private static long getExpirationTime(java.net.URLConnection);
+  private static long getLastModificationTime(java.net.URLConnection);
+  private static org.w3c.dom.Node fetchImageNode(org.w3c.dom.Node, java.lang.String);
+  private static java.net.URLConnection openConnection(java.net.URI, org.watermedia.api.cache.CacheAPI$Entry) throws java.io.IOException;
+  static {};
+}
+=== org/watermedia/videolan4j/factory/MediaPlayerFactory
+Compiled from "MediaPlayerFactory.java"
+public class org.watermedia.videolan4j.factory.MediaPlayerFactory {
+  protected final org.watermedia.videolan4j.binding.internal.libvlc_instance_t libvlcInstance;
+  private final org.watermedia.videolan4j.support.eventmanager.TaskExecutor executor;
+  private final org.watermedia.videolan4j.factory.ApplicationApi applicationApi;
+  private final org.watermedia.videolan4j.factory.AudioApi audioApi;
+  private final org.watermedia.videolan4j.factory.DialogsApi dialogsApi;
+  private final org.watermedia.videolan4j.factory.MediaDiscovererApi mediaDiscovererApi;
+  private final org.watermedia.videolan4j.factory.EqualizerApi equalizerApi;
+  private final org.watermedia.videolan4j.factory.MediaPlayerApi mediaPlayerApi;
+  private final org.watermedia.videolan4j.factory.MediaApi mediaApi;
+  private final org.watermedia.videolan4j.factory.RendererApi rendererApi;
+  private final org.watermedia.videolan4j.factory.VideoSurfaceApi videoSurfaceApi;
+  public org.watermedia.videolan4j.factory.MediaPlayerFactory(java.lang.String...);
+  public org.watermedia.videolan4j.factory.MediaPlayerFactory(java.util.Collection<java.lang.String>);
+  private org.watermedia.videolan4j.binding.internal.libvlc_instance_t newLibVlcInstance(java.lang.String...);
+  public final org.watermedia.videolan4j.factory.ApplicationApi application();
+  public final org.watermedia.videolan4j.factory.AudioApi audio();
+  public final org.watermedia.videolan4j.factory.DialogsApi dialogs();
+  public final org.watermedia.videolan4j.factory.MediaDiscovererApi mediaDiscoverers();
+  public final org.watermedia.videolan4j.factory.EqualizerApi equalizer();
+  public final org.watermedia.videolan4j.factory.MediaPlayerApi mediaPlayers();
+  public final org.watermedia.videolan4j.factory.MediaApi media();
+  public final org.watermedia.videolan4j.factory.RendererApi renderers();
+  public final org.watermedia.videolan4j.factory.VideoSurfaceApi videoSurfaces();
+  public final void submit(java.lang.Runnable);
+  public final void release();
+  protected void onBeforeRelease();
+  protected void onAfterRelease();
+}
+=== org/watermedia/videolan4j/factory/MediaPlayerApi
+Compiled from "MediaPlayerApi.java"
+public final class org.watermedia.videolan4j.factory.MediaPlayerApi extends org.watermedia.videolan4j.factory.BaseApi {
+  org.watermedia.videolan4j.factory.MediaPlayerApi(org.watermedia.videolan4j.factory.MediaPlayerFactory);
+  public org.watermedia.videolan4j.player.base.MediaPlayer newMediaPlayer();
+  public org.watermedia.videolan4j.player.base.MediaPlayer newMediaPlayer(org.watermedia.videolan4j.player.list.MediaListPlayer);
+  public org.watermedia.videolan4j.player.embedded.EmbeddedMediaPlayer newEmbeddedMediaPlayer();
+  public org.watermedia.videolan4j.player.embedded.EmbeddedMediaPlayer newEmbeddedMediaPlayer(org.watermedia.videolan4j.player.list.MediaListPlayer);
+  public org.watermedia.videolan4j.player.list.MediaListPlayer newMediaListPlayer();
+}
+=== org/watermedia/videolan4j/player/embedded/EmbeddedMediaPlayer
+Compiled from "EmbeddedMediaPlayer.java"
+public class org.watermedia.videolan4j.player.embedded.EmbeddedMediaPlayer extends org.watermedia.videolan4j.player.base.MediaPlayer {
+  protected final org.watermedia.videolan4j.binding.internal.libvlc_instance_t libvlcInstance;
+  private final org.watermedia.videolan4j.player.embedded.FullScreenApi fullScreenApi;
+  private final org.watermedia.videolan4j.player.embedded.InputApi inputApi;
+  private final org.watermedia.videolan4j.player.embedded.VideoSurfaceApi videoSurfaceApi;
+  public org.watermedia.videolan4j.player.embedded.EmbeddedMediaPlayer(org.watermedia.videolan4j.binding.internal.libvlc_instance_t);
+  public org.watermedia.videolan4j.player.embedded.EmbeddedMediaPlayer(org.watermedia.videolan4j.binding.internal.libvlc_instance_t, org.watermedia.videolan4j.binding.internal.libvlc_media_player_t);
+  public final org.watermedia.videolan4j.player.embedded.FullScreenApi fullScreen();
+  public final org.watermedia.videolan4j.player.embedded.InputApi input();
+  public final org.watermedia.videolan4j.player.embedded.VideoSurfaceApi videoSurface();
+  protected final void onBeforePlay();
+  protected final void onBeforeRelease();
+}
+=== org/watermedia/videolan4j/player/embedded/videosurface/OsxVideoSurfaceAdapter
+Compiled from "OsxVideoSurfaceAdapter.java"
+public final class org.watermedia.videolan4j.player.embedded.videosurface.OsxVideoSurfaceAdapter implements org.watermedia.videolan4j.player.embedded.videosurface.VideoSurfaceAdapter {
+  public org.watermedia.videolan4j.player.embedded.videosurface.OsxVideoSurfaceAdapter();
+  public void attach(org.watermedia.videolan4j.player.base.MediaPlayer, long);
+}
+=== org/watermedia/videolan4j/player/embedded/videosurface/VideoSurfaceAdapter
+Compiled from "VideoSurfaceAdapter.java"
+public interface org.watermedia.videolan4j.player.embedded.videosurface.VideoSurfaceAdapter extends java.io.Serializable {
+  public abstract void attach(org.watermedia.videolan4j.player.base.MediaPlayer, long);
+}
+=== org/watermedia/videolan4j/player/embedded/videosurface/VideoSurfaceAdapters
+Compiled from "VideoSurfaceAdapters.java"
+public final class org.watermedia.videolan4j.player.embedded.videosurface.VideoSurfaceAdapters {
+  private org.watermedia.videolan4j.player.embedded.videosurface.VideoSurfaceAdapters();
+  public static org.watermedia.videolan4j.player.embedded.videosurface.VideoSurfaceAdapter getVideoSurfaceAdapter();
+}
+=== org/watermedia/videolan4j/player/embedded/videosurface/callback/BufferFormatCallback
+Compiled from "BufferFormatCallback.java"
+public interface org.watermedia.videolan4j.player.embedded.videosurface.callback.BufferFormatCallback {
+  public abstract void allocatedBuffers(java.nio.ByteBuffer[]);
+  public abstract org.watermedia.videolan4j.player.embedded.videosurface.callback.BufferFormat getBufferFormat(int, int);
+}
+=== org/watermedia/videolan4j/player/embedded/videosurface/callback/RenderCallbackAdapter
+Compiled from "RenderCallbackAdapter.java"
+public abstract class org.watermedia.videolan4j.player.embedded.videosurface.callback.RenderCallbackAdapter implements org.watermedia.videolan4j.player.embedded.videosurface.callback.RenderCallback {
+  private int[] buffer;
+  public org.watermedia.videolan4j.player.embedded.videosurface.callback.RenderCallbackAdapter(int[]);
+  public org.watermedia.videolan4j.player.embedded.videosurface.callback.RenderCallbackAdapter();
+  public final void setBuffer(int[]);
+  public final void display(org.watermedia.videolan4j.player.base.MediaPlayer, java.nio.ByteBuffer[], org.watermedia.videolan4j.player.embedded.videosurface.callback.BufferFormat);
+  protected abstract void onDisplay(org.watermedia.videolan4j.player.base.MediaPlayer, int[]);
+}
+=== org/watermedia/videolan4j/player/embedded/videosurface/callback/BufferFormatCallbackAdapter
+Compiled from "BufferFormatCallbackAdapter.java"
+public abstract class org.watermedia.videolan4j.player.embedded.videosurface.callback.BufferFormatCallbackAdapter implements org.watermedia.videolan4j.player.embedded.videosurface.callback.BufferFormatCallback {
+  public org.watermedia.videolan4j.player.embedded.videosurface.callback.BufferFormatCallbackAdapter();
+  public void allocatedBuffers(java.nio.ByteBuffer[]);
+}
+=== org/watermedia/videolan4j/player/embedded/videosurface/callback/BufferCleanupCallback
+Compiled from "BufferCleanupCallback.java"
+public interface org.watermedia.videolan4j.player.embedded.videosurface.callback.BufferCleanupCallback {
+  public abstract void cleanupBuffers(java.nio.ByteBuffer[]);
+}
+=== org/watermedia/videolan4j/player/embedded/videosurface/callback/RenderCallback
+Compiled from "RenderCallback.java"
+public interface org.watermedia.videolan4j.player.embedded.videosurface.callback.RenderCallback {
+  public abstract void display(org.watermedia.videolan4j.player.base.MediaPlayer, java.nio.ByteBuffer[], org.watermedia.videolan4j.player.embedded.videosurface.callback.BufferFormat);
+}
+=== org/watermedia/videolan4j/player/embedded/videosurface/callback/BufferFormat
+Compiled from "BufferFormat.java"
+public class org.watermedia.videolan4j.player.embedded.videosurface.callback.BufferFormat {
+  private final org.watermedia.videolan4j.tools.Chroma chroma;
+  private final int width;
+  private final int height;
+  private final int[] pitches;
+  private final int[] lines;
+  public org.watermedia.videolan4j.player.embedded.videosurface.callback.BufferFormat(org.watermedia.videolan4j.tools.Chroma, int, int);
+  public final org.watermedia.videolan4j.tools.Chroma getChroma();
+  public final int getWidth();
+  public final int getHeight();
+  public final int[] getPitches();
+  public final int[] getLines();
+  public final int getPlaneCount();
+  public final java.lang.String toString();
+  private void validate(int, int);
+}
+=== org/watermedia/videolan4j/player/embedded/videosurface/LinuxVideoSurfaceAdapter
+Compiled from "LinuxVideoSurfaceAdapter.java"
+public final class org.watermedia.videolan4j.player.embedded.videosurface.LinuxVideoSurfaceAdapter implements org.watermedia.videolan4j.player.embedded.videosurface.VideoSurfaceAdapter {
+  public org.watermedia.videolan4j.player.embedded.videosurface.LinuxVideoSurfaceAdapter();
+  public void attach(org.watermedia.videolan4j.player.base.MediaPlayer, long);
+}
+=== org/watermedia/videolan4j/player/embedded/videosurface/WindowsVideoSurfaceAdapter
+Compiled from "WindowsVideoSurfaceAdapter.java"
+public final class org.watermedia.videolan4j.player.embedded.videosurface.WindowsVideoSurfaceAdapter implements org.watermedia.videolan4j.player.embedded.videosurface.VideoSurfaceAdapter {
+  public org.watermedia.videolan4j.player.embedded.videosurface.WindowsVideoSurfaceAdapter();
+  public void attach(org.watermedia.videolan4j.player.base.MediaPlayer, long);
+}
+=== org/watermedia/videolan4j/player/embedded/videosurface/DeferredComponentIdVideoSurface
+Compiled from "DeferredComponentIdVideoSurface.java"
+public abstract class org.watermedia.videolan4j.player.embedded.videosurface.DeferredComponentIdVideoSurface extends org.watermedia.videolan4j.player.embedded.videosurface.VideoSurface {
+  public org.watermedia.videolan4j.player.embedded.videosurface.DeferredComponentIdVideoSurface(org.watermedia.videolan4j.player.embedded.videosurface.VideoSurfaceAdapter);
+  public void attach(org.watermedia.videolan4j.player.base.MediaPlayer);
+  protected abstract long getComponentId();
+}
+=== org/watermedia/videolan4j/player/embedded/videosurface/VideoSurface
+Compiled from "VideoSurface.java"
+public abstract class org.watermedia.videolan4j.player.embedded.videosurface.VideoSurface {
+  protected java.util.concurrent.Semaphore semaphore;
+  protected final org.watermedia.videolan4j.player.embedded.videosurface.VideoSurfaceAdapter videoSurfaceAdapter;
+  protected org.watermedia.videolan4j.player.embedded.videosurface.VideoSurface(org.watermedia.videolan4j.player.embedded.videosurface.VideoSurfaceAdapter);
+  public abstract void attach(org.watermedia.videolan4j.player.base.MediaPlayer);
+  public java.util.concurrent.Semaphore getSemaphore();
+  public void setSemaphore(java.util.concurrent.Semaphore);
+}
+=== org/watermedia/videolan4j/player/embedded/videosurface/NativeBuffers
+Compiled from "NativeBuffers.java"
+final class org.watermedia.videolan4j.player.embedded.videosurface.NativeBuffers {
+  private final boolean lockBuffers;
+  private java.nio.ByteBuffer[] nativeBuffers;
+  private com.sun.jna.Pointer[] pointers;
+  public org.watermedia.videolan4j.player.embedded.videosurface.NativeBuffers(boolean);
+  int allocate(org.watermedia.videolan4j.player.embedded.videosurface.callback.BufferFormat);
+  void free();
+  java.nio.ByteBuffer[] buffers();
+  com.sun.jna.Pointer[] pointers();
+}
+=== org/watermedia/videolan4j/player/embedded/videosurface/CallbackVideoSurface
+Compiled from "CallbackVideoSurface.java"
+public class org.watermedia.videolan4j.player.embedded.videosurface.CallbackVideoSurface extends org.watermedia.videolan4j.player.embedded.videosurface.VideoSurface {
+  private final org.watermedia.videolan4j.binding.internal.libvlc_video_format_cb setup;
+  private final org.watermedia.videolan4j.binding.internal.libvlc_video_cleanup_cb cleanup;
+  private final org.watermedia.videolan4j.binding.internal.libvlc_lock_callback_t lock;
+  private final org.watermedia.videolan4j.binding.internal.libvlc_unlock_callback_t unlock;
+  private final org.watermedia.videolan4j.binding.internal.libvlc_display_callback_t display;
+  private final org.watermedia.videolan4j.player.embedded.videosurface.callback.BufferFormatCallback bufferFormatCallback;
+  private final org.watermedia.videolan4j.player.embedded.videosurface.callback.BufferCleanupCallback cleanupCallback;
+  private final org.watermedia.videolan4j.player.embedded.videosurface.callback.RenderCallback renderCallback;
+  private final org.watermedia.videolan4j.player.embedded.videosurface.NativeBuffers nativeBuffers;
+  private org.watermedia.videolan4j.player.base.MediaPlayer mediaPlayer;
+  private org.watermedia.videolan4j.player.embedded.videosurface.callback.BufferFormat bufferFormat;
+  public org.watermedia.videolan4j.player.embedded.videosurface.CallbackVideoSurface(org.watermedia.videolan4j.player.embedded.videosurface.callback.BufferFormatCallback, org.watermedia.videolan4j.player.embedded.videosurface.callback.RenderCallback, boolean, org.watermedia.videolan4j.player.embedded.videosurface.VideoSurfaceAdapter, org.watermedia.videolan4j.player.embedded.videosurface.callback.BufferCleanupCallback);
+  public void attach(org.watermedia.videolan4j.player.base.MediaPlayer);
+  static org.watermedia.videolan4j.player.embedded.videosurface.callback.BufferFormat access$502(org.watermedia.videolan4j.player.embedded.videosurface.CallbackVideoSurface, org.watermedia.videolan4j.player.embedded.videosurface.callback.BufferFormat);
+  static org.watermedia.videolan4j.player.embedded.videosurface.callback.BufferFormatCallback access$600(org.watermedia.videolan4j.player.embedded.videosurface.CallbackVideoSurface);
+  static org.watermedia.videolan4j.player.embedded.videosurface.callback.BufferFormat access$500(org.watermedia.videolan4j.player.embedded.videosurface.CallbackVideoSurface);
+  static org.watermedia.videolan4j.player.embedded.videosurface.NativeBuffers access$700(org.watermedia.videolan4j.player.embedded.videosurface.CallbackVideoSurface);
+  static org.watermedia.videolan4j.player.embedded.videosurface.callback.BufferCleanupCallback access$800(org.watermedia.videolan4j.player.embedded.videosurface.CallbackVideoSurface);
+  static org.watermedia.videolan4j.player.base.MediaPlayer access$900(org.watermedia.videolan4j.player.embedded.videosurface.CallbackVideoSurface);
+  static org.watermedia.videolan4j.player.embedded.videosurface.callback.RenderCallback access$1000(org.watermedia.videolan4j.player.embedded.videosurface.CallbackVideoSurface);
+}
+=== org/watermedia/videolan4j/player/embedded/InputApi
+Compiled from "InputApi.java"
+public final class org.watermedia.videolan4j.player.embedded.InputApi extends org.watermedia.videolan4j.player.embedded.BaseApi {
+  org.watermedia.videolan4j.player.embedded.InputApi(org.watermedia.videolan4j.player.embedded.EmbeddedMediaPlayer);
+  public void enableMouseInputHandling(boolean);
+  public void enableKeyInputHandling(boolean);
+}
+=== org/watermedia/videolan4j/player/embedded/VideoSurfaceApi
+Compiled from "VideoSurfaceApi.java"
+public final class org.watermedia.videolan4j.player.embedded.VideoSurfaceApi extends org.watermedia.videolan4j.player.embedded.BaseApi {
+  private org.watermedia.videolan4j.player.embedded.videosurface.VideoSurface videoSurface;
+  org.watermedia.videolan4j.player.embedded.VideoSurfaceApi(org.watermedia.videolan4j.player.embedded.EmbeddedMediaPlayer);
+  public void set(org.watermedia.videolan4j.player.embedded.videosurface.VideoSurface);
+  public void attachVideoSurface();
+  public org.watermedia.videolan4j.player.embedded.videosurface.VideoSurface getVideoSurface();
+  protected void release();
+}
+=== org/watermedia/videolan4j/player/embedded/FullScreenApi
+Compiled from "FullScreenApi.java"
+public final class org.watermedia.videolan4j.player.embedded.FullScreenApi extends org.watermedia.videolan4j.player.embedded.BaseApi {
+  private org.watermedia.videolan4j.player.embedded.fullscreen.FullScreenStrategy fullScreenStrategy;
+  org.watermedia.videolan4j.player.embedded.FullScreenApi(org.watermedia.videolan4j.player.embedded.EmbeddedMediaPlayer);
+  public void strategy(org.watermedia.videolan4j.player.embedded.fullscreen.FullScreenStrategy);
+  public void toggle();
+  public void set(boolean);
+  public boolean isFullScreen();
+}
+=== org/watermedia/videolan4j/player/embedded/fullscreen/windows/ExtendedUser32
+Compiled from "ExtendedUser32.java"
+interface org.watermedia.videolan4j.player.embedded.fullscreen.windows.ExtendedUser32 extends com.sun.jna.platform.win32.User32 {
+  public static final org.watermedia.videolan4j.player.embedded.fullscreen.windows.ExtendedUser32 INSTANCE;
+  public static final int SC_RESTORE;
+  public static final int WS_THICKFRAME;
+  public static final int WS_CAPTION;
+  public static final int WS_EX_DLGMODALFRAME;
+  public static final int WS_EX_WINDOWEDGE;
+  public static final int WS_EX_CLIENTEDGE;
+  public static final int WS_EX_STATICEDGE;
+  public static final int SWP_NOZORDER;
+  public static final int SWP_NOACTIVATE;
+  public static final int SWP_FRAMECHANGED;
+  public static final com.sun.jna.platform.win32.WinDef$DWORD MONITOR_DEFAULTTONEAREST;
+  public abstract boolean IsZoomed(com.sun.jna.platform.win32.WinDef$HWND);
+  public abstract com.sun.jna.Pointer MonitorFromWindow(com.sun.jna.platform.win32.WinDef$HWND, com.sun.jna.platform.win32.WinDef$DWORD);
+  public abstract com.sun.jna.platform.win32.WinDef$LRESULT SendMessage(com.sun.jna.platform.win32.WinDef$HWND, int, com.sun.jna.platform.win32.WinDef$WPARAM, com.sun.jna.platform.win32.WinDef$LPARAM);
+  static {};
+}
+=== org/watermedia/videolan4j/player/embedded/fullscreen/windows/Win32FullScreenHandler
+Compiled from "Win32FullScreenHandler.java"
+final class org.watermedia.videolan4j.player.embedded.fullscreen.windows.Win32FullScreenHandler {
+  private final java.awt.Window window;
+  private org.watermedia.videolan4j.player.embedded.fullscreen.windows.WindowState windowState;
+  org.watermedia.videolan4j.player.embedded.fullscreen.windows.Win32FullScreenHandler(java.awt.Window);
+  void setFullScreen(boolean);
+  private com.sun.jna.platform.win32.WinDef$HWND getHWND(long);
+  private org.watermedia.videolan4j.player.embedded.fullscreen.windows.WindowState getWindowState(com.sun.jna.platform.win32.WinDef$HWND);
+}
+=== org/watermedia/videolan4j/player/embedded/fullscreen/windows/Win32FullScreenStrategy
+Compiled from "Win32FullScreenStrategy.java"
+public class org.watermedia.videolan4j.player.embedded.fullscreen.windows.Win32FullScreenStrategy implements org.watermedia.videolan4j.player.embedded.fullscreen.FullScreenStrategy {
+  private final org.watermedia.videolan4j.player.embedded.fullscreen.windows.Win32FullScreenHandler handler;
+  private boolean isFullScreenMode;
+  public org.watermedia.videolan4j.player.embedded.fullscreen.windows.Win32FullScreenStrategy(java.awt.Window);
+  public final void enterFullScreenMode();
+  public final void exitFullScreenMode();
+  public final boolean isFullScreenMode();
+  protected void onBeforeEnterFullScreenMode();
+  protected void onAfterExitFullScreenMode();
+}
+=== org/watermedia/videolan4j/player/embedded/fullscreen/windows/WindowState
+Compiled from "WindowState.java"
+final class org.watermedia.videolan4j.player.embedded.fullscreen.windows.WindowState {
+  private boolean maximized;
+  private int style;
+  private int exStyle;
+  private int left;
+  private int top;
+  private int right;
+  private int bottom;
+  org.watermedia.videolan4j.player.embedded.fullscreen.windows.WindowState();
+  boolean getMaximized();
+  void setMaximized(boolean);
+  int getStyle();
+  void setStyle(int);
+  int getExStyle();
+  void setExStyle(int);
+  int getLeft();
+  void setLeft(int);
+  int getTop();
+  void setTop(int);
+  int getRight();
+  void setRight(int);
+  int getBottom();
+  void setBottom(int);
+  public java.lang.String toString();
+}
+=== org/watermedia/videolan4j/player/embedded/fullscreen/adaptive/AdaptiveFullScreenStrategy
+Compiled from "AdaptiveFullScreenStrategy.java"
+public class org.watermedia.videolan4j.player.embedded.fullscreen.adaptive.AdaptiveFullScreenStrategy implements org.watermedia.videolan4j.player.embedded.fullscreen.FullScreenStrategy {
+  private final org.watermedia.videolan4j.player.embedded.fullscreen.FullScreenStrategy strategy;
+  public org.watermedia.videolan4j.player.embedded.fullscreen.adaptive.AdaptiveFullScreenStrategy(java.awt.Window);
+  public final void enterFullScreenMode();
+  public final void exitFullScreenMode();
+  public final boolean isFullScreenMode();
+  protected void onBeforeEnterFullScreen();
+  protected void onAfterExitFullScreen();
+  private org.watermedia.videolan4j.player.embedded.fullscreen.FullScreenStrategy getStrategy(java.awt.Window);
+}
+=== org/watermedia/videolan4j/player/embedded/fullscreen/FullScreenStrategy
+Compiled from "FullScreenStrategy.java"
+public interface org.watermedia.videolan4j.player.embedded.fullscreen.FullScreenStrategy {
+  public abstract void enterFullScreenMode();
+  public abstract void exitFullScreenMode();
+  public abstract boolean isFullScreenMode();
+}
+=== org/watermedia/videolan4j/player/embedded/fullscreen/unsupported/UnsupportedFullScreenStrategy
+Compiled from "UnsupportedFullScreenStrategy.java"
+public final class org.watermedia.videolan4j.player.embedded.fullscreen.unsupported.UnsupportedFullScreenStrategy implements org.watermedia.videolan4j.player.embedded.fullscreen.FullScreenStrategy {
+  public org.watermedia.videolan4j.player.embedded.fullscreen.unsupported.UnsupportedFullScreenStrategy();
+  public void enterFullScreenMode();
+  public void exitFullScreenMode();
+  public boolean isFullScreenMode();
+}
+=== org/watermedia/videolan4j/player/embedded/fullscreen/x/XFullScreenHandler
+Compiled from "XFullScreenHandler.java"
+final class org.watermedia.videolan4j.player.embedded.fullscreen.x.XFullScreenHandler {
+  private static final int _NET_WM_STATE_REMOVE;
+  private static final int _NET_WM_STATE_ADD;
+  private static final int TRUE;
+  static boolean setFullScreenWindow(java.awt.Window, boolean);
+  private static int sendClientMessage(com.sun.jna.platform.unix.X11$Display, long, java.lang.String, com.sun.jna.NativeLong, com.sun.jna.NativeLong);
+  private org.watermedia.videolan4j.player.embedded.fullscreen.x.XFullScreenHandler();
+}
+=== org/watermedia/videolan4j/player/embedded/fullscreen/x/XFullScreenStrategy
+Compiled from "XFullScreenStrategy.java"
+public class org.watermedia.videolan4j.player.embedded.fullscreen.x.XFullScreenStrategy implements org.watermedia.videolan4j.player.embedded.fullscreen.FullScreenStrategy {
+  private final java.awt.Window window;
+  private boolean isFullScreenMode;
+  public org.watermedia.videolan4j.player.embedded.fullscreen.x.XFullScreenStrategy(java.awt.Window);
+  public final void enterFullScreenMode();
+  public final void exitFullScreenMode();
+  public final boolean isFullScreenMode();
+  protected void onBeforeEnterFullScreenMode();
+  protected void onAfterExitFullScreenMode();
+}
+=== org/watermedia/videolan4j/player/embedded/fullscreen/exclusivemode/ExclusiveModeFullScreenStrategy
+Compiled from "ExclusiveModeFullScreenStrategy.java"
+public class org.watermedia.videolan4j.player.embedded.fullscreen.exclusivemode.ExclusiveModeFullScreenStrategy implements org.watermedia.videolan4j.player.embedded.fullscreen.FullScreenStrategy {
+  private final java.awt.Window window;
+  public org.watermedia.videolan4j.player.embedded.fullscreen.exclusivemode.ExclusiveModeFullScreenStrategy(java.awt.Window);
+  public void enterFullScreenMode();
+  public void exitFullScreenMode();
+  public boolean isFullScreenMode();
+  protected java.awt.GraphicsDevice getScreenDevice();
+  protected java.awt.DisplayMode getDisplayMode(java.awt.DisplayMode[]);
+  protected void onBeforeEnterFullScreenMode();
+  protected void onAfterExitFullScreenMode();
+}
+=== org/watermedia/videolan4j/player/embedded/fullscreen/libvlc/LibVlcNativeFullScreenStrategy
+Compiled from "LibVlcNativeFullScreenStrategy.java"
+public class org.watermedia.videolan4j.player.embedded.fullscreen.libvlc.LibVlcNativeFullScreenStrategy implements org.watermedia.videolan4j.player.embedded.fullscreen.FullScreenStrategy {
+  private final org.watermedia.videolan4j.binding.internal.libvlc_media_player_t mediaPlayerInstance;
+  public org.watermedia.videolan4j.player.embedded.fullscreen.libvlc.LibVlcNativeFullScreenStrategy(org.watermedia.videolan4j.binding.internal.libvlc_media_player_t);
+  public void enterFullScreenMode();
+  public void exitFullScreenMode();
+  public boolean isFullScreenMode();
+}
+=== org/watermedia/videolan4j/player/embedded/BaseApi
+Compiled from "BaseApi.java"
+abstract class org.watermedia.videolan4j.player.embedded.BaseApi {
+  protected final org.watermedia.videolan4j.player.embedded.EmbeddedMediaPlayer mediaPlayer;
+  protected final org.watermedia.videolan4j.binding.internal.libvlc_instance_t libvlcInstance;
+  protected final org.watermedia.videolan4j.binding.internal.libvlc_media_player_t mediaPlayerInstance;
+  protected org.watermedia.videolan4j.player.embedded.BaseApi(org.watermedia.videolan4j.player.embedded.EmbeddedMediaPlayer);
+  protected void release();
+}
+=== org/watermedia/videolan4j/player/component/MediaPlayerComponent
+Compiled from "MediaPlayerComponent.java"
+public interface org.watermedia.videolan4j.player.component.MediaPlayerComponent {
+  public abstract org.watermedia.videolan4j.factory.MediaPlayerFactory mediaPlayerFactory();
+}
+=== org/watermedia/videolan4j/player/component/AudioListPlayerComponent
+Compiled from "AudioListPlayerComponent.java"
+public class org.watermedia.videolan4j.player.component.AudioListPlayerComponent extends org.watermedia.videolan4j.player.component.AudioListPlayerComponentBase {
+  private org.watermedia.videolan4j.player.list.MediaListPlayer mediaListPlayer;
+  private org.watermedia.videolan4j.medialist.MediaList mediaList;
+  public org.watermedia.videolan4j.player.component.AudioListPlayerComponent(org.watermedia.videolan4j.factory.MediaPlayerFactory);
+  public org.watermedia.videolan4j.player.component.AudioListPlayerComponent(org.watermedia.videolan4j.player.component.MediaPlayerSpecs$AudioPlayerSpec);
+  public org.watermedia.videolan4j.player.component.AudioListPlayerComponent();
+  protected final org.watermedia.videolan4j.player.base.MediaPlayer onCreateMediaPlayer();
+  private void applyMediaList();
+  public final org.watermedia.videolan4j.player.list.MediaListPlayer mediaListPlayer();
+  protected final void onBeforeRelease();
+  public void mediaListEndReached(org.watermedia.videolan4j.medialist.MediaList);
+  public void mediaListItemDeleted(org.watermedia.videolan4j.medialist.MediaList, org.watermedia.videolan4j.media.MediaRef, int);
+  public void mediaListWillDeleteItem(org.watermedia.videolan4j.medialist.MediaList, org.watermedia.videolan4j.media.MediaRef, int);
+  public void mediaListItemAdded(org.watermedia.videolan4j.medialist.MediaList, org.watermedia.videolan4j.media.MediaRef, int);
+  public void mediaListWillAddItem(org.watermedia.videolan4j.medialist.MediaList, org.watermedia.videolan4j.media.MediaRef, int);
+  public void stopped(org.watermedia.videolan4j.player.list.MediaListPlayer);
+  public void nextItem(org.watermedia.videolan4j.player.list.MediaListPlayer, org.watermedia.videolan4j.media.MediaRef);
+  public void mediaListPlayerFinished(org.watermedia.videolan4j.player.list.MediaListPlayer);
+}
+=== org/watermedia/videolan4j/player/component/CallbackMediaPlayerComponent
+Compiled from "CallbackMediaPlayerComponent.java"
+public class org.watermedia.videolan4j.player.component.CallbackMediaPlayerComponent extends org.watermedia.videolan4j.player.component.MediaPlayerComponentBase implements org.watermedia.videolan4j.player.component.MediaPlayerComponent {
+  static final java.lang.String[] DEFAULT_FACTORY_ARGUMENTS;
+  private final boolean ownFactory;
+  protected final org.watermedia.videolan4j.factory.MediaPlayerFactory mediaPlayerFactory;
+  private final org.watermedia.videolan4j.player.component.CallbackMediaPlayerComponent$DefaultRenderCallback defaultRenderCallback;
+  private org.watermedia.videolan4j.player.component.callback.CallbackImagePainter imagePainter;
+  private final org.watermedia.videolan4j.player.embedded.EmbeddedMediaPlayer mediaPlayer;
+  private java.awt.image.BufferedImage image;
+  public org.watermedia.videolan4j.player.component.CallbackMediaPlayerComponent(org.watermedia.videolan4j.factory.MediaPlayerFactory, org.watermedia.videolan4j.player.embedded.fullscreen.FullScreenStrategy, org.watermedia.videolan4j.player.component.InputEvents, boolean, org.watermedia.videolan4j.player.component.callback.CallbackImagePainter, org.watermedia.videolan4j.player.embedded.videosurface.callback.RenderCallback, org.watermedia.videolan4j.player.embedded.videosurface.callback.BufferFormatCallback, org.watermedia.videolan4j.player.embedded.videosurface.callback.BufferCleanupCallback);
+  private org.watermedia.videolan4j.player.embedded.videosurface.callback.BufferFormatCallback init$buildClassLoaderSafeCallback(org.watermedia.videolan4j.player.embedded.videosurface.callback.BufferFormatCallback);
+  private org.watermedia.videolan4j.player.embedded.videosurface.callback.RenderCallback init$buildClassLoaderSafeCallback(org.watermedia.videolan4j.player.embedded.videosurface.callback.RenderCallback);
+  public org.watermedia.videolan4j.player.component.CallbackMediaPlayerComponent(org.watermedia.videolan4j.factory.MediaPlayerFactory, boolean, org.watermedia.videolan4j.player.embedded.videosurface.callback.RenderCallback, org.watermedia.videolan4j.player.embedded.videosurface.callback.BufferFormatCallback, org.watermedia.videolan4j.player.embedded.videosurface.callback.BufferCleanupCallback);
+  public org.watermedia.videolan4j.player.component.CallbackMediaPlayerComponent(org.watermedia.videolan4j.factory.MediaPlayerFactory, org.watermedia.videolan4j.player.embedded.fullscreen.FullScreenStrategy, org.watermedia.videolan4j.player.component.InputEvents, boolean, org.watermedia.videolan4j.player.component.callback.CallbackImagePainter);
+  public org.watermedia.videolan4j.player.component.CallbackMediaPlayerComponent(org.watermedia.videolan4j.factory.MediaPlayerFactory, org.watermedia.videolan4j.player.embedded.fullscreen.FullScreenStrategy, org.watermedia.videolan4j.player.component.InputEvents, boolean, org.watermedia.videolan4j.player.embedded.videosurface.callback.RenderCallback, org.watermedia.videolan4j.player.embedded.videosurface.callback.BufferFormatCallback, org.watermedia.videolan4j.player.embedded.videosurface.callback.BufferCleanupCallback);
+  public org.watermedia.videolan4j.player.component.CallbackMediaPlayerComponent(org.watermedia.videolan4j.player.component.MediaPlayerSpecs$CallbackMediaPlayerSpec);
+  public org.watermedia.videolan4j.player.component.CallbackMediaPlayerComponent(java.lang.String...);
+  public org.watermedia.videolan4j.player.component.CallbackMediaPlayerComponent();
+  private void validateArguments(org.watermedia.videolan4j.player.component.callback.CallbackImagePainter, org.watermedia.videolan4j.player.embedded.videosurface.callback.RenderCallback, org.watermedia.videolan4j.player.embedded.videosurface.callback.BufferFormatCallback, org.watermedia.videolan4j.player.embedded.videosurface.callback.BufferCleanupCallback);
+  private org.watermedia.videolan4j.factory.MediaPlayerFactory initMediaPlayerFactory(org.watermedia.videolan4j.factory.MediaPlayerFactory);
+  private void initInputEvents(org.watermedia.videolan4j.player.component.InputEvents);
+  public final void setImagePainter(org.watermedia.videolan4j.player.component.callback.CallbackImagePainter);
+  public final org.watermedia.videolan4j.player.embedded.EmbeddedMediaPlayer mediaPlayer();
+  public final void release();
+  public final org.watermedia.videolan4j.factory.MediaPlayerFactory mediaPlayerFactory();
+  private void newVideoBuffer(int, int);
+  protected void onPaintOverlay(java.awt.Graphics2D);
+  public void keyReleased(java.awt.event.KeyEvent);
+  public void keyPressed(java.awt.event.KeyEvent);
+  public void keyTyped(java.awt.event.KeyEvent);
+  public void mouseWheelMoved(java.awt.event.MouseWheelEvent);
+  public void mouseMoved(java.awt.event.MouseEvent);
+  public void mouseDragged(java.awt.event.MouseEvent);
+  public void mouseExited(java.awt.event.MouseEvent);
+  public void mouseEntered(java.awt.event.MouseEvent);
+  public void mouseReleased(java.awt.event.MouseEvent);
+  public void mousePressed(java.awt.event.MouseEvent);
+  public void mouseClicked(java.awt.event.MouseEvent);
+  public void mediaThumbnailGenerated(org.watermedia.videolan4j.media.Media, org.watermedia.videolan4j.media.Picture);
+  public void mediaSubItemTreeAdded(org.watermedia.videolan4j.media.Media, org.watermedia.videolan4j.media.MediaRef);
+  public void mediaStateChanged(org.watermedia.videolan4j.media.Media, org.watermedia.videolan4j.player.base.State);
+  public void mediaFreed(org.watermedia.videolan4j.media.Media, org.watermedia.videolan4j.media.MediaRef);
+  public void mediaParsedChanged(org.watermedia.videolan4j.media.Media, org.watermedia.videolan4j.media.MediaParsedStatus);
+  public void mediaDurationChanged(org.watermedia.videolan4j.media.Media, long);
+  public void mediaSubItemAdded(org.watermedia.videolan4j.media.Media, org.watermedia.videolan4j.media.MediaRef);
+  public void mediaMetaChanged(org.watermedia.videolan4j.media.Media, org.watermedia.videolan4j.media.Meta);
+  public void mediaPlayerReady(org.watermedia.videolan4j.player.base.MediaPlayer);
+  public void error(org.watermedia.videolan4j.player.base.MediaPlayer);
+  public void chapterChanged(org.watermedia.videolan4j.player.base.MediaPlayer, int);
+  public void audioDeviceChanged(org.watermedia.videolan4j.player.base.MediaPlayer, java.lang.String);
+  public void volumeChanged(org.watermedia.videolan4j.player.base.MediaPlayer, float);
+  public void muted(org.watermedia.videolan4j.player.base.MediaPlayer, boolean);
+  public void corked(org.watermedia.videolan4j.player.base.MediaPlayer, boolean);
+  public void elementaryStreamSelected(org.watermedia.videolan4j.player.base.MediaPlayer, org.watermedia.videolan4j.media.TrackType, int);
+  public void elementaryStreamDeleted(org.watermedia.videolan4j.player.base.MediaPlayer, org.watermedia.videolan4j.media.TrackType, int);
+  public void elementaryStreamAdded(org.watermedia.videolan4j.player.base.MediaPlayer, org.watermedia.videolan4j.media.TrackType, int);
+  public void scrambledChanged(org.watermedia.videolan4j.player.base.MediaPlayer, int);
+  public void videoOutput(org.watermedia.videolan4j.player.base.MediaPlayer, int);
+  public void lengthChanged(org.watermedia.videolan4j.player.base.MediaPlayer, long);
+  public void snapshotTaken(org.watermedia.videolan4j.player.base.MediaPlayer, java.lang.String);
+  public void titleChanged(org.watermedia.videolan4j.player.base.MediaPlayer, int);
+  public void pausableChanged(org.watermedia.videolan4j.player.base.MediaPlayer, int);
+  public void seekableChanged(org.watermedia.videolan4j.player.base.MediaPlayer, int);
+  public void positionChanged(org.watermedia.videolan4j.player.base.MediaPlayer, float);
+  public void timeChanged(org.watermedia.videolan4j.player.base.MediaPlayer, long);
+  public void finished(org.watermedia.videolan4j.player.base.MediaPlayer);
+  public void backward(org.watermedia.videolan4j.player.base.MediaPlayer);
+  public void forward(org.watermedia.videolan4j.player.base.MediaPlayer);
+  public void stopped(org.watermedia.videolan4j.player.base.MediaPlayer);
+  public void paused(org.watermedia.videolan4j.player.base.MediaPlayer);
+  public void playing(org.watermedia.videolan4j.player.base.MediaPlayer);
+  public void buffering(org.watermedia.videolan4j.player.base.MediaPlayer, float);
+  public void opening(org.watermedia.videolan4j.player.base.MediaPlayer);
+  public void mediaChanged(org.watermedia.videolan4j.player.base.MediaPlayer, org.watermedia.videolan4j.media.MediaRef);
+  private static void lambda$init$buildClassLoaderSafeCallback$0(org.watermedia.videolan4j.player.embedded.videosurface.callback.RenderCallback, org.watermedia.videolan4j.player.base.MediaPlayer, java.nio.ByteBuffer[], org.watermedia.videolan4j.player.embedded.videosurface.callback.BufferFormat);
+  static org.watermedia.videolan4j.player.embedded.EmbeddedMediaPlayer access$200(org.watermedia.videolan4j.player.component.CallbackMediaPlayerComponent);
+  static void access$300(org.watermedia.videolan4j.player.component.CallbackMediaPlayerComponent, int, int);
+  static {};
+}
+=== org/watermedia/videolan4j/player/component/MediaPlayerComponentDefaults
+Compiled from "MediaPlayerComponentDefaults.java"
+final class org.watermedia.videolan4j.player.component.MediaPlayerComponentDefaults {
+  static java.lang.String[] EMBEDDED_MEDIA_PLAYER_ARGS;
+  static java.lang.String[] AUDIO_MEDIA_PLAYER_ARGS;
+  private org.watermedia.videolan4j.player.component.MediaPlayerComponentDefaults();
+  static {};
+}
+=== org/watermedia/videolan4j/player/component/MediaPlayerComponentBase
+Compiled from "MediaPlayerComponentBase.java"
+abstract class org.watermedia.videolan4j.player.component.MediaPlayerComponentBase implements org.watermedia.videolan4j.player.base.MediaPlayerEventListener,org.watermedia.videolan4j.media.MediaEventListener,java.awt.event.MouseListener,java.awt.event.MouseMotionListener,java.awt.event.MouseWheelListener,java.awt.event.KeyListener {
+  protected org.watermedia.videolan4j.player.component.MediaPlayerComponentBase();
+  protected void onAfterConstruct();
+  protected void onBeforeRelease();
+  protected void onAfterRelease();
+  public void mediaChanged(org.watermedia.videolan4j.player.base.MediaPlayer, org.watermedia.videolan4j.media.MediaRef);
+  public void opening(org.watermedia.videolan4j.player.base.MediaPlayer);
+  public void buffering(org.watermedia.videolan4j.player.base.MediaPlayer, float);
+  public void playing(org.watermedia.videolan4j.player.base.MediaPlayer);
+  public void paused(org.watermedia.videolan4j.player.base.MediaPlayer);
+  public void stopped(org.watermedia.videolan4j.player.base.MediaPlayer);
+  public void forward(org.watermedia.videolan4j.player.base.MediaPlayer);
+  public void backward(org.watermedia.videolan4j.player.base.MediaPlayer);
+  public void finished(org.watermedia.videolan4j.player.base.MediaPlayer);
+  public void timeChanged(org.watermedia.videolan4j.player.base.MediaPlayer, long);
+  public void positionChanged(org.watermedia.videolan4j.player.base.MediaPlayer, float);
+  public void seekableChanged(org.watermedia.videolan4j.player.base.MediaPlayer, int);
+  public void pausableChanged(org.watermedia.videolan4j.player.base.MediaPlayer, int);
+  public void titleChanged(org.watermedia.videolan4j.player.base.MediaPlayer, int);
+  public void snapshotTaken(org.watermedia.videolan4j.player.base.MediaPlayer, java.lang.String);
+  public void lengthChanged(org.watermedia.videolan4j.player.base.MediaPlayer, long);
+  public void videoOutput(org.watermedia.videolan4j.player.base.MediaPlayer, int);
+  public void scrambledChanged(org.watermedia.videolan4j.player.base.MediaPlayer, int);
+  public void elementaryStreamAdded(org.watermedia.videolan4j.player.base.MediaPlayer, org.watermedia.videolan4j.media.TrackType, int);
+  public void elementaryStreamDeleted(org.watermedia.videolan4j.player.base.MediaPlayer, org.watermedia.videolan4j.media.TrackType, int);
+  public void elementaryStreamSelected(org.watermedia.videolan4j.player.base.MediaPlayer, org.watermedia.videolan4j.media.TrackType, int);
+  public void corked(org.watermedia.videolan4j.player.base.MediaPlayer, boolean);
+  public void muted(org.watermedia.videolan4j.player.base.MediaPlayer, boolean);
+  public void volumeChanged(org.watermedia.videolan4j.player.base.MediaPlayer, float);
+  public void audioDeviceChanged(org.watermedia.videolan4j.player.base.MediaPlayer, java.lang.String);
+  public void chapterChanged(org.watermedia.videolan4j.player.base.MediaPlayer, int);
+  public void error(org.watermedia.videolan4j.player.base.MediaPlayer);
+  public void mediaPlayerReady(org.watermedia.videolan4j.player.base.MediaPlayer);
+  public void mediaMetaChanged(org.watermedia.videolan4j.media.Media, org.watermedia.videolan4j.media.Meta);
+  public void mediaSubItemAdded(org.watermedia.videolan4j.media.Media, org.watermedia.videolan4j.media.MediaRef);
+  public void mediaDurationChanged(org.watermedia.videolan4j.media.Media, long);
+  public void mediaParsedChanged(org.watermedia.videolan4j.media.Media, org.watermedia.videolan4j.media.MediaParsedStatus);
+  public void mediaFreed(org.watermedia.videolan4j.media.Media, org.watermedia.videolan4j.media.MediaRef);
+  public void mediaStateChanged(org.watermedia.videolan4j.media.Media, org.watermedia.videolan4j.player.base.State);
+  public void mediaSubItemTreeAdded(org.watermedia.videolan4j.media.Media, org.watermedia.videolan4j.media.MediaRef);
+  public void mediaThumbnailGenerated(org.watermedia.videolan4j.media.Media, org.watermedia.videolan4j.media.Picture);
+  public void mouseClicked(java.awt.event.MouseEvent);
+  public void mousePressed(java.awt.event.MouseEvent);
+  public void mouseReleased(java.awt.event.MouseEvent);
+  public void mouseEntered(java.awt.event.MouseEvent);
+  public void mouseExited(java.awt.event.MouseEvent);
+  public void mouseDragged(java.awt.event.MouseEvent);
+  public void mouseMoved(java.awt.event.MouseEvent);
+  public void mouseWheelMoved(java.awt.event.MouseWheelEvent);
+  public void keyTyped(java.awt.event.KeyEvent);
+  public void keyPressed(java.awt.event.KeyEvent);
+  public void keyReleased(java.awt.event.KeyEvent);
+}
+=== org/watermedia/videolan4j/player/component/MediaPlayerSpecs
+Compiled from "MediaPlayerSpecs.java"
+public final class org.watermedia.videolan4j.player.component.MediaPlayerSpecs {
+  public org.watermedia.videolan4j.player.component.MediaPlayerSpecs();
+  public static org.watermedia.videolan4j.player.component.MediaPlayerSpecs$CallbackMediaPlayerSpec callbackMediaPlayerSpec();
+  public static org.watermedia.videolan4j.player.component.MediaPlayerSpecs$AudioPlayerSpec audioPlayerSpec();
+}
+=== org/watermedia/videolan4j/player/component/InputEvents
+Compiled from "InputEvents.java"
+public final class org.watermedia.videolan4j.player.component.InputEvents extends java.lang.Enum<org.watermedia.videolan4j.player.component.InputEvents> {
+  public static final org.watermedia.videolan4j.player.component.InputEvents NONE;
+  public static final org.watermedia.videolan4j.player.component.InputEvents DEFAULT;
+  public static final org.watermedia.videolan4j.player.component.InputEvents DISABLE_NATIVE;
+  private static final org.watermedia.videolan4j.player.component.InputEvents[] $VALUES;
+  public static org.watermedia.videolan4j.player.component.InputEvents[] values();
+  public static org.watermedia.videolan4j.player.component.InputEvents valueOf(java.lang.String);
+  private org.watermedia.videolan4j.player.component.InputEvents();
+  private static org.watermedia.videolan4j.player.component.InputEvents[] $values();
+  static {};
+}
+=== org/watermedia/videolan4j/player/component/overlay/AbstractJWindowOverlayComponent
+Compiled from "AbstractJWindowOverlayComponent.java"
+public abstract class org.watermedia.videolan4j.player.component.overlay.AbstractJWindowOverlayComponent extends javax.swing.JWindow {
+  private int layoutWidth;
+  private int layoutHeight;
+  public org.watermedia.videolan4j.player.component.overlay.AbstractJWindowOverlayComponent(java.awt.Window);
+  public org.watermedia.videolan4j.player.component.overlay.AbstractJWindowOverlayComponent(java.awt.Window, java.awt.GraphicsConfiguration);
+  protected void onSetWindowTransparency();
+  protected void onCreateOverlay();
+  protected boolean onHideCursor();
+  public final void paint(java.awt.Graphics);
+  protected void onNewSize(int, int);
+  protected void onPrepareGraphicsContext(java.awt.Graphics2D);
+  protected void onPaintOverlay(java.awt.Graphics2D);
+  private java.awt.Cursor getBlankCursor();
+}
+=== org/watermedia/videolan4j/player/component/callback/FixedCallbackImagePainter
+Compiled from "FixedCallbackImagePainter.java"
+public class org.watermedia.videolan4j.player.component.callback.FixedCallbackImagePainter implements org.watermedia.videolan4j.player.component.callback.CallbackImagePainter {
+  public org.watermedia.videolan4j.player.component.callback.FixedCallbackImagePainter();
+  public void prepare(java.awt.Graphics2D, javax.swing.JComponent);
+  public void paint(java.awt.Graphics2D, javax.swing.JComponent, java.awt.image.BufferedImage);
+}
+=== org/watermedia/videolan4j/player/component/callback/ScaledCallbackImagePainter
+Compiled from "ScaledCallbackImagePainter.java"
+public class org.watermedia.videolan4j.player.component.callback.ScaledCallbackImagePainter implements org.watermedia.videolan4j.player.component.callback.CallbackImagePainter {
+  public org.watermedia.videolan4j.player.component.callback.ScaledCallbackImagePainter();
+  public void prepare(java.awt.Graphics2D, javax.swing.JComponent);
+  public void paint(java.awt.Graphics2D, javax.swing.JComponent, java.awt.image.BufferedImage);
+}
+=== org/watermedia/videolan4j/player/component/callback/FilledCallbackImagePainter
+Compiled from "FilledCallbackImagePainter.java"
+public class org.watermedia.videolan4j.player.component.callback.FilledCallbackImagePainter implements org.watermedia.videolan4j.player.component.callback.CallbackImagePainter {
+  public org.watermedia.videolan4j.player.component.callback.FilledCallbackImagePainter();
+  public void prepare(java.awt.Graphics2D, javax.swing.JComponent);
+  public void paint(java.awt.Graphics2D, javax.swing.JComponent, java.awt.image.BufferedImage);
+}
+=== org/watermedia/videolan4j/player/component/callback/CallbackImagePainter
+Compiled from "CallbackImagePainter.java"
+public interface org.watermedia.videolan4j.player.component.callback.CallbackImagePainter {
+  public abstract void prepare(java.awt.Graphics2D, javax.swing.JComponent);
+  public abstract void paint(java.awt.Graphics2D, javax.swing.JComponent, java.awt.image.BufferedImage);
+}
+=== org/watermedia/videolan4j/player/component/CallbackMediaListPlayerComponent
+Compiled from "CallbackMediaListPlayerComponent.java"
+public class org.watermedia.videolan4j.player.component.CallbackMediaListPlayerComponent extends org.watermedia.videolan4j.player.component.CallbackMediaListPlayerComponentBase {
+  private final org.watermedia.videolan4j.player.list.MediaListPlayer mediaListPlayer;
+  private final org.watermedia.videolan4j.medialist.MediaList mediaList;
+  public org.watermedia.videolan4j.player.component.CallbackMediaListPlayerComponent(org.watermedia.videolan4j.factory.MediaPlayerFactory, org.watermedia.videolan4j.player.embedded.fullscreen.FullScreenStrategy, org.watermedia.videolan4j.player.component.InputEvents, boolean, org.watermedia.videolan4j.player.component.callback.CallbackImagePainter, org.watermedia.videolan4j.player.embedded.videosurface.callback.RenderCallback, org.watermedia.videolan4j.player.embedded.videosurface.callback.BufferFormatCallback, org.watermedia.videolan4j.player.embedded.videosurface.callback.BufferCleanupCallback);
+  public org.watermedia.videolan4j.player.component.CallbackMediaListPlayerComponent(org.watermedia.videolan4j.factory.MediaPlayerFactory, org.watermedia.videolan4j.player.embedded.fullscreen.FullScreenStrategy, org.watermedia.videolan4j.player.component.InputEvents, boolean, org.watermedia.videolan4j.player.component.callback.CallbackImagePainter);
+  public org.watermedia.videolan4j.player.component.CallbackMediaListPlayerComponent(org.watermedia.videolan4j.factory.MediaPlayerFactory, org.watermedia.videolan4j.player.embedded.fullscreen.FullScreenStrategy, org.watermedia.videolan4j.player.component.InputEvents, boolean, org.watermedia.videolan4j.player.embedded.videosurface.callback.RenderCallback, org.watermedia.videolan4j.player.embedded.videosurface.callback.BufferFormatCallback, org.watermedia.videolan4j.player.embedded.videosurface.callback.BufferCleanupCallback);
+  public org.watermedia.videolan4j.player.component.CallbackMediaListPlayerComponent(org.watermedia.videolan4j.player.component.MediaPlayerSpecs$CallbackMediaPlayerSpec);
+  public org.watermedia.videolan4j.player.component.CallbackMediaListPlayerComponent(java.lang.String...);
+  public org.watermedia.videolan4j.player.component.CallbackMediaListPlayerComponent();
+  private void applyMediaList();
+  public final org.watermedia.videolan4j.player.list.MediaListPlayer mediaListPlayer();
+  protected final void onBeforeRelease();
+}
+=== org/watermedia/videolan4j/player/component/AudioPlayerComponent
+Compiled from "AudioPlayerComponent.java"
+public class org.watermedia.videolan4j.player.component.AudioPlayerComponent extends org.watermedia.videolan4j.player.component.AudioPlayerComponentBase implements org.watermedia.videolan4j.player.component.MediaPlayerComponent {
+  static final java.lang.String[] DEFAULT_FACTORY_ARGUMENTS;
+  private final boolean ownFactory;
+  private final org.watermedia.videolan4j.factory.MediaPlayerFactory mediaPlayerFactory;
+  private final org.watermedia.videolan4j.player.base.MediaPlayer mediaPlayer;
+  public org.watermedia.videolan4j.player.component.AudioPlayerComponent(org.watermedia.videolan4j.factory.MediaPlayerFactory);
+  public org.watermedia.videolan4j.player.component.AudioPlayerComponent(org.watermedia.videolan4j.player.component.MediaPlayerSpecs$AudioPlayerSpec);
+  public org.watermedia.videolan4j.player.component.AudioPlayerComponent();
+  private org.watermedia.videolan4j.factory.MediaPlayerFactory initMediaPlayerFactory(org.watermedia.videolan4j.factory.MediaPlayerFactory);
+  public final org.watermedia.videolan4j.player.base.MediaPlayer mediaPlayer();
+  public final void release();
+  public final org.watermedia.videolan4j.factory.MediaPlayerFactory mediaPlayerFactory();
+  protected org.watermedia.videolan4j.player.base.MediaPlayer onCreateMediaPlayer();
+  protected void onAfterConstruct();
+  protected void onBeforeRelease();
+  protected void onAfterRelease();
+  public void mediaThumbnailGenerated(org.watermedia.videolan4j.media.Media, org.watermedia.videolan4j.media.Picture);
+  public void mediaSubItemTreeAdded(org.watermedia.videolan4j.media.Media, org.watermedia.videolan4j.media.MediaRef);
+  public void mediaStateChanged(org.watermedia.videolan4j.media.Media, org.watermedia.videolan4j.player.base.State);
+  public void mediaFreed(org.watermedia.videolan4j.media.Media, org.watermedia.videolan4j.media.MediaRef);
+  public void mediaParsedChanged(org.watermedia.videolan4j.media.Media, org.watermedia.videolan4j.media.MediaParsedStatus);
+  public void mediaDurationChanged(org.watermedia.videolan4j.media.Media, long);
+  public void mediaSubItemAdded(org.watermedia.videolan4j.media.Media, org.watermedia.videolan4j.media.MediaRef);
+  public void mediaMetaChanged(org.watermedia.videolan4j.media.Media, org.watermedia.videolan4j.media.Meta);
+  public void mediaPlayerReady(org.watermedia.videolan4j.player.base.MediaPlayer);
+  public void error(org.watermedia.videolan4j.player.base.MediaPlayer);
+  public void chapterChanged(org.watermedia.videolan4j.player.base.MediaPlayer, int);
+  public void audioDeviceChanged(org.watermedia.videolan4j.player.base.MediaPlayer, java.lang.String);
+  public void volumeChanged(org.watermedia.videolan4j.player.base.MediaPlayer, float);
+  public void muted(org.watermedia.videolan4j.player.base.MediaPlayer, boolean);
+  public void corked(org.watermedia.videolan4j.player.base.MediaPlayer, boolean);
+  public void elementaryStreamSelected(org.watermedia.videolan4j.player.base.MediaPlayer, org.watermedia.videolan4j.media.TrackType, int);
+  public void elementaryStreamDeleted(org.watermedia.videolan4j.player.base.MediaPlayer, org.watermedia.videolan4j.media.TrackType, int);
+  public void elementaryStreamAdded(org.watermedia.videolan4j.player.base.MediaPlayer, org.watermedia.videolan4j.media.TrackType, int);
+  public void scrambledChanged(org.watermedia.videolan4j.player.base.MediaPlayer, int);
+  public void videoOutput(org.watermedia.videolan4j.player.base.MediaPlayer, int);
+  public void lengthChanged(org.watermedia.videolan4j.player.base.MediaPlayer, long);
+  public void snapshotTaken(org.watermedia.videolan4j.player.base.MediaPlayer, java.lang.String);
+  public void titleChanged(org.watermedia.videolan4j.player.base.MediaPlayer, int);
+  public void pausableChanged(org.watermedia.videolan4j.player.base.MediaPlayer, int);
+  public void seekableChanged(org.watermedia.videolan4j.player.base.MediaPlayer, int);
+  public void positionChanged(org.watermedia.videolan4j.player.base.MediaPlayer, float);
+  public void timeChanged(org.watermedia.videolan4j.player.base.MediaPlayer, long);
+  public void finished(org.watermedia.videolan4j.player.base.MediaPlayer);
+  public void backward(org.watermedia.videolan4j.player.base.MediaPlayer);
+  public void forward(org.watermedia.videolan4j.player.base.MediaPlayer);
+  public void stopped(org.watermedia.videolan4j.player.base.MediaPlayer);
+  public void paused(org.watermedia.videolan4j.player.base.MediaPlayer);
+  public void playing(org.watermedia.videolan4j.player.base.MediaPlayer);
+  public void buffering(org.watermedia.videolan4j.player.base.MediaPlayer, float);
+  public void opening(org.watermedia.videolan4j.player.base.MediaPlayer);
+  public void mediaChanged(org.watermedia.videolan4j.player.base.MediaPlayer, org.watermedia.videolan4j.media.MediaRef);
+  static {};
+}
+=== org/watermedia/videolan4j/player/component/CallbackMediaListPlayerComponentBase
+Compiled from "CallbackMediaListPlayerComponentBase.java"
+public class org.watermedia.videolan4j.player.component.CallbackMediaListPlayerComponentBase extends org.watermedia.videolan4j.player.component.CallbackMediaPlayerComponent implements org.watermedia.videolan4j.player.list.MediaListPlayerEventListener,org.watermedia.videolan4j.medialist.MediaListEventListener {
+  public org.watermedia.videolan4j.player.component.CallbackMediaListPlayerComponentBase(org.watermedia.videolan4j.factory.MediaPlayerFactory, org.watermedia.videolan4j.player.embedded.fullscreen.FullScreenStrategy, org.watermedia.videolan4j.player.component.InputEvents, org.watermedia.videolan4j.player.embedded.videosurface.callback.BufferFormatCallback, boolean, org.watermedia.videolan4j.player.component.callback.CallbackImagePainter, org.watermedia.videolan4j.player.embedded.videosurface.callback.BufferCleanupCallback, org.watermedia.videolan4j.player.embedded.videosurface.callback.RenderCallback);
+  public void mediaListEndReached(org.watermedia.videolan4j.medialist.MediaList);
+  public void mediaListPlayerFinished(org.watermedia.videolan4j.player.list.MediaListPlayer);
+  public void nextItem(org.watermedia.videolan4j.player.list.MediaListPlayer, org.watermedia.videolan4j.media.MediaRef);
+  public void stopped(org.watermedia.videolan4j.player.list.MediaListPlayer);
+  public void mediaListWillAddItem(org.watermedia.videolan4j.medialist.MediaList, org.watermedia.videolan4j.media.MediaRef, int);
+  public void mediaListItemAdded(org.watermedia.videolan4j.medialist.MediaList, org.watermedia.videolan4j.media.MediaRef, int);
+  public void mediaListWillDeleteItem(org.watermedia.videolan4j.medialist.MediaList, org.watermedia.videolan4j.media.MediaRef, int);
+  public void mediaListItemDeleted(org.watermedia.videolan4j.medialist.MediaList, org.watermedia.videolan4j.media.MediaRef, int);
+}
+=== org/watermedia/videolan4j/player/component/AudioListPlayerComponentBase
+Compiled from "AudioListPlayerComponentBase.java"
+abstract class org.watermedia.videolan4j.player.component.AudioListPlayerComponentBase extends org.watermedia.videolan4j.player.component.AudioPlayerComponent implements org.watermedia.videolan4j.player.list.MediaListPlayerEventListener,org.watermedia.videolan4j.medialist.MediaListEventListener {
+  protected org.watermedia.videolan4j.player.component.AudioListPlayerComponentBase(org.watermedia.videolan4j.factory.MediaPlayerFactory);
+  public void mediaListPlayerFinished(org.watermedia.videolan4j.player.list.MediaListPlayer);
+  public void nextItem(org.watermedia.videolan4j.player.list.MediaListPlayer, org.watermedia.videolan4j.media.MediaRef);
+  public void stopped(org.watermedia.videolan4j.player.list.MediaListPlayer);
+  public void mediaListWillAddItem(org.watermedia.videolan4j.medialist.MediaList, org.watermedia.videolan4j.media.MediaRef, int);
+  public void mediaListItemAdded(org.watermedia.videolan4j.medialist.MediaList, org.watermedia.videolan4j.media.MediaRef, int);
+  public void mediaListWillDeleteItem(org.watermedia.videolan4j.medialist.MediaList, org.watermedia.videolan4j.media.MediaRef, int);
+  public void mediaListItemDeleted(org.watermedia.videolan4j.medialist.MediaList, org.watermedia.videolan4j.media.MediaRef, int);
+  public void mediaListEndReached(org.watermedia.videolan4j.medialist.MediaList);
+}
+=== org/watermedia/videolan4j/player/component/AudioPlayerComponentBase
+Compiled from "AudioPlayerComponentBase.java"
+abstract class org.watermedia.videolan4j.player.component.AudioPlayerComponentBase implements org.watermedia.videolan4j.player.base.MediaPlayerEventListener,org.watermedia.videolan4j.media.MediaEventListener {
+  protected org.watermedia.videolan4j.player.component.AudioPlayerComponentBase();
+  public void mediaChanged(org.watermedia.videolan4j.player.base.MediaPlayer, org.watermedia.videolan4j.media.MediaRef);
+  public void opening(org.watermedia.videolan4j.player.base.MediaPlayer);
+  public void buffering(org.watermedia.videolan4j.player.base.MediaPlayer, float);
+  public void playing(org.watermedia.videolan4j.player.base.MediaPlayer);
+  public void paused(org.watermedia.videolan4j.player.base.MediaPlayer);
+  public void stopped(org.watermedia.videolan4j.player.base.MediaPlayer);
+  public void forward(org.watermedia.videolan4j.player.base.MediaPlayer);
+  public void backward(org.watermedia.videolan4j.player.base.MediaPlayer);
+  public void finished(org.watermedia.videolan4j.player.base.MediaPlayer);
+  public void timeChanged(org.watermedia.videolan4j.player.base.MediaPlayer, long);
+  public void positionChanged(org.watermedia.videolan4j.player.base.MediaPlayer, float);
+  public void seekableChanged(org.watermedia.videolan4j.player.base.MediaPlayer, int);
+  public void pausableChanged(org.watermedia.videolan4j.player.base.MediaPlayer, int);
+  public void titleChanged(org.watermedia.videolan4j.player.base.MediaPlayer, int);
+  public void snapshotTaken(org.watermedia.videolan4j.player.base.MediaPlayer, java.lang.String);
+  public void lengthChanged(org.watermedia.videolan4j.player.base.MediaPlayer, long);
+  public void videoOutput(org.watermedia.videolan4j.player.base.MediaPlayer, int);
+  public void scrambledChanged(org.watermedia.videolan4j.player.base.MediaPlayer, int);
+  public void elementaryStreamAdded(org.watermedia.videolan4j.player.base.MediaPlayer, org.watermedia.videolan4j.media.TrackType, int);
+  public void elementaryStreamDeleted(org.watermedia.videolan4j.player.base.MediaPlayer, org.watermedia.videolan4j.media.TrackType, int);
+  public void elementaryStreamSelected(org.watermedia.videolan4j.player.base.MediaPlayer, org.watermedia.videolan4j.media.TrackType, int);
+  public void corked(org.watermedia.videolan4j.player.base.MediaPlayer, boolean);
+  public void muted(org.watermedia.videolan4j.player.base.MediaPlayer, boolean);
+  public void volumeChanged(org.watermedia.videolan4j.player.base.MediaPlayer, float);
+  public void audioDeviceChanged(org.watermedia.videolan4j.player.base.MediaPlayer, java.lang.String);
+  public void chapterChanged(org.watermedia.videolan4j.player.base.MediaPlayer, int);
+  public void error(org.watermedia.videolan4j.player.base.MediaPlayer);
+  public void mediaPlayerReady(org.watermedia.videolan4j.player.base.MediaPlayer);
+  public void mediaMetaChanged(org.watermedia.videolan4j.media.Media, org.watermedia.videolan4j.media.Meta);
+  public void mediaSubItemAdded(org.watermedia.videolan4j.media.Media, org.watermedia.videolan4j.media.MediaRef);
+  public void mediaDurationChanged(org.watermedia.videolan4j.media.Media, long);
+  public void mediaParsedChanged(org.watermedia.videolan4j.media.Media, org.watermedia.videolan4j.media.MediaParsedStatus);
+  public void mediaFreed(org.watermedia.videolan4j.media.Media, org.watermedia.videolan4j.media.MediaRef);
+  public void mediaStateChanged(org.watermedia.videolan4j.media.Media, org.watermedia.videolan4j.player.base.State);
+  public void mediaSubItemTreeAdded(org.watermedia.videolan4j.media.Media, org.watermedia.videolan4j.media.MediaRef);
+  public void mediaThumbnailGenerated(org.watermedia.videolan4j.media.Media, org.watermedia.videolan4j.media.Picture);
+}
+=== org/watermedia/videolan4j/player/list/events/MediaListPlayerStoppedEvent
+Compiled from "MediaListPlayerStoppedEvent.java"
+final class org.watermedia.videolan4j.player.list.events.MediaListPlayerStoppedEvent extends org.watermedia.videolan4j.player.list.events.MediaListPlayerEvent {
+  org.watermedia.videolan4j.player.list.events.MediaListPlayerStoppedEvent(org.watermedia.videolan4j.binding.internal.libvlc_instance_t, org.watermedia.videolan4j.player.list.MediaListPlayer);
+  public void notify(org.watermedia.videolan4j.player.list.MediaListPlayerEventListener);
+  public void notify(java.lang.Object);
+}
+=== org/watermedia/videolan4j/player/list/events/MediaListPlayerEventFactory
+Compiled from "MediaListPlayerEventFactory.java"
+public final class org.watermedia.videolan4j.player.list.events.MediaListPlayerEventFactory {
+  public static org.watermedia.videolan4j.player.list.events.MediaListPlayerEvent createEvent(org.watermedia.videolan4j.binding.internal.libvlc_instance_t, org.watermedia.videolan4j.player.list.MediaListPlayer, org.watermedia.videolan4j.binding.internal.libvlc_event_t);
+  private org.watermedia.videolan4j.player.list.events.MediaListPlayerEventFactory();
+}
+=== org/watermedia/videolan4j/player/list/events/MediaListPlayerNextItemSetEvent
+Compiled from "MediaListPlayerNextItemSetEvent.java"
+final class org.watermedia.videolan4j.player.list.events.MediaListPlayerNextItemSetEvent extends org.watermedia.videolan4j.player.list.events.MediaListPlayerEvent {
+  private final org.watermedia.videolan4j.binding.internal.libvlc_media_t item;
+  org.watermedia.videolan4j.player.list.events.MediaListPlayerNextItemSetEvent(org.watermedia.videolan4j.binding.internal.libvlc_instance_t, org.watermedia.videolan4j.player.list.MediaListPlayer, org.watermedia.videolan4j.binding.internal.libvlc_event_t);
+  public void notify(org.watermedia.videolan4j.player.list.MediaListPlayerEventListener);
+  public void notify(java.lang.Object);
+}
+=== org/watermedia/videolan4j/player/list/events/MediaListPlayerEvent
+Compiled from "MediaListPlayerEvent.java"
+abstract class org.watermedia.videolan4j.player.list.events.MediaListPlayerEvent extends org.watermedia.videolan4j.support.eventmanager.BaseEvent<org.watermedia.videolan4j.player.list.MediaListPlayer, org.watermedia.videolan4j.player.list.MediaListPlayerEventListener> {
+  protected org.watermedia.videolan4j.player.list.events.MediaListPlayerEvent(org.watermedia.videolan4j.binding.internal.libvlc_instance_t, org.watermedia.videolan4j.player.list.MediaListPlayer);
+}
+=== org/watermedia/videolan4j/player/list/events/MediaListPlayerPlayedEvent
+Compiled from "MediaListPlayerPlayedEvent.java"
+final class org.watermedia.videolan4j.player.list.events.MediaListPlayerPlayedEvent extends org.watermedia.videolan4j.player.list.events.MediaListPlayerEvent {
+  org.watermedia.videolan4j.player.list.events.MediaListPlayerPlayedEvent(org.watermedia.videolan4j.binding.internal.libvlc_instance_t, org.watermedia.videolan4j.player.list.MediaListPlayer);
+  public void notify(org.watermedia.videolan4j.player.list.MediaListPlayerEventListener);
+  public void notify(java.lang.Object);
+}
+=== org/watermedia/videolan4j/player/list/StatusApi
+Compiled from "StatusApi.java"
+public final class org.watermedia.videolan4j.player.list.StatusApi extends org.watermedia.videolan4j.player.list.BaseApi {
+  org.watermedia.videolan4j.player.list.StatusApi(org.watermedia.videolan4j.player.list.MediaListPlayer);
+  public boolean isPlaying();
+  public org.watermedia.videolan4j.player.base.State getMediaListPlayerState();
+}
+=== org/watermedia/videolan4j/player/list/EventApi
+Compiled from "EventApi.java"
+public final class org.watermedia.videolan4j.player.list.EventApi extends org.watermedia.videolan4j.player.list.BaseApi {
+  private final org.watermedia.videolan4j.player.list.MediaListPlayerNativeEventManager eventManager;
+  org.watermedia.videolan4j.player.list.EventApi(org.watermedia.videolan4j.player.list.MediaListPlayer);
+  public void addMediaListPlayerEventListener(org.watermedia.videolan4j.player.list.MediaListPlayerEventListener);
+  public void removeMediaListPlayerEventListener(org.watermedia.videolan4j.player.list.MediaListPlayerEventListener);
+  protected void release();
+}
+=== org/watermedia/videolan4j/player/list/PlaybackMode
+Compiled from "PlaybackMode.java"
+public final class org.watermedia.videolan4j.player.list.PlaybackMode extends java.lang.Enum<org.watermedia.videolan4j.player.list.PlaybackMode> {
+  public static final org.watermedia.videolan4j.player.list.PlaybackMode DEFAULT;
+  public static final org.watermedia.videolan4j.player.list.PlaybackMode LOOP;
+  public static final org.watermedia.videolan4j.player.list.PlaybackMode REPEAT;
+  private static final java.util.Map<java.lang.Integer, org.watermedia.videolan4j.player.list.PlaybackMode> INT_MAP;
+  private final int intValue;
+  private static final org.watermedia.videolan4j.player.list.PlaybackMode[] $VALUES;
+  public static org.watermedia.videolan4j.player.list.PlaybackMode[] values();
+  public static org.watermedia.videolan4j.player.list.PlaybackMode valueOf(java.lang.String);
+  public static org.watermedia.videolan4j.player.list.PlaybackMode playbackMode(int);
+  private org.watermedia.videolan4j.player.list.PlaybackMode(int);
+  public int intValue();
+  private static org.watermedia.videolan4j.player.list.PlaybackMode[] $values();
+  static {};
+}
+=== org/watermedia/videolan4j/player/list/MediaListPlayer
+Compiled from "MediaListPlayer.java"
+public final class org.watermedia.videolan4j.player.list.MediaListPlayer {
+  protected final org.watermedia.videolan4j.binding.internal.libvlc_instance_t libvlcInstance;
+  private org.watermedia.videolan4j.binding.internal.libvlc_media_list_player_t mediaListPlayerInstance;
+  private final org.watermedia.videolan4j.support.eventmanager.TaskExecutor executor;
+  private java.lang.Object userData;
+  private final org.watermedia.videolan4j.player.list.ControlsApi controlsApi;
+  private final org.watermedia.videolan4j.player.list.EventApi eventApi;
+  private final org.watermedia.videolan4j.player.list.ListApi listApi;
+  private final org.watermedia.videolan4j.player.list.MediaPlayerApi mediaPlayerApi;
+  private final org.watermedia.videolan4j.player.list.StatusApi statusApi;
+  public org.watermedia.videolan4j.player.list.MediaListPlayer(org.watermedia.videolan4j.binding.internal.libvlc_instance_t);
+  private org.watermedia.videolan4j.binding.internal.libvlc_media_list_player_t newNativeMediaListPlayer();
+  public org.watermedia.videolan4j.player.list.ControlsApi controls();
+  public org.watermedia.videolan4j.player.list.EventApi events();
+  public org.watermedia.videolan4j.player.list.ListApi list();
+  public org.watermedia.videolan4j.player.list.MediaPlayerApi mediaPlayer();
+  public org.watermedia.videolan4j.player.list.StatusApi status();
+  public java.lang.Object userData();
+  public void userData(java.lang.Object);
+  public void submit(java.lang.Runnable);
+  public void release();
+  protected void onBeforeRelease();
+  protected void onAfterRelease();
+  public org.watermedia.videolan4j.binding.internal.libvlc_media_list_player_t mediaListPlayerInstance();
+}
+=== org/watermedia/videolan4j/player/list/MediaListPlayerNativeEventManager
+Compiled from "MediaListPlayerNativeEventManager.java"
+public final class org.watermedia.videolan4j.player.list.MediaListPlayerNativeEventManager extends org.watermedia.videolan4j.support.eventmanager.NativeEventManager<org.watermedia.videolan4j.player.list.MediaListPlayer, org.watermedia.videolan4j.player.list.MediaListPlayerEventListener> {
+  org.watermedia.videolan4j.player.list.MediaListPlayerNativeEventManager(org.watermedia.videolan4j.binding.internal.libvlc_instance_t, org.watermedia.videolan4j.player.list.MediaListPlayer);
+  protected org.watermedia.videolan4j.binding.internal.libvlc_event_manager_t onGetEventManager(org.watermedia.videolan4j.player.list.MediaListPlayer);
+  protected org.watermedia.videolan4j.support.eventmanager.EventNotification<org.watermedia.videolan4j.player.list.MediaListPlayerEventListener> onCreateEvent(org.watermedia.videolan4j.binding.internal.libvlc_instance_t, org.watermedia.videolan4j.binding.internal.libvlc_event_t, org.watermedia.videolan4j.player.list.MediaListPlayer);
+  protected org.watermedia.videolan4j.support.eventmanager.EventNotification onCreateEvent(org.watermedia.videolan4j.binding.internal.libvlc_instance_t, org.watermedia.videolan4j.binding.internal.libvlc_event_t, java.lang.Object);
+  protected org.watermedia.videolan4j.binding.internal.libvlc_event_manager_t onGetEventManager(java.lang.Object);
+}
+=== org/watermedia/videolan4j/player/list/ControlsApi
+Compiled from "ControlsApi.java"
+public final class org.watermedia.videolan4j.player.list.ControlsApi extends org.watermedia.videolan4j.player.list.BaseApi {
+  org.watermedia.videolan4j.player.list.ControlsApi(org.watermedia.videolan4j.player.list.MediaListPlayer);
+  public void play();
+  public void pause();
+  public void setPause(boolean);
+  public void stop();
+  public boolean play(int);
+  public boolean playNext();
+  public boolean playPrevious();
+  public boolean setMode(org.watermedia.videolan4j.player.list.PlaybackMode);
+  private void attachVideoSurface();
+}
+=== org/watermedia/videolan4j/player/list/BaseApi
+Compiled from "BaseApi.java"
+abstract class org.watermedia.videolan4j.player.list.BaseApi {
+  protected final org.watermedia.videolan4j.player.list.MediaListPlayer mediaListPlayer;
+  protected final org.watermedia.videolan4j.binding.internal.libvlc_instance_t libvlcInstance;
+  protected final org.watermedia.videolan4j.binding.internal.libvlc_media_list_player_t mediaListPlayerInstance;
+  protected org.watermedia.videolan4j.player.list.BaseApi(org.watermedia.videolan4j.player.list.MediaListPlayer);
+  protected void release();
+}
+=== org/watermedia/videolan4j/player/list/ListApi
+Compiled from "ListApi.java"
+public final class org.watermedia.videolan4j.player.list.ListApi extends org.watermedia.videolan4j.player.list.BaseApi {
+  private org.watermedia.videolan4j.medialist.MediaList mediaList;
+  org.watermedia.videolan4j.player.list.ListApi(org.watermedia.videolan4j.player.list.MediaListPlayer);
+  public void setMediaList(org.watermedia.videolan4j.medialist.MediaListRef);
+  public boolean isValid();
+  public org.watermedia.videolan4j.medialist.EventApi events();
+  public org.watermedia.videolan4j.medialist.MediaApi media();
+  public org.watermedia.videolan4j.medialist.MediaList newMediaList();
+  public org.watermedia.videolan4j.medialist.MediaListRef newMediaListRef();
+  protected void release();
+}
+=== org/watermedia/videolan4j/player/list/MediaListPlayerEventAdapter
+Compiled from "MediaListPlayerEventAdapter.java"
+public class org.watermedia.videolan4j.player.list.MediaListPlayerEventAdapter implements org.watermedia.videolan4j.player.list.MediaListPlayerEventListener {
+  public org.watermedia.videolan4j.player.list.MediaListPlayerEventAdapter();
+  public void mediaListPlayerFinished(org.watermedia.videolan4j.player.list.MediaListPlayer);
+  public void nextItem(org.watermedia.videolan4j.player.list.MediaListPlayer, org.watermedia.videolan4j.media.MediaRef);
+  public void stopped(org.watermedia.videolan4j.player.list.MediaListPlayer);
+}
+=== org/watermedia/videolan4j/player/list/MediaListPlayerEventListener
+Compiled from "MediaListPlayerEventListener.java"
+public interface org.watermedia.videolan4j.player.list.MediaListPlayerEventListener {
+  public abstract void mediaListPlayerFinished(org.watermedia.videolan4j.player.list.MediaListPlayer);
+  public abstract void nextItem(org.watermedia.videolan4j.player.list.MediaListPlayer, org.watermedia.videolan4j.media.MediaRef);
+  public abstract void stopped(org.watermedia.videolan4j.player.list.MediaListPlayer);
+}
+=== org/watermedia/videolan4j/player/list/MediaPlayerApi
+Compiled from "MediaPlayerApi.java"
+public final class org.watermedia.videolan4j.player.list.MediaPlayerApi extends org.watermedia.videolan4j.player.list.BaseApi {
+  private org.watermedia.videolan4j.player.base.MediaPlayer mediaPlayer;
+  org.watermedia.videolan4j.player.list.MediaPlayerApi(org.watermedia.videolan4j.player.list.MediaListPlayer);
+  public void setMediaPlayer(org.watermedia.videolan4j.player.base.MediaPlayer);
+  public org.watermedia.videolan4j.player.base.MediaPlayer mediaPlayer();
+  void attachVideoSurface();
+}
+=== org/watermedia/videolan4j/player/renderer/events/RendererDiscovererItemDeletedEvent
+Compiled from "RendererDiscovererItemDeletedEvent.java"
+final class org.watermedia.videolan4j.player.renderer.events.RendererDiscovererItemDeletedEvent extends org.watermedia.videolan4j.player.renderer.events.RendererDiscovererEvent {
+  private final org.watermedia.videolan4j.player.renderer.RendererItem item;
+  org.watermedia.videolan4j.player.renderer.events.RendererDiscovererItemDeletedEvent(org.watermedia.videolan4j.player.renderer.RendererDiscoverer, org.watermedia.videolan4j.binding.internal.libvlc_event_t);
+  public void notify(org.watermedia.videolan4j.player.renderer.RendererDiscovererEventListener);
+  public void notify(java.lang.Object);
+}
+=== org/watermedia/videolan4j/player/renderer/events/RendererDiscovererItemAddedEvent
+Compiled from "RendererDiscovererItemAddedEvent.java"
+final class org.watermedia.videolan4j.player.renderer.events.RendererDiscovererItemAddedEvent extends org.watermedia.videolan4j.player.renderer.events.RendererDiscovererEvent {
+  private org.watermedia.videolan4j.player.renderer.RendererItem item;
+  org.watermedia.videolan4j.player.renderer.events.RendererDiscovererItemAddedEvent(org.watermedia.videolan4j.player.renderer.RendererDiscoverer, org.watermedia.videolan4j.binding.internal.libvlc_event_t);
+  public void notify(org.watermedia.videolan4j.player.renderer.RendererDiscovererEventListener);
+  public void notify(java.lang.Object);
+}
+=== org/watermedia/videolan4j/player/renderer/events/RendererDiscovererEventFactory
+Compiled from "RendererDiscovererEventFactory.java"
+public final class org.watermedia.videolan4j.player.renderer.events.RendererDiscovererEventFactory {
+  public static org.watermedia.videolan4j.player.renderer.events.RendererDiscovererEvent createEvent(org.watermedia.videolan4j.player.renderer.RendererDiscoverer, org.watermedia.videolan4j.binding.internal.libvlc_event_t);
+  private org.watermedia.videolan4j.player.renderer.events.RendererDiscovererEventFactory();
+}
+=== org/watermedia/videolan4j/player/renderer/events/RendererDiscovererEvent
+Compiled from "RendererDiscovererEvent.java"
+abstract class org.watermedia.videolan4j.player.renderer.events.RendererDiscovererEvent implements org.watermedia.videolan4j.support.eventmanager.EventNotification<org.watermedia.videolan4j.player.renderer.RendererDiscovererEventListener> {
+  protected final org.watermedia.videolan4j.player.renderer.RendererDiscoverer rendererDiscoverer;
+  protected org.watermedia.videolan4j.player.renderer.events.RendererDiscovererEvent(org.watermedia.videolan4j.player.renderer.RendererDiscoverer);
+}
+=== org/watermedia/videolan4j/player/renderer/RendererItemListEventHandler
+Compiled from "RendererItemListEventHandler.java"
+final class org.watermedia.videolan4j.player.renderer.RendererItemListEventHandler implements org.watermedia.videolan4j.player.renderer.RendererDiscovererEventListener {
+  org.watermedia.videolan4j.player.renderer.RendererItemListEventHandler();
+  public void rendererDiscovererItemAdded(org.watermedia.videolan4j.player.renderer.RendererDiscoverer, org.watermedia.videolan4j.player.renderer.RendererItem);
+  public void rendererDiscovererItemDeleted(org.watermedia.videolan4j.player.renderer.RendererDiscoverer, org.watermedia.videolan4j.player.renderer.RendererItem);
+}
+=== org/watermedia/videolan4j/player/renderer/RendererDiscovererDescription
+Compiled from "RendererDiscovererDescription.java"
+public final class org.watermedia.videolan4j.player.renderer.RendererDiscovererDescription {
+  private final java.lang.String name;
+  private final java.lang.String longName;
+  public org.watermedia.videolan4j.player.renderer.RendererDiscovererDescription(java.lang.String, java.lang.String);
+  public java.lang.String name();
+  public java.lang.String longName();
+  public java.lang.String toString();
+}
+=== org/watermedia/videolan4j/player/renderer/EventApi
+Compiled from "EventApi.java"
+public final class org.watermedia.videolan4j.player.renderer.EventApi extends org.watermedia.videolan4j.player.renderer.BaseApi {
+  private final org.watermedia.videolan4j.player.renderer.RendererDiscovererNativeEventManager eventManager;
+  org.watermedia.videolan4j.player.renderer.EventApi(org.watermedia.videolan4j.player.renderer.RendererDiscoverer);
+  public void addRendererDiscovererEventListener(org.watermedia.videolan4j.player.renderer.RendererDiscovererEventListener);
+  public void removeRendererDiscovererEventListener(org.watermedia.videolan4j.player.renderer.RendererDiscovererEventListener);
+  protected void release();
+}
+=== org/watermedia/videolan4j/player/renderer/RendererDiscovererNativeEventManager
+Compiled from "RendererDiscovererNativeEventManager.java"
+final class org.watermedia.videolan4j.player.renderer.RendererDiscovererNativeEventManager extends org.watermedia.videolan4j.support.eventmanager.NativeEventManager<org.watermedia.videolan4j.player.renderer.RendererDiscoverer, org.watermedia.videolan4j.player.renderer.RendererDiscovererEventListener> {
+  org.watermedia.videolan4j.player.renderer.RendererDiscovererNativeEventManager(org.watermedia.videolan4j.player.renderer.RendererDiscoverer);
+  protected org.watermedia.videolan4j.binding.internal.libvlc_event_manager_t onGetEventManager(org.watermedia.videolan4j.player.renderer.RendererDiscoverer);
+  protected org.watermedia.videolan4j.support.eventmanager.EventNotification<org.watermedia.videolan4j.player.renderer.RendererDiscovererEventListener> onCreateEvent(org.watermedia.videolan4j.binding.internal.libvlc_instance_t, org.watermedia.videolan4j.binding.internal.libvlc_event_t, org.watermedia.videolan4j.player.renderer.RendererDiscoverer);
+  protected org.watermedia.videolan4j.support.eventmanager.EventNotification onCreateEvent(org.watermedia.videolan4j.binding.internal.libvlc_instance_t, org.watermedia.videolan4j.binding.internal.libvlc_event_t, java.lang.Object);
+  protected org.watermedia.videolan4j.binding.internal.libvlc_event_manager_t onGetEventManager(java.lang.Object);
+}
+=== org/watermedia/videolan4j/player/renderer/RendererDiscoverer
+Compiled from "RendererDiscoverer.java"
+public final class org.watermedia.videolan4j.player.renderer.RendererDiscoverer {
+  final org.watermedia.videolan4j.binding.internal.libvlc_renderer_discoverer_t discovererInstance;
+  private final org.watermedia.videolan4j.player.renderer.EventApi eventApi;
+  private final org.watermedia.videolan4j.player.renderer.ListApi listApi;
+  public org.watermedia.videolan4j.player.renderer.RendererDiscoverer(org.watermedia.videolan4j.binding.internal.libvlc_renderer_discoverer_t);
+  public org.watermedia.videolan4j.player.renderer.EventApi events();
+  public org.watermedia.videolan4j.player.renderer.ListApi list();
+  public boolean start();
+  public void stop();
+  public void release();
+  public org.watermedia.videolan4j.binding.internal.libvlc_renderer_discoverer_t rendererDiscovererInstance();
+}
+=== org/watermedia/videolan4j/player/renderer/RendererDiscovererEventAdapter
+Compiled from "RendererDiscovererEventAdapter.java"
+public class org.watermedia.videolan4j.player.renderer.RendererDiscovererEventAdapter implements org.watermedia.videolan4j.player.renderer.RendererDiscovererEventListener {
+  public org.watermedia.videolan4j.player.renderer.RendererDiscovererEventAdapter();
+  public void rendererDiscovererItemAdded(org.watermedia.videolan4j.player.renderer.RendererDiscoverer, org.watermedia.videolan4j.player.renderer.RendererItem);
+  public void rendererDiscovererItemDeleted(org.watermedia.videolan4j.player.renderer.RendererDiscoverer, org.watermedia.videolan4j.player.renderer.RendererItem);
+}
+=== org/watermedia/videolan4j/player/renderer/RendererItem
+Compiled from "RendererItem.java"
+public final class org.watermedia.videolan4j.player.renderer.RendererItem {
+  private static final int CAN_AUDIO;
+  private static final int CAN_VIDEO;
+  private final org.watermedia.videolan4j.binding.internal.libvlc_renderer_item_t item;
+  private final java.lang.String name;
+  private final java.lang.String type;
+  private final java.lang.String iconUri;
+  private final boolean canAudio;
+  private final boolean canVideo;
+  public org.watermedia.videolan4j.player.renderer.RendererItem(org.watermedia.videolan4j.binding.internal.libvlc_renderer_item_t);
+  public java.lang.String name();
+  public java.lang.String type();
+  public java.lang.String iconUri();
+  public boolean canAudio();
+  public boolean canVideo();
+  public boolean hold();
+  public void release();
+  public org.watermedia.videolan4j.binding.internal.libvlc_renderer_item_t rendererItemInstance();
+  public java.lang.String toString();
+}
+=== org/watermedia/videolan4j/player/renderer/RendererDiscovererEventListener
+Compiled from "RendererDiscovererEventListener.java"
+public interface org.watermedia.videolan4j.player.renderer.RendererDiscovererEventListener {
+  public abstract void rendererDiscovererItemAdded(org.watermedia.videolan4j.player.renderer.RendererDiscoverer, org.watermedia.videolan4j.player.renderer.RendererItem);
+  public abstract void rendererDiscovererItemDeleted(org.watermedia.videolan4j.player.renderer.RendererDiscoverer, org.watermedia.videolan4j.player.renderer.RendererItem);
+}
+=== org/watermedia/videolan4j/player/renderer/BaseApi
+Compiled from "BaseApi.java"
+abstract class org.watermedia.videolan4j.player.renderer.BaseApi {
+  protected final org.watermedia.videolan4j.player.renderer.RendererDiscoverer rendererDiscoverer;
+  org.watermedia.videolan4j.player.renderer.BaseApi(org.watermedia.videolan4j.player.renderer.RendererDiscoverer);
+  protected void release();
+}
+=== org/watermedia/videolan4j/player/renderer/ListApi
+Compiled from "ListApi.java"
+public final class org.watermedia.videolan4j.player.renderer.ListApi extends org.watermedia.videolan4j.player.renderer.BaseApi {
+  private final java.util.List<org.watermedia.videolan4j.player.renderer.RendererItem> rendererItems;
+  org.watermedia.videolan4j.player.renderer.ListApi(org.watermedia.videolan4j.player.renderer.RendererDiscoverer);
+  public java.util.List<org.watermedia.videolan4j.player.renderer.RendererItem> rendererItems();
+  public boolean contains(org.watermedia.videolan4j.player.renderer.RendererItem);
+  void itemAdded(org.watermedia.videolan4j.player.renderer.RendererItem);
+  void itemDeleted(org.watermedia.videolan4j.player.renderer.RendererItem);
+}
+=== org/watermedia/videolan4j/player/base/events/MediaPlayerPositionChangedEvent
+Compiled from "MediaPlayerPositionChangedEvent.java"
+final class org.watermedia.videolan4j.player.base.events.MediaPlayerPositionChangedEvent extends org.watermedia.videolan4j.player.base.events.MediaPlayerEvent {
+  private final float newPosition;
+  org.watermedia.videolan4j.player.base.events.MediaPlayerPositionChangedEvent(org.watermedia.videolan4j.player.base.MediaPlayer, org.watermedia.videolan4j.binding.internal.libvlc_event_t);
+  public void notify(org.watermedia.videolan4j.player.base.MediaPlayerEventListener);
+  public void notify(java.lang.Object);
+}
+=== org/watermedia/videolan4j/player/base/events/MediaPlayerCorkedEvent
+Compiled from "MediaPlayerCorkedEvent.java"
+final class org.watermedia.videolan4j.player.base.events.MediaPlayerCorkedEvent extends org.watermedia.videolan4j.player.base.events.MediaPlayerEvent {
+  org.watermedia.videolan4j.player.base.events.MediaPlayerCorkedEvent(org.watermedia.videolan4j.player.base.MediaPlayer);
+  public void notify(org.watermedia.videolan4j.player.base.MediaPlayerEventListener);
+  public void notify(java.lang.Object);
+}
+=== org/watermedia/videolan4j/player/base/events/MediaPlayerPlayingEvent
+Compiled from "MediaPlayerPlayingEvent.java"
+final class org.watermedia.videolan4j.player.base.events.MediaPlayerPlayingEvent extends org.watermedia.videolan4j.player.base.events.MediaPlayerEvent {
+  org.watermedia.videolan4j.player.base.events.MediaPlayerPlayingEvent(org.watermedia.videolan4j.player.base.MediaPlayer);
+  public void notify(org.watermedia.videolan4j.player.base.MediaPlayerEventListener);
+  public void notify(java.lang.Object);
+}
