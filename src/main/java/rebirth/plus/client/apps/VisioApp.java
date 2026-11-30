@@ -28,7 +28,7 @@ final class VisioApp {
         if (!VisioClient.watching.isEmpty()) { watch(v, g); return; }
         // onglets
         int half = (v.cw - 4) / 2;
-        String[][] tabs = {{"call", "▶ Appel vidéo"}, {"live", "● Lives"}};
+        String[][] tabs = {{"call", v.cw > 200 ? "▶ Appel vidéo" : "▶ Appel"}, {"live", "● Lives"}};
         for (int i = 0; i < 2; i++) {
             String id = tabs[i][0];
             boolean on = tab.equals(id);
@@ -43,7 +43,7 @@ final class VisioApp {
     private static void picker(AppView v, GuiGraphics g) {
         Minecraft mc = Minecraft.getInstance();
         int top = v.cy + 22, bottom = v.cy + v.ch - 26;
-        Draw.text(g, v.font, "Coche jusqu'à 4 joueurs (appel de groupe)", v.cx + 2, top, v.DIM, 0.7f, false);
+        Draw.text(g, v.font, Draw.cut(v.font, "Coche jusqu'à 4 joueurs (appel de groupe)", Math.round(v.cw / 0.7f)), v.cx + 2, top, v.DIM, 0.7f, false);
         int y = v.beginScroll(g, top + 10, bottom);
         List<String> names = new ArrayList<>();
         if (mc.getConnection() != null) for (var pi : mc.getConnection().getOnlinePlayers()) {
@@ -67,7 +67,7 @@ final class VisioApp {
             }
             y += 27;
         }
-        if (names.isEmpty()) { Draw.text(g, v.font, "Personne d'autre n'est connecté.", v.cx + 2, y + 2, v.DIM, 0.8f, false); y += 14; }
+        if (names.isEmpty()) { Draw.wrap(g, v.font, "Personne d'autre n'est connecté.", v.cx + 2, y + 2, v.cw - 4, v.DIM, 2); y += 22; }
         v.endScroll(g, y, top + 10, bottom);
         if (PICK.size() >= 1) {
             String lbl = "▶ Appel de groupe (" + (PICK.size() + 1) + " personnes)";
@@ -80,7 +80,7 @@ final class VisioApp {
                 PICK.clear();
                 v.click();
             });
-        } else Draw.text(g, v.font, "Ton perso apparaît en direct chez les autres ; la voix passe par Simple Voice Chat.", v.cx + 2, v.cy + v.ch - 18, v.FAINT, 0.6f, false);
+        } else Draw.wrap(g, v.font, "Ton perso apparaît en direct chez les autres ; la voix passe par Simple Voice Chat.", v.cx + 2, v.cy + v.ch - 20, v.cw - 4, v.FAINT, 2);
     }
 
     // ------------------------------------------------------------------ appel en cours / qui sonne
@@ -108,9 +108,10 @@ final class VisioApp {
                 + (VisioClient.visio.getBoolean("voice") ? "" : "  •  sans voix");
         Draw.text(g, v.font, Draw.cut(v.font, sub, Math.round(v.cw / 0.7f)), v.cx + 2, v.cy + v.ch - bh * 2 - 8, v.DIM, 0.7f, false);
         int third = (v.cw - 8) / 3;
-        v.button(g, v.cx, v.cy + v.ch - bh, third, bh, "✖ Quitter", RED, () -> { ClientHooks.action("visio_end", new CompoundTag()); v.click(); });
-        v.soft(g, v.cx + third + 4, v.cy + v.ch - bh, third, bh, "⛶ Grand écran", () -> { Minecraft.getInstance().setScreen(new VisioScreen(Minecraft.getInstance().screen)); v.click(); });
-        v.soft(g, v.cx + 2 * (third + 4), v.cy + v.ch - bh, third, bh, "+ Ajouter", () -> { tab = "call"; adding = !adding; v.click(); });
+        boolean small = third < 62;
+        v.button(g, v.cx, v.cy + v.ch - bh, third, bh, small ? "✖" : "✖ Quitter", RED, () -> { ClientHooks.action("visio_end", new CompoundTag()); v.click(); });
+        v.soft(g, v.cx + third + 4, v.cy + v.ch - bh, third, bh, small ? "⛶" : "⛶ Grand écran", () -> { Minecraft.getInstance().setScreen(new VisioScreen(Minecraft.getInstance().screen)); v.click(); });
+        v.soft(g, v.cx + 2 * (third + 4), v.cy + v.ch - bh, third, bh, small ? "+" : "+ Ajouter", () -> { tab = "call"; adding = !adding; v.click(); });
         if (adding) addList(v, g);
     }
 
@@ -162,10 +163,10 @@ final class VisioApp {
             if (y >= top && y + 30 <= bottom) v.button(g, v.cx + v.cw - 56, y + 8, 52, 14, "Regarder", RED, () -> { VisioClient.watch(n); v.click(); });
             y += 33; shown++;
         }
-        if (shown == 0) { Draw.text(g, v.font, "Personne n'est en direct pour l'instant.", v.cx + 2, y + 4, v.DIM, 0.8f, false); y += 16; }
+        if (shown == 0) { Draw.wrap(g, v.font, "Personne n'est en direct pour l'instant.", v.cx + 2, y + 4, v.cw - 4, v.DIM, 2); y += 22; }
         v.endScroll(g, y, top, bottom);
         if (me) v.button(g, v.cx, v.cy + v.ch - 22, v.cw, 20, "■ Arrêter mon Live", 0xFF6B7280, () -> { ClientHooks.action("live_stop", new CompoundTag()); v.click(); });
-        else v.button(g, v.cx, v.cy + v.ch - 22, v.cw, 20, "● Lancer mon Live (ce que tu vois)", RED, () -> { ClientHooks.action("live_start", new CompoundTag()); v.click(); });
+        else v.button(g, v.cx, v.cy + v.ch - 22, v.cw, 20, v.cw > 200 ? "● Lancer mon Live (ce que tu vois)" : "● Lancer mon Live", RED, () -> { ClientHooks.action("live_start", new CompoundTag()); v.click(); });
     }
 
     private static void watch(AppView v, GuiGraphics g) {
