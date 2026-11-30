@@ -1,0 +1,19 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "YB",
+  "BY"
+ ],
+ "key": {
+  "Y": {
+   "item": "minecraft:yellow_dye"
+  },
+  "B": {
+   "item": "rebirthtech:steel_sheet"
+  }
+ },
+ "result": {
+  "item": "rebirthtech:hazard_block",
+  "count": 2
+ }
+}

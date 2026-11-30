@@ -154,8 +154,6 @@ public final class Recipes {
                 new ItemStack(Reg.MACHINES.get(rebirth.tech.MachineType.TELEPORTER).get(), 2), 800, 300, "teleport"));
         ASSEMBLY.add(new Assembly(List.of(r(Reg.ELITE_CIRCUIT.get(), 4), r(Reg.COPPER_COIL.get(), 16), r(Items.LIGHTNING_ROD, 4), r(Items.NETHERITE_INGOT, 1)),
                 new ItemStack(Reg.MACHINES.get(rebirth.tech.MachineType.TESLA).get()), 1200, 600, "tesla"));
-        ASSEMBLY.add(new Assembly(List.of(r(Reg.ELITE_CIRCUIT.get(), 8), r(Reg.ANTIMATTER_CELL.get(), 4), r(Items.NETHER_STAR, 2), r(Items.BEACON, 1)),
-                new ItemStack(Reg.MACHINES.get(rebirth.tech.MachineType.REPLICATOR).get()), 3000, 1500, "replication"));
     }
 
     public static Assembly findAssembly(IItemHandler inv, int from, int count) { return findAssembly(inv, from, count, null); }
@@ -249,17 +247,6 @@ public final class Recipes {
         if (in.isEmpty()) return false;
         if (REVERSE == null) recycle(level, in.copyWithCount(64));
         return REVERSE.containsKey(in.getItem());
-    }
-
-    // ------------------------------------------------------------------ Replicateur : prix en RF d'une copie
-    public static long replicateCost(ItemStack s) {
-        if (s.isEmpty() || s.hasTag() && (s.getTag().contains("BlockEntityTag") || s.getTag().contains("Items"))) return -1;
-        Item i = s.getItem();
-        if (i == Reg.FUSION_CELL.get() || i == Reg.ANTIMATTER_CELL.get() || i == Items.NETHER_STAR || i == Items.BUNDLE
-                || i.toString().contains("shulker_box") || i == Reg.MACHINES.get(rebirth.tech.MachineType.REPLICATOR).get().asItem()
-                || i == Reg.ANTIMATTER_CORE.get().asItem() || i == Reg.SOUL_CRYSTAL.get()) return -1;
-        long base = switch (s.getRarity()) { case COMMON -> 100_000L; case UNCOMMON -> 400_000L; case RARE -> 1_500_000L; case EPIC -> 6_000_000L; };
-        return Math.max(base, (long) (price(s) * 40_000));
     }
 
     public static String name(Item i) { return BuiltInRegistries.ITEM.getKey(i).toString(); }

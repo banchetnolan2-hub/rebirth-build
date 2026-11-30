@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "R R",
+  " R ",
+  "R R"
+ ],
+ "key": {
+  "R": {
+   "item": "rebirthtech:iron_rod"
+  }
+ },
+ "result": {
+  "item": "rebirthtech:scaffold_frame",
+  "count": 4
+ }
+}

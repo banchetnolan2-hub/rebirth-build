@@ -149,6 +149,23 @@ public class MachineBlock extends BaseEntityBlock {
             }
             return InteractionResult.CONSUME;
         }
+        if (held.getItem() instanceof rebirth.tech.item.SkinKit kit) {
+            boolean mine = be.owner() == null || be.owner().equals(sp.getUUID()) || sp.hasPermissions(2);
+            if (!mine) { sp.displayClientMessage(Component.literal("\u2716 Ce n'est pas ta machine").withStyle(ChatFormatting.RED), true); return InteractionResult.CONSUME; }
+            var sk = rebirth.tech.item.SkinKit.SKINS.get(kit.skin);
+            if (sk != null && !TechData.get().of(sp.getUUID()).done.contains(sk.node()) && !sp.isCreative()) {
+                sp.displayClientMessage(Component.literal("\u2716 Recherche requise : apparence " + sk.name()).withStyle(ChatFormatting.RED), true);
+                return InteractionResult.CONSUME;
+            }
+            if (be.skin.equals(kit.skin)) return InteractionResult.CONSUME;
+            be.setSkin(kit.skin);
+            if (!sp.isCreative()) held.shrink(1);
+            level.playSound(null, pos, net.minecraft.sounds.SoundEvents.DYE_USE, net.minecraft.sounds.SoundSource.BLOCKS, 1f, 1f);
+            sp.displayClientMessage(Component.literal(sk == null ? "\u2714 Apparence d'origine" : "\u2714 Nouvelle apparence : " + sk.name()).withStyle(ChatFormatting.AQUA), true);
+            return InteractionResult.CONSUME;
+        }
+        if (type == MachineType.ASSEMBLY_LINE && !be.lineFormed(level))
+            sp.displayClientMessage(Component.literal("La cha\u00eene de montage a besoin de 3 tapis roulants align\u00e9s derri\u00e8re elle").withStyle(ChatFormatting.GOLD), true);
         if (type.multiblock()) {
             List<Multiblock.Missing> miss = Multiblock.check(level, pos, state.getValue(FACING), type);
             if (!miss.isEmpty()) {

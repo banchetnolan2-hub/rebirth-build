@@ -1,0 +1,9 @@
+{
+ "parent": "minecraft:block/slab",
+ "render_type": "minecraft:cutout",
+ "textures": {
+  "bottom": "rebirthtech:block/metal_grate",
+  "top": "rebirthtech:block/metal_grate",
+  "side": "rebirthtech:block/metal_grate"
+ }
+}

@@ -4,6 +4,7 @@ import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.MenuScreens;
+import net.minecraft.world.level.block.Block;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.RegisterColorHandlersEvent;
 import net.minecraftforge.client.event.RegisterKeyMappingsEvent;
@@ -29,6 +30,7 @@ public final class TechClient {
                 MenuScreens.register(Reg.MENU.get(), MachineScreen::new);
                 MenuScreens.register(Reg.TERMINAL_MENU.get(), TerminalScreen::new);
                 if (RebirthTech.plus()) PlusClientHook.install();
+                rebirth.tech.be.MachineBE.CLIENT_SOUND = SoundClient::update;
             });
         }
 
@@ -49,6 +51,16 @@ public final class TechClient {
                 if (level != null && pos != null && level.getBlockEntity(pos) instanceof rebirth.tech.be.ComputerBE be && be.color != 0) return 0xFF000000 | be.color;
                 return 0xFF546186;
             }, Reg.COMPUTER.get());
+            // v9 : kits de peinture des machines
+            Block[] machines = Reg.MACHINES.values().stream().map(net.minecraftforge.registries.RegistryObject::get).toArray(Block[]::new);
+            e.register((state, level, pos, tint) -> {
+                if (tint != 0 || level == null || pos == null) return -1;
+                if (level.getBlockEntity(pos) instanceof rebirth.tech.be.MachineBE be && !be.skin.isEmpty()) {
+                    int c = rebirth.tech.item.SkinKit.color(be.skin);
+                    return c < 0 ? -1 : 0xFF000000 | c;
+                }
+                return -1;
+            }, machines);
         }
 
         @SubscribeEvent
@@ -70,10 +82,14 @@ public final class TechClient {
     @Mod.EventBusSubscriber(modid = RebirthTech.MODID, bus = Mod.EventBusSubscriber.Bus.FORGE, value = Dist.CLIENT)
     public static final class ForgeBus {
         @SubscribeEvent
+        public static void logout(net.minecraftforge.client.event.ClientPlayerNetworkEvent.LoggingOut e) { SoundClient.releaseAll(); }
+
+        @SubscribeEvent
         public static void tick(TickEvent.ClientTickEvent e) {
             if (e.phase != TickEvent.Phase.END) return;
             Minecraft mc = Minecraft.getInstance();
             while (TREE.consumeClick()) if (mc.player != null && mc.screen == null) ClientResearch.openTree();
+            SoundClient.tick();
         }
     }
 }

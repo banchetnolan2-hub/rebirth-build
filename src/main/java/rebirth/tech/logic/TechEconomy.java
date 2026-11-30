@@ -46,6 +46,14 @@ public final class TechEconomy {
         k("compact", "Blocs compact\u00e9s", "industry", 16, 64, 0.35, "compactor");
         k("arc", "Cuissons au four \u00e0 arc", "industry", 64, 256, 0.12, "arc_furnace");
         k("mix", "M\u00e9langes au malaxeur", "industry", 32, 128, 0.2, "mixer");
+        // v9
+        k("roll", "Tiges laminées", "rolling", 32, 128, 0.2, "rolling_mill");
+        k("draw", "Fils tréfilés", "drawing", 32, 128, 0.2, "wire_drawer");
+        k("circuits", "Pièces électroniques", "circuit_factory", 16, 64, 0.5, "circuit_factory");
+        k("refine", "Goudron raffiné", "refinery", 32, 128, 0.2, "refinery");
+        k("chem", "Produits chimiques", "chem_plant", 16, 64, 0.4, "chemical_plant");
+        k("line", "Pièces montées à la chaîne", "assembly_line", 8, 32, 1.5, "assembly_line");
+        k("greenhouse", "Récoltes de la serre", "greenhouse", 32, 128, 0.2, "greenhouse");
     }
 
     public static final int SLOTS = 3, REROLL_PRICE = 3;

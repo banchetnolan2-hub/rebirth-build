@@ -1,0 +1,20 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "NPN",
+  "P P",
+  "NPN"
+ ],
+ "key": {
+  "N": {
+   "item": "minecraft:iron_nugget"
+  },
+  "P": {
+   "item": "rebirthtech:iron_plate"
+  }
+ },
+ "result": {
+  "item": "rebirthtech:riveted_plate",
+  "count": 4
+ }
+}

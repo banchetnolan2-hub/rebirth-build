@@ -1,0 +1,20 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "B B",
+  " P ",
+  "B B"
+ ],
+ "key": {
+  "B": {
+   "item": "minecraft:iron_bars"
+  },
+  "P": {
+   "item": "rebirthtech:iron_plate"
+  }
+ },
+ "result": {
+  "item": "rebirthtech:metal_grate",
+  "count": 4
+ }
+}

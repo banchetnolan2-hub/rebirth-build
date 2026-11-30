@@ -58,6 +58,10 @@ public class MachineMenu extends AbstractContainerMenu {
             case RESEARCH -> new int[]{80, 53};
             case SORTER, DRONE -> new int[]{62 + (i % 3) * 18, 17 + (i / 3) * 18};
             case PRINTER -> new int[]{56, i == 0 ? 26 : 50};
+            case CIRCUIT_FACTORY, CHEM_PLANT -> new int[]{34 + i * 20, 35};
+            case ASSEMBLY_LINE -> new int[]{26 + i * 18, 35};
+            case GREENHOUSE -> new int[]{44, i == 0 ? 26 : 50};
+            case LAUNCHER -> new int[]{26 + i * 18, 53};
             default -> new int[]{56, 35};
         };
     }
@@ -65,6 +69,7 @@ public class MachineMenu extends AbstractContainerMenu {
     public static int[] outputPos(MachineType t, int i) {
         return switch (t) {
             case QUARRY, FARM, RECYCLER, MOB_FARM, VACUUM -> new int[]{98 + (i % 3) * 18, 17 + (i / 3) * 18};
+            case GREENHOUSE -> new int[]{98 + (i % 3) * 18, 26 + (i / 3) * 18};
             case ASSEMBLER -> new int[]{134, 35};
             default -> new int[]{116 + i * 18, 35};
         };

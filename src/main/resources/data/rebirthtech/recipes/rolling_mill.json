@@ -1,0 +1,26 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "PGP",
+  "GMG",
+  "PCP"
+ ],
+ "key": {
+  "P": {
+   "item": "rebirthtech:iron_plate"
+  },
+  "G": {
+   "item": "minecraft:piston"
+  },
+  "M": {
+   "item": "rebirthtech:machine_frame"
+  },
+  "C": {
+   "item": "rebirthtech:circuit"
+  }
+ },
+ "result": {
+  "item": "rebirthtech:rolling_mill",
+  "count": 1
+ }
+}

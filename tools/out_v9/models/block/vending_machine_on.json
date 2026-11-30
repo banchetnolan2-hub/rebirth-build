@@ -1,0 +1,184 @@
+{
+ "parent": "minecraft:block/block",
+ "render_type": "minecraft:cutout",
+ "textures": {
+  "panel": "rebirthtech:block/vending_side",
+  "glass": "rebirthtech:block/glass_tech",
+  "front": "rebirthtech:block/vending_front",
+  "scr": "rebirthtech:block/vending_machine_screen_on",
+  "top": "rebirthtech:block/machine_top2",
+  "particle": "rebirthtech:block/vending_side"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    0,
+    2
+   ],
+   "to": [
+    16,
+    16,
+    16
+   ],
+   "faces": {
+    "south": {
+     "texture": "#panel",
+     "tintindex": 0
+    },
+    "east": {
+     "texture": "#panel",
+     "tintindex": 0
+    },
+    "west": {
+     "texture": "#panel",
+     "tintindex": 0
+    },
+    "up": {
+     "texture": "#top",
+     "tintindex": 0
+    },
+    "down": {
+     "texture": "#top",
+     "tintindex": 0
+    },
+    "north": {
+     "texture": "#front",
+     "tintindex": 0
+    }
+   }
+  },
+  {
+   "from": [
+    1,
+    6,
+    0.5
+   ],
+   "to": [
+    11,
+    15,
+    2
+   ],
+   "faces": {
+    "north": {
+     "texture": "#glass"
+    },
+    "east": {
+     "texture": "#glass"
+    },
+    "west": {
+     "texture": "#glass"
+    },
+    "up": {
+     "texture": "#glass"
+    }
+   }
+  },
+  {
+   "from": [
+    11.5,
+    9,
+    1
+   ],
+   "to": [
+    15,
+    13,
+    2
+   ],
+   "faces": {
+    "north": {
+     "texture": "#scr"
+    }
+   },
+   "shade": false
+  },
+  {
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    16,
+    1,
+    2
+   ],
+   "faces": {
+    "north": {
+     "texture": "#panel",
+     "tintindex": 0
+    },
+    "up": {
+     "texture": "#panel",
+     "tintindex": 0
+    },
+    "east": {
+     "texture": "#panel",
+     "tintindex": 0
+    },
+    "west": {
+     "texture": "#panel",
+     "tintindex": 0
+    },
+    "down": {
+     "texture": "#panel",
+     "tintindex": 0
+    }
+   }
+  },
+  {
+   "from": [
+    0,
+    15,
+    0
+   ],
+   "to": [
+    16,
+    16,
+    2
+   ],
+   "faces": {
+    "north": {
+     "texture": "#panel",
+     "tintindex": 0
+    },
+    "up": {
+     "texture": "#panel",
+     "tintindex": 0
+    },
+    "east": {
+     "texture": "#panel",
+     "tintindex": 0
+    },
+    "west": {
+     "texture": "#panel",
+     "tintindex": 0
+    },
+    "down": {
+     "texture": "#panel",
+     "tintindex": 0
+    }
+   }
+  },
+  {
+   "from": [
+    2,
+    2,
+    0.5
+   ],
+   "to": [
+    10,
+    4.5,
+    2
+   ],
+   "faces": {
+    "north": {
+     "texture": "#front"
+    },
+    "up": {
+     "texture": "#front"
+    }
+   }
+  }
+ ]
+}

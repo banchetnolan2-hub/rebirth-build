@@ -1,0 +1,69 @@
+{
+ "parent": "minecraft:block/block",
+ "render_type": "minecraft:cutout",
+ "textures": {
+  "panel": "rebirthtech:block/speaker_side",
+  "cone": "rebirthtech:block/speaker_front",
+  "top": "rebirthtech:block/machine_top2",
+  "scr": "rebirthtech:block/sound_system_screen",
+  "particle": "rebirthtech:block/speaker_side"
+ },
+ "elements": [
+  {
+   "from": [
+    1,
+    0,
+    1
+   ],
+   "to": [
+    15,
+    16,
+    15
+   ],
+   "faces": {
+    "north": {
+     "texture": "#cone",
+     "tintindex": 0
+    },
+    "south": {
+     "texture": "#panel",
+     "tintindex": 0
+    },
+    "east": {
+     "texture": "#panel",
+     "tintindex": 0
+    },
+    "west": {
+     "texture": "#panel",
+     "tintindex": 0
+    },
+    "up": {
+     "texture": "#top",
+     "tintindex": 0
+    },
+    "down": {
+     "texture": "#top",
+     "tintindex": 0
+    }
+   }
+  },
+  {
+   "from": [
+    5,
+    14,
+    0.5
+   ],
+   "to": [
+    11,
+    15.5,
+    1
+   ],
+   "faces": {
+    "north": {
+     "texture": "#scr"
+    }
+   },
+   "shade": false
+  }
+ ]
+}

@@ -1,0 +1,16 @@
+{
+ "variants": {
+  "axis=y": {
+   "model": "rebirthtech:block/deco_pipe"
+  },
+  "axis=z": {
+   "model": "rebirthtech:block/deco_pipe",
+   "x": 90
+  },
+  "axis=x": {
+   "model": "rebirthtech:block/deco_pipe",
+   "x": 90,
+   "y": 90
+  }
+ }
+}

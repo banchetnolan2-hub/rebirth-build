@@ -101,7 +101,13 @@ public final class TechEvents {
     @SubscribeEvent
     public static void onLogin(PlayerEvent.PlayerLoggedInEvent e) {
         if (e.getEntity() instanceof ServerPlayer p) {
-            TechData.get().of(p.getUUID()).name = p.getGameProfile().getName();
+            TechData.P pd = TechData.get().of(p.getUUID());
+            pd.name = p.getGameProfile().getName();
+            if (!pd.pendingMsg.isEmpty()) {
+                p.sendSystemMessage(Component.literal(pd.pendingMsg).withStyle(ChatFormatting.AQUA));
+                pd.pendingMsg = "";
+                TechData.get().setDirty();
+            }
             sync(p);
         }
     }
@@ -130,6 +136,7 @@ public final class TechEvents {
     public static void onStarted(ServerStartedEvent e) {
         Recipes.initAssembly();
         PlusBridge.install();
+        Refund.run();
         e.getServer().sendSystemMessage(Component.literal("[REBIRTH TECH] prêt — " + Research.NODES.size() + " recherches, "
                 + MachineType.values().length + " machines" + (RebirthTech.plus() ? ", lié à REBIRTH+" : "")));
     }
@@ -156,8 +163,17 @@ public final class TechEvents {
             p.displayClientMessage(Component.literal("Pas assez de points de recherche (" + (int) d.points + " / " + n.cost() + ")").withStyle(ChatFormatting.RED), true);
             return;
         }
+        // v9 : objets a livrer (pris dans l'inventaire)
+        String miss = missingItems(p, n);
+        if (miss != null) {
+            p.displayClientMessage(Component.literal("Il manque : " + miss).withStyle(ChatFormatting.RED), true);
+            return;
+        }
+        takeItems(p, n);
         d.points -= n.cost();
         d.done.add(n.id());
+        if (!n.title().isEmpty()) PlusBridge.grant(p, "title:" + n.title());
+        if (d.done.containsAll(Research.NODES.keySet())) PlusBridge.grant(p, "title:maitre_toile");
         data.setDirty();
         sync(p);
         p.level().playSound(null, p.blockPosition(), SoundEvents.UI_TOAST_CHALLENGE_COMPLETE, SoundSource.PLAYERS, 0.8f, 1.2f);
@@ -165,6 +181,38 @@ public final class TechEvents {
         else p.sendSystemMessage(Component.literal("⚡ Recherche terminée : " + n.name()).withStyle(ChatFormatting.AQUA));
         rebirth.tech.logic.TechEconomy.research(p, n);
         TechData.get().of(p.getUUID()).osDirty = true;
+    }
+
+    /** null si le joueur a tous les objets demandes, sinon le premier qui manque ("16× Plaque de fer") */
+    public static String missingItems(ServerPlayer p, Research.Node n) {
+        if (p.isCreative()) return null;
+        for (String c : n.items()) {
+            String[] k = Research.cost(c);
+            var item = BuiltInRegistries.ITEM.getOptional(new ResourceLocation(k[0])).orElse(null);
+            if (item == null) continue;
+            int need = Integer.parseInt(k[1]);
+            if (p.getInventory().countItem(item) < need) return need + "× " + item.getDescription().getString();
+        }
+        return null;
+    }
+
+    private static void takeItems(ServerPlayer p, Research.Node n) {
+        if (p.isCreative()) return;
+        for (String c : n.items()) {
+            String[] k = Research.cost(c);
+            var item = BuiltInRegistries.ITEM.getOptional(new ResourceLocation(k[0])).orElse(null);
+            if (item == null) continue;
+            int left = Integer.parseInt(k[1]);
+            var inv = p.getInventory();
+            for (int i = 0; i < inv.getContainerSize() && left > 0; i++) {
+                var st = inv.getItem(i);
+                if (!st.is(item)) continue;
+                int t = Math.min(left, st.getCount());
+                st.shrink(t);
+                left -= t;
+            }
+        }
+        p.inventoryMenu.broadcastChanges();
     }
 
     // ------------------------------------------------------------------ appli Usine de REBIRTH+

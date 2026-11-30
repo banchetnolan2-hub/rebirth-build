@@ -1,0 +1,26 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  " R ",
+  "BGB",
+  " P "
+ ],
+ "key": {
+  "R": {
+   "item": "rebirthtech:iron_rod"
+  },
+  "B": {
+   "item": "minecraft:iron_bars"
+  },
+  "G": {
+   "item": "minecraft:glowstone"
+  },
+  "P": {
+   "item": "rebirthtech:iron_plate"
+  }
+ },
+ "result": {
+  "item": "rebirthtech:cage_lamp",
+  "count": 2
+ }
+}

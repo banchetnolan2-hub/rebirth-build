@@ -41,10 +41,172 @@ public class MachineScreen extends AbstractContainerScreen<MachineMenu> {
         layer = type.radius();
     }
 
+    private net.minecraft.client.gui.components.EditBox urlBox;
+
     @Override
     protected void init() {
         super.init();
         if (type.upgradable()) leftPos -= 14;
+        if (type == MachineType.SOUND) {
+            urlBox = new net.minecraft.client.gui.components.EditBox(font, leftPos + 26, topPos + 18, 114, 12, Component.literal("Lien"));
+            urlBox.setMaxLength(300);
+            urlBox.setHint(Component.literal("Colle un lien YouTube / MP3"));
+            addRenderableWidget(urlBox);
+        }
+    }
+
+    // ------------------------------------------------------------------ v9 : boutons (sono, lance-feux, distributeur)
+    private void cfg(String action, net.minecraft.nbt.CompoundTag t) {
+        rebirth.tech.net.TNet.server(new rebirth.tech.net.TNet.MachineCfg(menu.be.getBlockPos(), action, t));
+        click();
+    }
+
+    private void cfg(String action) { cfg(action, new net.minecraft.nbt.CompoundTag()); }
+
+    private void cfgInt(String action, String k, int v) { var t = new net.minecraft.nbt.CompoundTag(); t.putInt(k, v); cfg(action, t); }
+
+    private void addUrl() {
+        if (urlBox == null || urlBox.getValue().isBlank()) return;
+        var t = new net.minecraft.nbt.CompoundTag();
+        t.putString("url", urlBox.getValue().trim());
+        cfg("add", t);
+        urlBox.setValue("");
+    }
+
+    @Override
+    public boolean keyPressed(int k, int s, int m) {
+        if (urlBox != null && urlBox.isFocused()) {
+            if (k == 256) { urlBox.setFocused(false); return true; }
+            if (k == 257 || k == 335) { addUrl(); return true; }
+            urlBox.keyPressed(k, s, m);
+            return true;
+        }
+        return super.keyPressed(k, s, m);
+    }
+
+    /** zones cliquables des machines v9 (coordonnees relatives a l'interface) */
+    private boolean v9Click(int mx, int my, int b) {
+        MachineBE be = menu.be;
+        switch (type) {
+            case LAUNCHER -> {
+                for (int i = 0; i < 4; i++) if (in(mx, my, 26 + i * 36, 18, 34, 12)) { cfgInt("mode", "v", i); return true; }
+                if (in(mx, my, 80, 46, 70, 20)) { cfg("fire"); return true; }
+            }
+            case SOUND -> {
+                if (in(mx, my, 142, 18, 26, 12)) { addUrl(); return true; }
+                for (int i = 0; i < Math.min(4, be.urls.size()); i++) {
+                    int idx = soundFirst() + i;
+                    if (idx >= be.urls.size()) break;
+                    if (in(mx, my, 158, 33 + i * 8, 10, 8)) { cfgInt("remove", "i", idx); return true; }
+                    if (in(mx, my, 26, 33 + i * 8, 130, 8)) { cfgInt("play", "i", idx); return true; }
+                }
+                int[][] btn = soundButtons();
+                String[] act = {"prev", be.playing ? "stop" : "play", "next", "shuffle", "screens", "voldown", "volup"};
+                for (int i = 0; i < btn.length; i++) if (in(mx, my, btn[i][0], 64, btn[i][1], 9)) {
+                    if (act[i].equals("voldown")) cfgInt("volume", "v", be.volume - 10);
+                    else if (act[i].equals("volup")) cfgInt("volume", "v", be.volume + 10);
+                    else cfg(act[i]);
+                    return true;
+                }
+            }
+            case VENDING -> {
+                var l = rebirth.tech.logic.Recipes9.products();
+                for (int i = 0; i < Math.min(12, l.size()); i++) {
+                    int cx = 26 + (i % 3) * 48, cy = 18 + (i / 3) * 13;
+                    if (in(mx, my, cx, cy, 46, 12)) { cfgInt("buy", "i", i); return true; }
+                }
+            }
+            default -> {}
+        }
+        return false;
+    }
+
+    private int soundFirst() {
+        int n = menu.be.urls.size();
+        return Math.max(0, Math.min(n - 4, menu.be.songIndex - 1));
+    }
+
+    /** x et largeur des boutons de la sono */
+    private static int[][] soundButtons() {
+        return new int[][]{{26, 16}, {44, 16}, {62, 16}, {82, 22}, {106, 26}, {136, 12}, {156, 12}};
+    }
+
+    private void button(GuiGraphics g, int x, int y, int w, int h, String label, boolean on, boolean enabled, int mx, int my) {
+        boolean hv = enabled && in(mx, my, x, y, w, h);
+        int bg = !enabled ? 0xFF1A1922 : on ? Ui.mix(accent, 0xFF000000, 0.35f) : hv ? 0xFF3A3846 : 0xFF24222E;
+        Ui.round(g, x, y, w, h, 3, bg);
+        if (on) Ui.round(g, x, y + h - 1, w, 1, 0, accent);
+        float sc = h >= 14 ? 1f : 0.7f;
+        int tw = Math.round(font.width(label) * sc);
+        Ui.text(g, font, label, x + (w - tw) / 2, y + (h - Math.round(8 * sc)) / 2 + 1, enabled ? 0xFFFFFFFF : 0xFF55525F, sc);
+    }
+
+    private void v9Labels(GuiGraphics g, int mx, int my) {
+        MachineBE be = menu.be;
+        switch (type) {
+            case LAUNCHER -> {
+                for (int i = 0; i < 4; i++) {
+                    boolean unl = (be.clientUnlocked & (1 << i)) != 0;
+                    button(g, 26 + i * 36, 18, 34, 12, MachineBE.FW_NAMES[i], be.fwMode == i, unl, mx, my);
+                }
+                button(g, 80, 46, 70, 20, "✦ LANCER", false, true, mx, my);
+                Ui.text(g, font, be.fwMode == 0 ? "Papier" : "Poudre", 24, 45, 0xFF8E8BA0, 0.6f);
+                Ui.text(g, font, "Couleur", 42, 45, 0xFF8E8BA0, 0.6f);
+                Ui.text(g, font, "ou un signal redstone", 80, 36, 0xFF6B6880, 0.6f);
+            }
+            case SOUND -> {
+                button(g, 142, 18, 26, 12, "+", false, true, mx, my);
+                if (be.urls.isEmpty()) Ui.text(g, font, "Aucune musique : colle un lien puis +", 26, 36, 0xFF6B6880, 0.65f);
+                for (int i = 0; i < Math.min(4, be.urls.size()); i++) {
+                    int idx = soundFirst() + i;
+                    if (idx >= be.urls.size()) break;
+                    boolean cur = idx == be.songIndex;
+                    int ly = 33 + i * 8;
+                    if (cur) Ui.round(g, 25, ly - 1, 132, 8, 2, Ui.alpha(accent, 0.25f));
+                    String u = be.urls.get(idx).replace("https://", "").replace("http://", "").replace("www.", "");
+                    Ui.text(g, font, Ui.cut(font, (cur && be.playing ? "♪ " : (idx + 1) + ". ") + u, 180), 27, ly, cur ? 0xFFFFFFFF : 0xFFB8B5C8, 0.65f);
+                    Ui.text(g, font, "✖", 160, ly, in(mx, my, 158, ly, 10, 8) ? 0xFFF87171 : 0xFF6B6880, 0.65f);
+                }
+                int[][] b = soundButtons();
+                boolean pl = (be.clientUnlocked & 1) != 0, sc = (be.clientUnlocked & 2) != 0;
+                button(g, b[0][0], 64, b[0][1], 9, "◀◀", false, be.urls.size() > 1, mx, my);
+                button(g, b[1][0], 64, b[1][1], 9, be.playing ? "■" : "▶", be.playing, !be.urls.isEmpty(), mx, my);
+                button(g, b[2][0], 64, b[2][1], 9, "▶▶", false, be.urls.size() > 1, mx, my);
+                button(g, b[3][0], 64, b[3][1], 9, "Aléa", be.shuffle, pl, mx, my);
+                button(g, b[4][0], 64, b[4][1], 9, "Écrans", be.screens && sc, sc, mx, my);
+                button(g, b[5][0], 64, b[5][1], 9, "-", false, true, mx, my);
+                Ui.text(g, font, be.volume + "", 149 - Math.round(font.width(be.volume + "") * 0.6f) / 2, 66, 0xFFFFFFFF, 0.6f);
+                button(g, b[6][0], 64, b[6][1], 9, "+", false, true, mx, my);
+                Ui.text(g, font, be.urls.size() + " / " + (pl ? 10 : 1) + " liens  •  rayon " + be.clientRadius + " blocs", 26, 56, 0xFF6B6880, 0.6f);
+            }
+            case VENDING -> {
+                var l = rebirth.tech.logic.Recipes9.products();
+                net.minecraft.world.item.ItemStack hoverItem = null;
+                String hoverTxt = null;
+                for (int i = 0; i < Math.min(12, l.size()); i++) {
+                    var p = l.get(i);
+                    int cx = 26 + (i % 3) * 48, cy = 18 + (i / 3) * 13;
+                    boolean unl = (be.clientUnlocked & (1 << i)) != 0, hv = in(mx, my, cx, cy, 46, 12);
+                    Ui.round(g, cx, cy, 46, 12, 3, !unl ? 0xFF15141C : hv ? 0xFF3A3846 : 0xFF24222E);
+                    var st = new net.minecraft.world.item.ItemStack(rebirth.tech.logic.Recipes9.item(p.item()));
+                    g.pose().pushPose();
+                    g.pose().translate(cx + 1, cy + 1, 0);
+                    g.pose().scale(0.62f, 0.62f, 1);
+                    g.renderItem(st, 0, 0);
+                    g.pose().popPose();
+                    Ui.text(g, font, unl ? p.price() + " p" : "—", cx + 14, cy + 3, unl ? 0xFFFACC15 : 0xFF55525F, 0.65f);
+                    if (hv) { hoverItem = st; hoverTxt = p.name() + (unl ? "  —  " + p.price() + " pièces" : "  (recherche requise)"); }
+                }
+                if (hoverTxt != null) Ui.text(g, font, hoverTxt, 26, 63, 0xFFFFFFFF, 0.62f);
+                else Ui.text(g, font, "Clic = acheter avec tes pièces REBIRTH+", 26, 63, 0xFF6B6880, 0.62f);
+            }
+            case GREENHOUSE -> {
+                Ui.text(g, font, "Graine", 22, 20, 0xFF8E8BA0, 0.6f);
+                Ui.text(g, font, "Engrais", 22, 44, 0xFF8E8BA0, 0.6f);
+                if (menu.rate() > 0) Ui.text(g, font, "-" + Ui.num(menu.rate()) + " RF/t", 64, 48, 0xFF6B6880, 0.7f);
+            }
+            default -> {}
+        }
     }
 
     @Override
@@ -78,6 +240,7 @@ public class MachineScreen extends AbstractContainerScreen<MachineMenu> {
 
     @Override
     public boolean mouseClicked(double mx, double my, int b) {
+        if (b == 0 && v9Click((int) mx, (int) my, b)) return true;
         if (type.multiblock()) {
             if (in((int) mx, (int) my, imageWidth - 46, 3, 40, 10)) { schema = !schema; click(); return true; }
             if (schema) {
@@ -156,10 +319,10 @@ public class MachineScreen extends AbstractContainerScreen<MachineMenu> {
 
         int prog = menu.progress(), max = Math.max(1, menu.maxProgress());
         switch (type.kind) {
-            case PROCESSOR, RESEARCH, MOBFARM -> {
-                int ax = switch (type) { case ASSEMBLER -> 86; case RESEARCH -> 62; case RECYCLER, MOB_FARM -> 64; default -> 79; };
+            case PROCESSOR, RESEARCH, MOBFARM, GREENHOUSE -> {
+                int ax = switch (type) { case ASSEMBLER -> 86; case RESEARCH -> 62; case RECYCLER, MOB_FARM, GREENHOUSE -> 64; case ASSEMBLY_LINE -> 84; default -> 79; };
                 int ay = type == MachineType.RESEARCH ? 30 : 35;
-                int aw = switch (type) { case ASSEMBLER -> 40; case RESEARCH -> 52; case RECYCLER, MOB_FARM -> 26; default -> 28; };
+                int aw = switch (type) { case ASSEMBLER -> 40; case RESEARCH -> 52; case RECYCLER, MOB_FARM, GREENHOUSE -> 26; case ASSEMBLY_LINE -> 26; default -> 28; };
                 arrow(g, x + ax, y + ay + 4, aw, prog / (float) max, now);
             }
             case GENERATOR -> {
@@ -195,7 +358,6 @@ public class MachineScreen extends AbstractContainerScreen<MachineMenu> {
             case CRUSHER -> Recipes.crush(lvl, in);
             case WASHER -> Recipes.wash(lvl, in);
             case FOUNDRY -> Recipes.foundry(lvl, in);
-            case REPLICATOR -> in.copyWithCount(1);
             default -> ItemStack.EMPTY;
         };
         if (out.isEmpty()) return;
@@ -279,6 +441,8 @@ public class MachineScreen extends AbstractContainerScreen<MachineMenu> {
         if (schema) return;
 
         int ix = 26;
+        v9Labels(g, mx, my);
+        if (type == MachineType.ASSEMBLY_LINE) Ui.text(g, font, menu.extra() == 1 ? "✔ 3 tapis" : "✖ 3 tapis derrière", 26, 22, menu.extra() == 1 ? 0xFF4ADE80 : 0xFFF87171, 0.7f);
         switch (type.kind) {
             case GENERATOR, BATTERY -> {
                 boolean fuel = type.inputs > 0;
@@ -301,12 +465,6 @@ public class MachineScreen extends AbstractContainerScreen<MachineMenu> {
                 if (type == MachineType.ASSEMBLER) Ui.text(g, font, menu.extra() == 1 ? "✔ Formé" : "✖ Incomplet", 88, 22, menu.extra() == 1 ? 0xFF4ADE80 : 0xFFF87171, 0.75f);
                 if (type == MachineType.WASHER) Ui.text(g, font, "Eau", 157, 70, 0xFF6B6880, 0.6f);
                 if (type == MachineType.RECYCLER) Ui.text(g, font, "Rend 75 %", 26, 22, 0xFF8E8BA0, 0.75f);
-                if (type == MachineType.REPLICATOR) {
-                    long c = Recipes.replicateCost(menu.be.inv.getStackInSlot(0));
-                    Ui.text(g, font, "Modèle", 50, 24, 0xFF8E8BA0, 0.7f);
-                    Ui.text(g, font, c > 0 ? "Coût : " + Ui.num(c) + " RF" : "Mets un objet à copier", 26, 58, c > 0 ? 0xFFF0ABFC : 0xFF6B6880, 0.7f);
-                    Ui.text(g, font, (menu.progress() / 10) + " %", 84, 26, 0xFFFFFFFF, 0.75f);
-                }
             }
             case RESEARCH -> {
                 Ui.text(g, font, "Points de recherche", 62, 20, 0xFF8E8BA0, 0.75f);

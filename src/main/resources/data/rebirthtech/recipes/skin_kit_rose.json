@@ -1,0 +1,23 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  " P ",
+  "PDP",
+  " B "
+ ],
+ "key": {
+  "P": {
+   "item": "rebirthtech:iron_plate"
+  },
+  "D": {
+   "item": "minecraft:pink_dye"
+  },
+  "B": {
+   "item": "minecraft:bucket"
+  }
+ },
+ "result": {
+  "item": "rebirthtech:skin_kit_rose",
+  "count": 4
+ }
+}

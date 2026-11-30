@@ -1,0 +1,80 @@
+{
+ "parent": "minecraft:block/block",
+ "render_type": "minecraft:cutout",
+ "textures": {
+  "t": "rebirthtech:block/deco_pipe",
+  "particle": "rebirthtech:block/deco_pipe"
+ },
+ "elements": [
+  {
+   "from": [
+    4,
+    0,
+    4
+   ],
+   "to": [
+    12,
+    16,
+    12
+   ],
+   "faces": {
+    "north": {
+     "texture": "#t",
+     "uv": [
+      4,
+      0,
+      12,
+      16
+     ]
+    },
+    "south": {
+     "texture": "#t",
+     "uv": [
+      4,
+      0,
+      12,
+      16
+     ]
+    },
+    "east": {
+     "texture": "#t",
+     "uv": [
+      4,
+      0,
+      12,
+      16
+     ]
+    },
+    "west": {
+     "texture": "#t",
+     "uv": [
+      4,
+      0,
+      12,
+      16
+     ]
+    },
+    "up": {
+     "texture": "#t",
+     "uv": [
+      4,
+      4,
+      12,
+      12
+     ],
+     "cullface": "up"
+    },
+    "down": {
+     "texture": "#t",
+     "uv": [
+      4,
+      4,
+      12,
+      12
+     ],
+     "cullface": "down"
+    }
+   }
+  }
+ ]
+}

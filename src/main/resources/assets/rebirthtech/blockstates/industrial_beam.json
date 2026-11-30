@@ -1,0 +1,16 @@
+{
+ "variants": {
+  "axis=y": {
+   "model": "rebirthtech:block/industrial_beam"
+  },
+  "axis=z": {
+   "model": "rebirthtech:block/industrial_beam_horizontal",
+   "x": 90
+  },
+  "axis=x": {
+   "model": "rebirthtech:block/industrial_beam_horizontal",
+   "x": 90,
+   "y": 90
+  }
+ }
+}

@@ -179,14 +179,6 @@ public class TechTests {
     }
 
     @GameTest(template = "empty", timeoutTicks = 200)
-    public static void replicator(GameTestHelper h) {
-        MachineBE be = place(h, new BlockPos(4, 1, 4), MachineType.REPLICATOR);
-        be.energy.set(5_000_000);
-        be.inv.setStackInSlot(0, new ItemStack(Items.COBBLESTONE));
-        h.succeedWhen(() -> h.assertTrue(be.inv.getStackInSlot(1).is(Items.COBBLESTONE), "le replicateur doit copier la pierre"));
-    }
-
-    @GameTest(template = "empty", timeoutTicks = 200)
     public static void charger(GameTestHelper h) {
         MachineBE be = place(h, new BlockPos(4, 1, 4), MachineType.CHARGER);
         be.energy.set(200_000);

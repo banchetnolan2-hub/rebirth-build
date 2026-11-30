@@ -1,0 +1,34 @@
+{
+ "variants": {
+  "facing=north,lit=false": {
+   "model": "rebirthtech:block/firework_launcher"
+  },
+  "facing=north,lit=true": {
+   "model": "rebirthtech:block/firework_launcher_on"
+  },
+  "facing=east,lit=false": {
+   "model": "rebirthtech:block/firework_launcher",
+   "y": 90
+  },
+  "facing=east,lit=true": {
+   "model": "rebirthtech:block/firework_launcher_on",
+   "y": 90
+  },
+  "facing=south,lit=false": {
+   "model": "rebirthtech:block/firework_launcher",
+   "y": 180
+  },
+  "facing=south,lit=true": {
+   "model": "rebirthtech:block/firework_launcher_on",
+   "y": 180
+  },
+  "facing=west,lit=false": {
+   "model": "rebirthtech:block/firework_launcher",
+   "y": 270
+  },
+  "facing=west,lit=true": {
+   "model": "rebirthtech:block/firework_launcher_on",
+   "y": 270
+  }
+ }
+}

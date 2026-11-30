@@ -1,0 +1,18 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "rebirthtech:block/asphalt_line_yellow"
+  },
+  "facing=east": {
+   "model": "rebirthtech:block/asphalt_line_yellow",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "rebirthtech:block/asphalt_line_yellow"
+  },
+  "facing=west": {
+   "model": "rebirthtech:block/asphalt_line_yellow",
+   "y": 90
+  }
+ }
+}

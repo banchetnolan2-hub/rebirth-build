@@ -1,0 +1,19 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "RSR",
+  "RSR"
+ ],
+ "key": {
+  "R": {
+   "item": "rebirthtech:iron_rod"
+  },
+  "S": {
+   "item": "rebirthtech:steel_block"
+  }
+ },
+ "result": {
+  "item": "rebirthtech:metal_fence",
+  "count": 6
+ }
+}

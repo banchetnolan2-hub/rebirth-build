@@ -1,0 +1,16 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "P",
+  "P"
+ ],
+ "key": {
+  "P": {
+   "item": "rebirthtech:iron_plate"
+  }
+ },
+ "result": {
+  "item": "rebirthtech:deco_pipe",
+  "count": 6
+ }
+}

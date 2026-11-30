@@ -1,0 +1,13 @@
+{
+ "variants": {
+  "type=bottom": {
+   "model": "rebirthtech:block/catwalk"
+  },
+  "type=top": {
+   "model": "rebirthtech:block/catwalk_top"
+  },
+  "type=double": {
+   "model": "rebirthtech:block/metal_grate"
+  }
+ }
+}

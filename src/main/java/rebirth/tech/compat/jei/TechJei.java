@@ -45,7 +45,9 @@ public class TechJei implements IModPlugin {
     static {
         for (MachineType m : new MachineType[]{MachineType.CRUSHER, MachineType.WASHER, MachineType.FOUNDRY, MachineType.ASSEMBLER, MachineType.PRESS,
                 MachineType.SAWMILL, MachineType.CENTRIFUGE, MachineType.PRINTER, MachineType.RECYCLER,
-                MachineType.COMPACTOR, MachineType.ARC_FURNACE, MachineType.MIXER})
+                MachineType.COMPACTOR, MachineType.ARC_FURNACE, MachineType.MIXER,
+                MachineType.ROLLING_MILL, MachineType.WIRE_DRAWER, MachineType.REFINERY, MachineType.CIRCUIT_FACTORY, MachineType.CHEM_PLANT,
+                MachineType.ASSEMBLY_LINE, MachineType.GREENHOUSE})
             CATS.add(new Cat(m, RecipeType.create(RebirthTech.MODID, m.id, R.class), m.name));
     }
 
@@ -105,9 +107,31 @@ public class TechJei implements IModPlugin {
             }
             map.get(MachineType.ASSEMBLER).add(new R(in, List.of(a.out()), a.ticks() / 20 + " s"));
         }
+        // ---------------- v9
+        rebirth.tech.logic.Recipes9.init();
+        for (MachineType m : new MachineType[]{MachineType.ROLLING_MILL, MachineType.WIRE_DRAWER, MachineType.REFINERY})
+            for (var sr : rebirth.tech.logic.Recipes9.singles(m))
+                map.get(m).add(new R(List.of(List.of(new ItemStack(sr.in(), sr.need()))), sr.out(), sr.node() == null ? null : "Recherche : " + nodeName(sr.node())));
+        for (var c : rebirth.tech.logic.Recipes9.COMBOS) {
+            List<List<ItemStack>> in = new ArrayList<>();
+            for (Recipes.Req q : c.in()) {
+                List<ItemStack> opts = new ArrayList<>();
+                for (ItemStack o : q.ing().getItems()) opts.add(o.copyWithCount(q.count()));
+                in.add(opts);
+            }
+            String note = (c.water() > 0 ? "Eau " + c.water() + " mB  " : "") + (c.node() == null ? "" : "Recherche : " + nodeName(c.node()));
+            map.get(c.machine()).add(new R(in, List.of(c.out()), note.isBlank() ? null : note));
+        }
+        for (Item it : new Item[]{Items.WHEAT_SEEDS, Items.CARROT, Items.POTATO, Items.BEETROOT_SEEDS, Items.MELON_SEEDS, Items.PUMPKIN_SEEDS, Items.SUGAR_CANE, Items.OAK_SAPLING, Items.NETHER_WART})
+            map.get(MachineType.GREENHOUSE).add(new R(List.of(List.of(new ItemStack(it)), List.of(new ItemStack(Items.BONE_MEAL))), List.of(), "La graine reste ; engrais = récolte x2"));
         map.get(MachineType.RECYCLER).add(new R(List.of(List.of(new ItemStack(Items.IRON_CHESTPLATE), new ItemStack(Items.DIAMOND_PICKAXE), new ItemStack(Items.PISTON))),
                 List.of(new ItemStack(Items.IRON_INGOT, 6), new ItemStack(Items.DIAMOND, 2), new ItemStack(Items.COBBLESTONE, 3)), "Rend 75 % des ingrédients d'un objet fabriqué"));
         for (Cat c : CATS) reg.addRecipes(c.type, map.get(c.machine));
+    }
+
+    private static String nodeName(String id) {
+        var n = rebirth.tech.Research.NODES.get(id);
+        return n == null ? id : n.name();
     }
 
     @Override

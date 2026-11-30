@@ -197,7 +197,7 @@ public final class ShotHarness {
                 {BAT, "11_gui_batterie"}, {FUSION, "12_gui_reacteur_fusion"}, {ASSEMBLER, "13_gui_assembleur"}, {RESEARCH, "14_gui_station_recherche"},
                 {QUARRY, "16_gui_foreuse"}, {FARM, "17_gui_ferme"}, {SOLAR, "18_gui_solaire"},
                 {MAGMA, "18b_gui_magma"}, {TESLA, "18c_gui_tesla"}, {ANTI, "18d_gui_antimatiere"}, {PAD1, "18e_gui_teleporteur"},
-                {CHARGER, "18f_gui_recharge"}, {TERMINAL, "18g_gui_stockage"}, {REPL, "18h_gui_replicateur"}, {RECYC, "18i_gui_recycleur"}, {MOBF, "18j_gui_ferme_monstres"}
+                {CHARGER, "18f_gui_recharge"}, {TERMINAL, "18g_gui_stockage"}, {RECYC, "18i_gui_recycleur"}, {MOBF, "18j_gui_ferme_monstres"}
         };
         for (Object[] g : guis) {
             BlockPos pos = (BlockPos) g[0];
@@ -1648,9 +1648,6 @@ public final class ShotHarness {
             for (int i = 0; i < 20; i++) c2.setItem(i, new ItemStack(i % 2 == 0 ? Items.COBBLESTONE : Items.DIRT, 64));
             c2.setItem(21, new ItemStack(Reg.CIRCUIT.get(), 32)); c2.setItem(22, new ItemStack(Reg.MOTOR.get(), 12));
         }
-        MachineBE re = put(l, p, at(REPL), MachineType.REPLICATOR, Direction.SOUTH);
-        re.energy.set(9_000_000);
-        re.inv.setStackInSlot(0, new ItemStack(Items.DIAMOND));
         MachineBE rc = put(l, p, at(RECYC), MachineType.RECYCLER, Direction.SOUTH);
         rc.energy.set(50_000);
         rc.inv.setStackInSlot(0, new ItemStack(Items.PISTON, 16));

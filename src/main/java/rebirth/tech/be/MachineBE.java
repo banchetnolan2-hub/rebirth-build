@@ -87,7 +87,6 @@ public class MachineBE extends BlockEntity implements MenuProvider {
     private int burn, burnMax, timer, qIndex, farmIndex;
     private int qY = Integer.MIN_VALUE;
     private boolean boost, formed;
-    private long replAcc;
     private UUID owner;
     private String ownerName = "";
     private double speed = 1, costMul = 1, genMul = 1, yield = 0;
@@ -136,7 +135,7 @@ public class MachineBE extends BlockEntity implements MenuProvider {
         this.energy = new Energy(type.capacity, this::setChanged);
         this.inv = new ItemStackHandler(Math.max(1, type.slots())) {
             @Override protected void onContentsChanged(int slot) { setChanged(); }
-            @Override public boolean isItemValid(int slot, @NotNull ItemStack stack) { return slot >= type.inputs || type == MachineType.SORTER || validInput(stack); }
+            @Override public boolean isItemValid(int slot, @NotNull ItemStack stack) { return slot >= type.inputs || type == MachineType.SORTER || validSlot(slot, stack); }
             @Override public int getSlotLimit(int slot) { return type == MachineType.CHARGER || type == MachineType.MOB_FARM ? 1 : 64; }
         };
         this.upgrades = new ItemStackHandler(UPGRADE_SLOTS) {
@@ -148,7 +147,7 @@ public class MachineBE extends BlockEntity implements MenuProvider {
             @Override public int getSlots() { return inv.getSlots(); }
             @Override public @NotNull ItemStack getStackInSlot(int s) { return inv.getStackInSlot(s); }
             @Override public @NotNull ItemStack insertItem(int s, @NotNull ItemStack st, boolean sim) {
-                return s < type.inputs && validInput(st) ? inv.insertItem(s, st, sim) : st;
+                return s < type.inputs && validSlot(s, st) ? inv.insertItem(s, st, sim) : st;
             }
             @Override public @NotNull ItemStack extractItem(int s, int amount, boolean sim) {
                 if (type == MachineType.CHARGER && s < type.inputs) {
@@ -159,7 +158,7 @@ public class MachineBE extends BlockEntity implements MenuProvider {
                 return s >= type.inputs ? inv.extractItem(s, amount, sim) : ItemStack.EMPTY;
             }
             @Override public int getSlotLimit(int s) { return inv.getSlotLimit(s); }
-            @Override public boolean isItemValid(int s, @NotNull ItemStack st) { return s < type.inputs && validInput(st); }
+            @Override public boolean isItemValid(int s, @NotNull ItemStack st) { return s < type.inputs && validSlot(s, st); }
         };
         this.itemCap = type.slots() > 0 ? LazyOptional.of(() -> automation) : LazyOptional.empty();
         buildEnergyCaps();
@@ -209,7 +208,6 @@ public class MachineBE extends BlockEntity implements MenuProvider {
             case FOUNDRY -> !Recipes.foundry(level, s).isEmpty();
             case ASSEMBLER -> Recipes.assemblyInput(s);
             case RECYCLER -> Recipes.recyclable(level, s);
-            case REPLICATOR -> Recipes.replicateCost(s) > 0;
             case RESEARCH -> s.is(Items.REDSTONE);
             case FARM -> s.is(Items.BONE_MEAL);
             case CHARGER -> s.getCapability(ForgeCapabilities.ENERGY).map(IEnergyStorage::canReceive).orElse(false);
@@ -222,7 +220,21 @@ public class MachineBE extends BlockEntity implements MenuProvider {
             case MIXER -> !Recipes.mix(s).isEmpty();
             case PRINTER -> s.is(Items.CLAY_BALL) || Recipes.printable(s);
             case DRONE -> true;
+            case ROLLING_MILL, WIRE_DRAWER, REFINERY -> rebirth.tech.logic.Recipes9.singleInput(type, s);
+            case CIRCUIT_FACTORY, CHEM_PLANT, ASSEMBLY_LINE -> rebirth.tech.logic.Recipes9.comboInput(type, s);
+            case GREENHOUSE -> s.is(Items.BONE_MEAL) || rebirth.tech.logic.Recipes9.plant(s, null) != null;
+            case LAUNCHER -> s.is(Items.GUNPOWDER) || s.is(Items.PAPER) || s.getItem() instanceof net.minecraft.world.item.DyeItem;
             default -> false;
+        };
+    }
+
+    /** v9 : certaines machines ont des cases dediees (serre : graine / engrais ; lance-feux : poudre / colorant) */
+    public boolean validSlot(int slot, ItemStack s) {
+        if (s.isEmpty()) return false;
+        return switch (type) {
+            case GREENHOUSE -> slot == 1 ? s.is(Items.BONE_MEAL) : !s.is(Items.BONE_MEAL) && rebirth.tech.logic.Recipes9.plant(s, null) != null;
+            case LAUNCHER -> slot == 1 ? s.getItem() instanceof net.minecraft.world.item.DyeItem : s.is(Items.GUNPOWDER) || s.is(Items.PAPER);
+            default -> validInput(s);
         };
     }
 
@@ -270,6 +282,10 @@ public class MachineBE extends BlockEntity implements MenuProvider {
             case VACUUM -> vacuum(lvl);
             case ELEVATOR -> status = energy.stored() >= 100 ? IDLE : NO_ENERGY;
             case DRONE -> drone(lvl);
+            case GREENHOUSE -> greenhouse(lvl);
+            case LAUNCHER -> launcher(lvl);
+            case SOUND -> sound(lvl);
+            case VENDING -> status = energy.stored() >= 100 ? IDLE : NO_ENERGY;
         }
         if (type.outputs > 0 && timer % 10 == 0) autoOutput(lvl);
         boolean active = status == WORKING;
@@ -327,7 +343,6 @@ public class MachineBE extends BlockEntity implements MenuProvider {
                 case WASHER -> lvl.sendParticles(ParticleTypes.SPLASH, x, y + 1.05, z, 6, 0.25, 0.05, 0.25, 0.1);
                 case FOUNDRY -> lvl.sendParticles(ParticleTypes.FLAME, fx, y + 0.35, fz, 2, 0.15, 0.05, 0.15, 0.005);
                 case RESEARCH -> lvl.sendParticles(ParticleTypes.ENCHANT, x, y + 1.4, z, 4, 0.3, 0.2, 0.3, 0.3);
-                case REPLICATOR -> lvl.sendParticles(PINK, x, y + 1.2, z, 3, 0.25, 0.25, 0.25, 0);
                 case MOB_FARM -> lvl.sendParticles(ParticleTypes.SOUL, x, y + 1.0, z, 1, 0.2, 0.1, 0.2, 0.01);
                 case CHARGER -> lvl.sendParticles(ParticleTypes.ELECTRIC_SPARK, x, y + 1.05, z, 2, 0.25, 0.05, 0.25, 0.05);
                 case QUARRY -> lvl.sendParticles(ParticleTypes.CAMPFIRE_COSY_SMOKE, x, y + 1.1, z, 1, 0.05, 0, 0.05, 0.01);
@@ -447,15 +462,16 @@ public class MachineBE extends BlockEntity implements MenuProvider {
 
     // ------------------------------------------------------------------ machines de traitement
     private void process(ServerLevel lvl) {
-        if (type == MachineType.WASHER && tank < TANK_MAX) {
+        if (type.tank && tank < TANK_MAX) {
             for (Direction d : Direction.values()) {
                 FluidState f = lvl.getFluidState(worldPosition.relative(d));
                 if (f.is(FluidTags.WATER) && f.isSource()) { tank = Math.min(TANK_MAX, tank + 100); break; }
             }
         }
         if (type == MachineType.ASSEMBLER) { assemble(); return; }
-        if (type == MachineType.REPLICATOR) { replicate(); return; }
         if (type == MachineType.RECYCLER) { recycleTick(lvl); return; }
+        if (type == MachineType.ROLLING_MILL || type == MachineType.WIRE_DRAWER || type == MachineType.REFINERY) { single(lvl); return; }
+        if (type == MachineType.CIRCUIT_FACTORY || type == MachineType.CHEM_PLANT || type == MachineType.ASSEMBLY_LINE) { combo(lvl); return; }
         if (type == MachineType.SAWMILL || type == MachineType.CENTRIFUGE || type == MachineType.PRINTER || type == MachineType.PRESS
                 || type == MachineType.COMPACTOR || type == MachineType.ARC_FURNACE || type == MachineType.MIXER) { workshop(lvl); return; }
         ItemStack in = inv.getStackInSlot(0);
@@ -637,30 +653,6 @@ public class MachineBE extends BlockEntity implements MenuProvider {
             output(a.out().copy());
             points(3);
             job("assemble");
-        }
-    }
-
-    private void replicate() {
-        ItemStack tpl = inv.getStackInSlot(0);
-        long c = Recipes.replicateCost(tpl);
-        maxProgress = 1000;
-        if (c <= 0) { replAcc = 0; progress = 0; status = tpl.isEmpty() ? IDLE : NO_INPUT; return; }
-        ItemStack out = tpl.copyWithCount(1);
-        if (!fits(List.of(out))) { status = FULL; return; }
-        int want = (int) Math.min(c - replAcc, Math.round(type.maxIn * speed));
-        int got = Math.min(energy.stored(), (int) Math.round(want * costMul));
-        if (got <= 0) { status = NO_ENERGY; return; }
-        energy.use(got);
-        rate = got;
-        replAcc += (long) Math.round(got / costMul);
-        status = WORKING;
-        progress = (int) Math.min(1000, replAcc * 1000 / c);
-        if (replAcc >= c) {
-            replAcc = 0;
-            progress = 0;
-            output(out);
-            if (lucky() && fits(List.of(out))) output(out.copy());
-            points(5);
         }
     }
 
@@ -980,6 +972,326 @@ public class MachineBE extends BlockEntity implements MenuProvider {
         dest.playSound(null, tp, Reg.SND_TELEPORT.get(), SoundSource.BLOCKS, 0.8f, 1.4f);
     }
 
+    // ================================================================== v9 : machines de la grande toile
+    /** apparence choisie avec un kit de peinture ("" = d'origine) */
+    public String skin = "";
+    // lance-feux d'artifice
+    public int fwMode;
+    private int fwQueue, fwConfetti, fwCool;
+    private boolean fwPowered;
+    // sono
+    public final List<String> urls = new ArrayList<>();
+    public boolean playing, shuffle, screens = true;
+    public int songIndex, volume = 80;
+    public long songStart;
+    /** client : la sono doit-elle jouer elle-meme le son (false si des ecrans WaterFrames s'en chargent) */
+    public boolean clientSelfAudio = true;
+    private int screenCount;
+    /** hook client : appele quand une sono recoit ses donnees (rempli par le client) */
+    public static java.util.function.Consumer<MachineBE> CLIENT_SOUND = b -> {};
+
+    private void single(ServerLevel lvl) {
+        ItemStack in = inv.getStackInSlot(0);
+        var r = rebirth.tech.logic.Recipes9.single(type, in, done);
+        if (r == null) {
+            progress = 0;
+            status = in.isEmpty() ? IDLE : rebirth.tech.logic.Recipes9.single(type, in, null) != null ? LOCKED : NO_INPUT;
+            return;
+        }
+        if (in.getCount() < r.need()) { progress = 0; status = NO_INPUT; return; }
+        if (!fits(r.out())) { status = FULL; return; }
+        maxProgress = ticks(switch (type) { case ROLLING_MILL -> 70; case WIRE_DRAWER -> 60; default -> 120; });
+        int rf = cost(switch (type) { case ROLLING_MILL -> 35; case WIRE_DRAWER -> 30; default -> 60; });
+        if (!energy.use(rf)) { status = NO_ENERGY; return; }
+        rate = rf;
+        status = WORKING;
+        if (++progress >= maxProgress) {
+            progress = 0;
+            inv.extractItem(0, r.need(), false);
+            for (ItemStack o : r.out()) output(o.copy());
+            points(0.15);
+            job(type == MachineType.ROLLING_MILL ? "roll" : type == MachineType.WIRE_DRAWER ? "draw" : "refine");
+        }
+    }
+
+    /** chaine de montage : 3 tapis roulants alignes derriere elle */
+    public boolean lineFormed(Level l) {
+        Direction back = front().getOpposite();
+        for (int i = 1; i <= 3; i++) if (!l.getBlockState(worldPosition.relative(back, i)).is(Reg.CONVEYOR.get())) return false;
+        return true;
+    }
+
+    private void combo(ServerLevel lvl) {
+        if (type == MachineType.ASSEMBLY_LINE) {
+            if (timer % 20 == 1) formed = lineFormed(lvl);
+            if (!formed) { status = STRUCTURE; progress = 0; return; }
+        }
+        var c = rebirth.tech.logic.Recipes9.combo(type, inv, type.inputs, done);
+        if (c == null) {
+            progress = 0;
+            status = rebirth.tech.logic.Recipes9.combo(type, inv, type.inputs, null) != null ? LOCKED : IDLE;
+            return;
+        }
+        if (c.water() > 0 && tank < c.water()) { status = NO_WATER; return; }
+        if (!fits(List.of(c.out()))) { status = FULL; return; }
+        maxProgress = ticks(c.ticks());
+        int rf = cost(c.rf());
+        if (!energy.use(rf)) { status = NO_ENERGY; return; }
+        rate = rf;
+        status = WORKING;
+        if (++progress >= maxProgress) {
+            progress = 0;
+            rebirth.tech.logic.Recipes9.consume(c, inv, type.inputs);
+            tank -= c.water();
+            output(c.out().copy());
+            points(type == MachineType.ASSEMBLY_LINE ? 1.5 : 0.5);
+            job(type == MachineType.CIRCUIT_FACTORY ? "circuits" : type == MachineType.CHEM_PLANT ? "chem" : "line");
+        }
+    }
+
+    // ------------------------------------------------------------------ serre
+    private boolean lampAbove(ServerLevel lvl) {
+        for (int i = 1; i <= 3; i++) {
+            BlockPos p = worldPosition.above(i);
+            if (lvl.getBlockState(p).getLightEmission(lvl, p) >= 10) return true;
+        }
+        return false;
+    }
+
+    private void greenhouse(ServerLevel lvl) {
+        ItemStack seed = inv.getStackInSlot(0);
+        BlockState plant = rebirth.tech.logic.Recipes9.plant(seed, done);
+        if (plant == null) {
+            progress = 0;
+            status = seed.isEmpty() ? IDLE : rebirth.tech.logic.Recipes9.plant(seed, null) != null ? LOCKED : NO_INPUT;
+            return;
+        }
+        boolean lamp = done.contains("grow_lamps") && lampAbove(lvl);
+        maxProgress = ticks(lamp ? 200 : 400);
+        int rf = cost(40);
+        if (!energy.use(rf)) { status = NO_ENERGY; return; }
+        rate = rf;
+        status = WORKING;
+        if (++progress < maxProgress) return;
+        List<ItemStack> out = new ArrayList<>(rebirth.tech.logic.Recipes9.harvest(lvl, worldPosition, seed, plant));
+        boolean meal = inv.getStackInSlot(1).is(Items.BONE_MEAL);
+        if (meal || lucky()) { List<ItemStack> more = new ArrayList<>(); for (ItemStack o : out) more.add(o.copy()); out.addAll(more); }
+        if (!fits(out)) { status = FULL; progress = maxProgress; return; }
+        progress = 0;
+        if (meal) inv.extractItem(1, 1, false);
+        out.forEach(this::output);
+        points(0.1);
+        job("greenhouse");
+    }
+
+    // ------------------------------------------------------------------ lance-feux d'artifice / confettis
+    /** modes : 0 confettis, 1 fusee, 2 salve, 3 grand final */
+    public static final String[] FW_NODES = {"confetti", "fw_rockets", "fw_salvo", "fw_finale"};
+    public static final String[] FW_NAMES = {"Confettis", "Fusée", "Salve x5", "Grand final"};
+    private static final int[] FW_COUNT = {0, 1, 5, 16};
+
+    private String fire(ServerPlayer who) {
+        if (fwCool > 0) return "Le lanceur recharge (" + (fwCool / 20 + 1) + " s)";
+        if (fwQueue > 0 || fwConfetti > 0) return "Un spectacle est déjà en cours";
+        if (!done.contains(FW_NODES[fwMode])) return "Recherche requise : " + FW_NAMES[fwMode];
+        int rf = cost(fwMode == 3 ? 20_000 : fwMode == 2 ? 8_000 : 2_000);
+        if (energy.stored() < rf) return "Pas assez d'énergie (" + rf + " RF)";
+        ItemStack ammo = inv.getStackInSlot(0);
+        if (fwMode == 0) {
+            if (!ammo.is(Items.PAPER)) return "Mets du papier pour les confettis";
+            inv.extractItem(0, 1, false);
+            fwConfetti = 8;
+        } else {
+            int n = FW_COUNT[fwMode];
+            if (!ammo.is(Items.GUNPOWDER) || ammo.getCount() < n) return "Il faut " + n + " poudre(s) à canon";
+            inv.extractItem(0, n, false);
+            fwQueue = n;
+        }
+        energy.use(rf);
+        fwCool = 80;
+        job("show");
+        setChanged();
+        return null;
+    }
+
+    private void launcher(ServerLevel lvl) {
+        if (fwCool > 0) fwCool--;
+        boolean pw = lvl.hasNeighborSignal(worldPosition);
+        if (pw && !fwPowered) fire(null);
+        fwPowered = pw;
+        status = fwQueue > 0 || fwConfetti > 0 ? WORKING : energy.stored() > 0 ? IDLE : NO_ENERGY;
+        double x = worldPosition.getX() + 0.5, y = worldPosition.getY() + 1.1, z = worldPosition.getZ() + 0.5;
+        if (fwConfetti > 0 && timer % 3 == 0) {
+            fwConfetti--;
+            for (int k = 0; k < 5; k++) {
+                int c = dyeColor(lvl);
+                var dust = new DustParticleOptions(new Vector3f(((c >> 16) & 255) / 255f, ((c >> 8) & 255) / 255f, (c & 255) / 255f), 1.4f);
+                lvl.sendParticles(dust, x, y + 0.6, z, 14, 0.5, 1.4, 0.5, 0.15);
+            }
+            lvl.sendParticles(ParticleTypes.FIREWORK, x, y + 1.2, z, 10, 0.4, 0.8, 0.4, 0.12);
+            if (fwConfetti == 7) lvl.playSound(null, worldPosition, SoundEvents.FIREWORK_ROCKET_TWINKLE, SoundSource.BLOCKS, 1f, 1.3f);
+        }
+        if (fwQueue > 0 && timer % (fwMode == 3 ? 5 : 8) == 0) {
+            // limite anti-crash : jamais plus de 24 fusees en vol autour du lanceur
+            int around = lvl.getEntitiesOfClass(net.minecraft.world.entity.projectile.FireworkRocketEntity.class, new AABB(worldPosition).inflate(96)).size();
+            if (around >= 24) return;
+            fwQueue--;
+            ItemStack rocket = new ItemStack(Items.FIREWORK_ROCKET);
+            CompoundTag fw = new CompoundTag();
+            fw.putByte("Flight", (byte) (1 + lvl.random.nextInt(2)));
+            net.minecraft.nbt.ListTag ex = new net.minecraft.nbt.ListTag();
+            CompoundTag e = new CompoundTag();
+            e.putByte("Type", (byte) lvl.random.nextInt(5));
+            e.putIntArray("Colors", new int[]{dyeColor(lvl), dyeColor(lvl)});
+            e.putIntArray("FadeColors", new int[]{dyeColor(lvl)});
+            e.putBoolean("Trail", lvl.random.nextBoolean());
+            e.putBoolean("Flicker", lvl.random.nextBoolean());
+            ex.add(e);
+            fw.put("Explosions", ex);
+            rocket.getOrCreateTag().put("Fireworks", fw);
+            double ox = fwMode >= 2 ? (lvl.random.nextDouble() - 0.5) * 0.6 : 0, oz = fwMode >= 2 ? (lvl.random.nextDouble() - 0.5) * 0.6 : 0;
+            var ent = new net.minecraft.world.entity.projectile.FireworkRocketEntity(lvl, x + ox, y, z + oz, rocket);
+            lvl.addFreshEntity(ent);
+        }
+    }
+
+    private int dyeColor(ServerLevel lvl) {
+        ItemStack d = inv.getStackInSlot(1);
+        if (d.getItem() instanceof net.minecraft.world.item.DyeItem di && lvl.random.nextInt(3) != 0) return di.getDyeColor().getFireworkColor();
+        int[] pal = {0xFF2E88, 0x22D3EE, 0xFACC15, 0x84F06A, 0xA78BFA, 0xFB923C, 0xFFFFFF};
+        return pal[lvl.random.nextInt(pal.length)];
+    }
+
+    // ------------------------------------------------------------------ sono
+    public int maxUrls() { return done.contains("playlist") ? 10 : 1; }
+
+    public int radius() { return done.contains("big_sound") ? 64 : 32; }
+
+    private void sound(ServerLevel lvl) {
+        if (!playing) { status = energy.stored() > 0 ? IDLE : NO_ENERGY; return; }
+        if (urls.isEmpty()) { playing = false; setChanged(); return; }
+        if (!energy.use(cost(5))) { status = NO_ENERGY; playing = false; setChanged(); syncNow(lvl); return; }
+        rate = cost(5);
+        status = WORKING;
+    }
+
+    private void startSong(ServerLevel lvl, int idx) {
+        if (urls.isEmpty()) return;
+        songIndex = Math.floorMod(idx, urls.size());
+        songStart = lvl.getGameTime();
+        playing = true;
+        screenCount = done.contains("screens_sync") && screens ? pushScreens(lvl, urls.get(songIndex), true) : 0;
+        setChanged();
+        syncNow(lvl);
+    }
+
+    private void stopSong(ServerLevel lvl) {
+        playing = false;
+        if (screenCount > 0) pushScreens(lvl, null, false);
+        screenCount = 0;
+        setChanged();
+        syncNow(lvl);
+    }
+
+    private int nextIndex(ServerLevel lvl) {
+        if (urls.size() <= 1) return 0;
+        if (shuffle) { int n; do n = lvl.random.nextInt(urls.size()); while (n == songIndex); return n; }
+        return songIndex + 1;
+    }
+
+    /** envoie le lien aux ecrans WaterFrames a moins de 16 blocs ; renvoie combien ont ete mis a jour */
+    private int pushScreens(ServerLevel lvl, String url, boolean on) {
+        int n = 0;
+        int r = 16;
+        BlockPos.MutableBlockPos m = new BlockPos.MutableBlockPos();
+        java.util.Set<Long> seen = new java.util.HashSet<>();
+        for (int cx = (worldPosition.getX() - r) >> 4; cx <= (worldPosition.getX() + r) >> 4; cx++)
+            for (int cz = (worldPosition.getZ() - r) >> 4; cz <= (worldPosition.getZ() + r) >> 4; cz++) {
+                if (!lvl.hasChunk(cx, cz)) continue;
+                for (BlockEntity be : lvl.getChunk(cx, cz).getBlockEntities().values()) {
+                    if (be.getBlockPos().distSqr(worldPosition) > r * r || !seen.add(be.getBlockPos().asLong())) continue;
+                    if (rebirth.tech.compat.WaterCompat.setScreen(be, url, on)) n++;
+                }
+            }
+        return n;
+    }
+
+    private void syncNow(ServerLevel lvl) { lastSync = Integer.MIN_VALUE; syncClient(lvl); }
+
+    // ------------------------------------------------------------------ actions envoyees par l'interface
+    public void config(ServerPlayer p, String action, CompoundTag a) {
+        if (!(level instanceof ServerLevel lvl)) return;
+        refreshMods();
+        String err = null;
+        switch (type) {
+            case LAUNCHER -> {
+                if (action.equals("mode")) { fwMode = Math.floorMod(a.getInt("v"), 4); setChanged(); syncNow(lvl); }
+                else if (action.equals("fire")) err = fire(p);
+            }
+            case SOUND -> {
+                switch (action) {
+                    case "add" -> {
+                        String u = a.getString("url").trim();
+                        if (!(u.startsWith("http://") || u.startsWith("https://")) || u.length() > 300) err = "Colle un lien qui commence par https://";
+                        else if (urls.size() >= maxUrls()) err = maxUrls() == 1 ? "1 seul lien : débloque « Playlists » pour en mettre 10" : "10 liens maximum";
+                        else { urls.add(u); setChanged(); syncNow(lvl); }
+                    }
+                    case "remove" -> {
+                        int i = a.getInt("i");
+                        if (i >= 0 && i < urls.size()) {
+                            urls.remove(i);
+                            if (urls.isEmpty()) stopSong(lvl); else if (songIndex >= urls.size()) songIndex = 0;
+                            setChanged(); syncNow(lvl);
+                        }
+                    }
+                    case "play" -> { if (urls.isEmpty()) err = "Ajoute d'abord un lien"; else if (energy.stored() <= 0) err = "La sono n'a pas d'énergie"; else startSong(lvl, a.contains("i") ? a.getInt("i") : songIndex); }
+                    case "stop" -> stopSong(lvl);
+                    case "next" -> startSong(lvl, nextIndex(lvl));
+                    case "prev" -> startSong(lvl, songIndex - 1);
+                    case "shuffle" -> { if (!done.contains("playlist")) err = "Recherche requise : Playlists"; else { shuffle = !shuffle; setChanged(); syncNow(lvl); } }
+                    case "screens" -> { if (!done.contains("screens_sync")) err = "Recherche requise : Synchro des écrans"; else { screens = !screens; setChanged(); if (playing) startSong(lvl, songIndex); else syncNow(lvl); } }
+                    case "volume" -> { volume = Math.max(0, Math.min(100, a.getInt("v"))); setChanged(); syncNow(lvl); }
+                    // un client a fini la chanson : on passe a la suivante (une seule fois par chanson)
+                    case "ended" -> {
+                        if (playing && a.getInt("i") == songIndex && lvl.getGameTime() - songStart > 100) {
+                            if (urls.size() > 1) startSong(lvl, nextIndex(lvl)); else startSong(lvl, 0);
+                        }
+                    }
+                    default -> {}
+                }
+            }
+            case VENDING -> {
+                if (action.equals("buy")) err = vend(p, a.getInt("i"));
+            }
+            default -> {}
+        }
+        if (err != null) p.displayClientMessage(Component.literal("✖ " + err).withStyle(net.minecraft.ChatFormatting.RED), true);
+    }
+
+    private String vend(ServerPlayer p, int idx) {
+        var list = rebirth.tech.logic.Recipes9.products();
+        if (idx < 0 || idx >= list.size()) return "Produit introuvable";
+        var pr = list.get(idx);
+        if (pr.node() != null && !done.contains(pr.node())) return "Ce produit n'est pas encore débloqué sur ce distributeur";
+        if (!energy.use(100)) return "Le distributeur n'a plus d'énergie";
+        if (!RebirthTech.plus()) return "REBIRTH+ est nécessaire (pièces)";
+        if (!PlusBridge.spendCoins(p, pr.price(), "Distributeur : " + pr.name())) { energy.add(100); return "Il te faut " + pr.price() + " pièces"; }
+        ItemStack got = new ItemStack(rebirth.tech.logic.Recipes9.item(pr.item()));
+        if (!p.getInventory().add(got)) p.drop(got, false);
+        level.playSound(null, worldPosition, SoundEvents.ITEM_PICKUP, SoundSource.BLOCKS, 0.8f, 0.8f);
+        job("vend");
+        return null;
+    }
+
+    /** change l'apparence (kit de peinture) */
+    public void setSkin(String s) {
+        skin = s == null ? "" : s;
+        setChanged();
+        if (level instanceof ServerLevel sl) syncNow(sl);
+    }
+
+    public Set<String> ownerDone() { return done; }
+
     // ------------------------------------------------------------------ sorties
     private boolean fits(List<ItemStack> stacks) {
         if (type.outputs <= 0) return false;
@@ -1023,7 +1335,8 @@ public class MachineBE extends BlockEntity implements MenuProvider {
     private int syncHash() {
         int pct = energy.capacity() <= 0 ? 0 : (int) (50L * energy.stored() / energy.capacity());
         int prog = maxProgress <= 0 ? 0 : 20 * progress / maxProgress;
-        return Objects.hash(pct, prog, status, formed, linkPos, inv.getStackInSlot(0).getItem(), rate / 50, type == MachineType.PRINTER ? inv.getStackInSlot(1).getItem() : null);
+        return Objects.hash(pct, prog, status, formed, linkPos, inv.getStackInSlot(0).getItem(), rate / 50, type == MachineType.PRINTER ? inv.getStackInSlot(1).getItem() : null,
+                skin, fwMode, playing, songIndex, songStart, urls.size(), shuffle, screens, volume, screenCount);
     }
 
     private void syncClient(ServerLevel lvl) {
@@ -1041,8 +1354,10 @@ public class MachineBE extends BlockEntity implements MenuProvider {
         t.putBoolean("f", formed);
         t.putBoolean("ln", linked());
         if (linked()) t.putLong("lp", linkPos);
-        if (type == MachineType.REPLICATOR && !inv.getStackInSlot(0).isEmpty()) t.put("tpl", inv.getStackInSlot(0).copyWithCount(1).save(new CompoundTag()));
         if (type == MachineType.PRINTER && !inv.getStackInSlot(1).isEmpty()) t.put("tpl", inv.getStackInSlot(1).copyWithCount(1).save(new CompoundTag()));
+        if ((type == MachineType.GREENHOUSE || type == MachineType.ASSEMBLY_LINE) && !inv.getStackInSlot(0).isEmpty()) t.put("tpl", inv.getStackInSlot(0).copyWithCount(1).save(new CompoundTag()));
+        if (!skin.isEmpty()) t.putString("sk", skin);
+        writeV9(t);
         if (type == MachineType.MOB_FARM) {
             EntityType<?> et = SimpleItems.Soul.type(inv.getStackInSlot(0));
             if (et != null) t.putString("soul", BuiltInRegistries.ENTITY_TYPE.getKey(et).toString());
@@ -1059,6 +1374,13 @@ public class MachineBE extends BlockEntity implements MenuProvider {
         linkPos = t.contains("lp") ? t.getLong("lp") : Long.MIN_VALUE;
         clientTemplate = t.contains("tpl") ? ItemStack.of(t.getCompound("tpl")) : ItemStack.EMPTY;
         clientSoul = t.getString("soul");
+        String before = skin;
+        skin = t.getString("sk");
+        readV9(t);
+        if (level != null && level.isClientSide) {
+            if (!before.equals(skin)) level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), 8);
+            if (type == MachineType.SOUND) CLIENT_SOUND.accept(this);
+        }
     }
 
     @Override
@@ -1109,10 +1431,46 @@ public class MachineBE extends BlockEntity implements MenuProvider {
         t.putInt("energy", energy.stored());
         t.putInt("tank", tank); t.putInt("progress", progress); t.putInt("burn", burn); t.putInt("burnMax", burnMax);
         t.putInt("qIndex", qIndex); t.putInt("qY", qY); t.putInt("farm", farmIndex); t.putBoolean("boost", boost);
-        t.putLong("replAcc", replAcc);
         if (linked()) { t.putString("linkDim", linkDim); t.putLong("linkPos", linkPos); }
         if (owner != null) { t.putUUID("owner", owner); t.putString("ownerName", ownerName); }
+        if (!skin.isEmpty()) t.putString("skin", skin);
+        writeV9(t);
     }
+
+    private void writeV9(CompoundTag t) {
+        int mask = 0;
+        if (type == MachineType.LAUNCHER) { for (int i = 0; i < 4; i++) if (done.contains(FW_NODES[i])) mask |= 1 << i; t.putInt("fwm", fwMode); }
+        if (type == MachineType.VENDING) { var l = rebirth.tech.logic.Recipes9.products(); for (int i = 0; i < l.size(); i++) if (l.get(i).node() == null || done.contains(l.get(i).node())) mask |= 1 << i; }
+        if (type == MachineType.SOUND) { if (done.contains("playlist")) mask |= 1; if (done.contains("screens_sync")) mask |= 2; }
+        t.putInt("unl", mask);
+        if (type == MachineType.SOUND) {
+            net.minecraft.nbt.ListTag l = new net.minecraft.nbt.ListTag();
+            for (String u : urls) l.add(net.minecraft.nbt.StringTag.valueOf(u));
+            t.put("urls", l);
+            t.putBoolean("pl", playing); t.putBoolean("shf", shuffle); t.putBoolean("scr", screens);
+            t.putInt("six", songIndex); t.putInt("vol", volume); t.putLong("sst", songStart); t.putInt("scn", screenCount);
+            t.putInt("rad", radius());
+        }
+    }
+
+    /** client : ce que le proprietaire a debloque (modes, produits, options) */
+    public int clientUnlocked;
+
+    private void readV9(CompoundTag t) {
+        clientUnlocked = t.getInt("unl");
+        if (type == MachineType.LAUNCHER) fwMode = t.getInt("fwm");
+        if (type == MachineType.SOUND) {
+            urls.clear();
+            net.minecraft.nbt.ListTag l = t.getList("urls", net.minecraft.nbt.Tag.TAG_STRING);
+            for (int i = 0; i < l.size(); i++) urls.add(l.getString(i));
+            playing = t.getBoolean("pl"); shuffle = t.getBoolean("shf"); screens = !t.contains("scr") || t.getBoolean("scr");
+            songIndex = t.getInt("six"); volume = t.contains("vol") ? t.getInt("vol") : 80; songStart = t.getLong("sst"); screenCount = t.getInt("scn");
+            clientSelfAudio = screenCount <= 0;
+            clientRadius = t.contains("rad") ? t.getInt("rad") : 32;
+        }
+    }
+
+    public int clientRadius = 32;
 
     @Override
     public void load(CompoundTag t) {
@@ -1122,9 +1480,11 @@ public class MachineBE extends BlockEntity implements MenuProvider {
         energy.set(t.getInt("energy"));
         tank = t.getInt("tank"); progress = t.getInt("progress"); burn = t.getInt("burn"); burnMax = t.getInt("burnMax");
         qIndex = t.getInt("qIndex"); qY = t.contains("qY") ? t.getInt("qY") : Integer.MIN_VALUE; farmIndex = t.getInt("farm");
-        boost = t.getBoolean("boost"); replAcc = t.getLong("replAcc");
+        boost = t.getBoolean("boost");
         if (t.contains("linkPos")) { linkDim = t.getString("linkDim"); linkPos = t.getLong("linkPos"); }
         if (t.hasUUID("owner")) { owner = t.getUUID("owner"); ownerName = t.getString("ownerName"); }
+        skin = t.getString("skin");
+        readV9(t);
     }
 
     @Override

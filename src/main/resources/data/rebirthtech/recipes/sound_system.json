@@ -1,0 +1,29 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "NJN",
+  "NMN",
+  "PCP"
+ ],
+ "key": {
+  "N": {
+   "item": "minecraft:note_block"
+  },
+  "J": {
+   "item": "minecraft:jukebox"
+  },
+  "M": {
+   "item": "rebirthtech:machine_frame"
+  },
+  "P": {
+   "item": "rebirthtech:iron_plate"
+  },
+  "C": {
+   "item": "rebirthtech:circuit"
+  }
+ },
+ "result": {
+  "item": "rebirthtech:sound_system",
+  "count": 1
+ }
+}

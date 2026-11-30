@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "N",
+  "N",
+  "N"
+ ],
+ "key": {
+  "N": {
+   "item": "rebirthtech:neon_teal"
+  }
+ },
+ "result": {
+  "item": "rebirthtech:neon_tube_teal",
+  "count": 8
+ }
+}

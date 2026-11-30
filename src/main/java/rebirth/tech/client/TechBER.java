@@ -93,17 +93,6 @@ public class TechBER implements BlockEntityRenderer<MachineBE> {
                     part(mc, anti ? ORB : ORB_BLUE, ps, buf, FULL, cx, cy, cz, t * 5, t * 4, (anti ? 1.4f : 1.0f) + (on ? 0.08f * (float) Math.sin(t * 0.5) : 0));
                 }
             }
-            case REPLICATOR -> {
-                if (!be.clientTemplate.isEmpty()) {
-                    ps.pushPose();
-                    ps.translate(0.5, 1.25 + Math.sin(t * 0.1) * 0.06, 0.5);
-                    ps.mulPose(Axis.YP.rotationDegrees(t * 3));
-                    ps.scale(0.55f, 0.55f, 0.55f);
-                    mc.getItemRenderer().renderStatic(be.clientTemplate, ItemDisplayContext.FIXED, FULL, OverlayTexture.NO_OVERLAY, ps, buf, be.getLevel(), 0);
-                    ps.popPose();
-                }
-                part(mc, RING_PINK, ps, buf, FULL, 0.5, 1.05 + (on ? (t % 40) / 40.0 * 0.5 : 0), 0.5, t * 2, 0, 0.75f);
-            }
             case MOB_FARM -> soul(mc, be, ps, buf, t);
             // ---------------- v3 (bloc 6)
             case WIND -> rotor(mc, be, ps, buf, light, 0.5, 2.05, 0.5, spin * 6, 2.2f);
@@ -144,6 +133,76 @@ public class TechBER implements BlockEntityRenderer<MachineBE> {
                 if (be.formed()) {
                     Direction back = be.front().getOpposite();
                     part(mc, RING, ps, buf, FULL, 0.5 + back.getStepX(), 1.6, 0.5 + back.getStepZ(), t * 2, 90, 1.6f);
+                }
+            }
+            // ---------------- v9
+            case ROLLING_MILL -> {
+                part(mc, GEAR, ps, buf, light, 0.5, 1.0, 0.32, spin * 12, 90, 0.5f);
+                part(mc, GEAR, ps, buf, light, 0.5, 1.0, 0.68, -spin * 12 + 20, 90, 0.5f);
+            }
+            case WIRE_DRAWER -> part(mc, FAN, ps, buf, light, 0.5, 1.0, 0.5, spin * 30, 0, 0.5f);
+            case CIRCUIT_FACTORY -> part(mc, ORB_BLUE, ps, buf, FULL, 0.5, 1.08 + (on ? Math.sin(t * 0.4) * 0.03 : 0), 0.5, t * 3, 0, on ? 0.3f : 0.2f);
+            case REFINERY -> part(mc, FAN, ps, buf, light, 0.5, 1.0, 0.5, spin * 18, 0, 0.6f);
+            case CHEM_PLANT -> {
+                part(mc, RING_PINK, ps, buf, FULL, 0.5, 1.0, 0.5, spin * 8, 0, 0.6f);
+                if (on) part(mc, ORB, ps, buf, FULL, 0.5, 1.15 + Math.sin(t * 0.3) * 0.05, 0.5, t * 5, t * 3, 0.2f);
+            }
+            case ASSEMBLY_LINE -> {
+                // l'objet avance sur les 3 tapis derriere la machine jusqu'a elle
+                ItemStack it = be.clientTemplate;
+                if (!it.isEmpty() && be.formed()) {
+                    Direction back = be.front().getOpposite();
+                    float f = be.maxProgress <= 0 ? 0 : Math.min(1f, (be.progress + (on ? pt : 0)) / (float) be.maxProgress);
+                    double dist = 3.0 * (1 - f);
+                    ps.pushPose();
+                    ps.translate(0.5 + back.getStepX() * dist, 0.32, 0.5 + back.getStepZ() * dist);
+                    ps.mulPose(Axis.YP.rotationDegrees(-be.front().toYRot()));
+                    ps.mulPose(Axis.XP.rotationDegrees(90));
+                    ps.scale(0.4f, 0.4f, 0.4f);
+                    mc.getItemRenderer().renderStatic(it, ItemDisplayContext.FIXED, light, OverlayTexture.NO_OVERLAY, ps, buf, be.getLevel(), 0);
+                    ps.popPose();
+                }
+                part(mc, GEAR, ps, buf, light, 0.5, 1.0, 0.5, spin * 10, 0, 0.6f);
+            }
+            case GREENHOUSE -> {
+                // la plante pousse sous la verriere
+                ItemStack seed = be.clientTemplate;
+                if (!seed.isEmpty()) {
+                    var plant = rebirth.tech.logic.Recipes9.plant(seed, null);
+                    if (plant != null) {
+                        float f = be.maxProgress <= 0 ? 1 : Math.max(0.15f, Math.min(1f, be.progress / (float) be.maxProgress));
+                        if (plant.getBlock() instanceof net.minecraft.world.level.block.CropBlock cb) plant = cb.getStateForAge(Math.round(cb.getMaxAge() * f));
+                        float sc = 0.55f * (0.5f + 0.5f * f);
+                        ps.pushPose();
+                        ps.translate(0.5 - sc / 2, 0.19, 0.5 - sc / 2);
+                        ps.scale(sc, sc, sc);
+                        mc.getBlockRenderer().renderSingleBlock(plant, ps, buf, light, OverlayTexture.NO_OVERLAY, ModelData.EMPTY, RenderType.cutout());
+                        ps.popPose();
+                    }
+                }
+            }
+            case SOUND -> {
+                if (be.playing) {
+                    float beat = (float) Math.abs(Math.sin(t * 0.45));
+                    part(mc, RING_PINK, ps, buf, FULL, 0.5, 1.02 + beat * 0.04, 0.5, t * 2, 0, 0.55f + beat * 0.12f);
+                    if (((int) t) % 12 == 0 && pt < 0.2f) be.getLevel().addParticle(net.minecraft.core.particles.ParticleTypes.NOTE,
+                            be.getBlockPos().getX() + 0.5, be.getBlockPos().getY() + 1.3, be.getBlockPos().getZ() + 0.5, (t % 24) / 24.0, 0, 0);
+                }
+            }
+            case VENDING -> {
+                // les produits derriere la vitre
+                var l = rebirth.tech.logic.Recipes9.products();
+                Direction f = be.front();
+                for (int i = 0; i < Math.min(6, l.size()); i++) {
+                    ItemStack st = new ItemStack(rebirth.tech.logic.Recipes9.item(l.get(i).item()));
+                    int col = i % 2, row = i / 2;
+                    ps.pushPose();
+                    ps.translate(0.5, 0, 0.5);
+                    ps.mulPose(Axis.YP.rotationDegrees(-f.toYRot() + 180));
+                    ps.translate(-0.17 + col * 0.26, 0.74 - row * 0.24, -0.38);
+                    ps.scale(0.18f, 0.18f, 0.18f);
+                    mc.getItemRenderer().renderStatic(st, ItemDisplayContext.FIXED, light, OverlayTexture.NO_OVERLAY, ps, buf, be.getLevel(), 0);
+                    ps.popPose();
                 }
             }
             default -> {}

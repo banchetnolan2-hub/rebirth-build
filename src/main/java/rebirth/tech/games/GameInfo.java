@@ -34,6 +34,17 @@ public record GameInfo(String id, String name, boolean multi, int min, int max, 
 
     public static GameInfo get(String id) { return ALL.get(id); }
 
+    /** v9 : jeux de la borne d'arcade -> recherche qui les debloque */
+    public static final String[][] ARCADE = {
+            {"snake", "arcade"}, {"flappy", "arcade"}, {"breakout", "arcade"},
+            {"blocks", "arcade2"}, {"g2048", "arcade2"}, {"mines", "arcade2"},
+            {"shooter", "arcade3"}, {"runner", "arcade3"}};
+
+    public static String arcadeNode(String game) {
+        for (String[] a : ARCADE) if (a[0].equals(game)) return a[1];
+        return null;
+    }
+
     /** couleurs des joueurs (multi) */
     public static final int[] PLAYER_COLORS = {0xFF22D3EE, 0xFFFF2E88, 0xFF84F06A, 0xFFFFB020};
 }

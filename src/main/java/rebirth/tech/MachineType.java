@@ -22,7 +22,6 @@ public enum MachineType {
     TELEPORTER("teleporter", "T\u00e9l\u00e9porteur", Kind.PAD, 250_000, 10_000, 0, 0, 0, false, 0xFF60A5FA),
     CHARGER("charger", "Station de recharge", Kind.CHARGER, 200_000, 10_000, 0, 4, 0, false, 0xFF34D399),
     TERMINAL("storage_terminal", "Terminal de stockage", Kind.TERMINAL, 0, 0, 0, 0, 0, false, 0xFF22D3EE),
-    REPLICATOR("replicator", "R\u00e9plicateur de mati\u00e8re", Kind.PROCESSOR, 20_000_000, 200_000, 0, 1, 1, false, 0xFFE879F9),
     RECYCLER("recycler", "Recycleur", Kind.PROCESSOR, 50_000, 2000, 0, 1, 9, false, 0xFF84CC16),
     MOB_FARM("mob_farm", "Ferme \u00e0 monstres", Kind.MOBFARM, 100_000, 4000, 0, 1, 9, false, 0xFFDC2626),
     // ---------------- v3 (bloc 6) : 12 machines
@@ -41,9 +40,20 @@ public enum MachineType {
     // ---------------- v7 : industrie
     COMPACTOR("compactor", "Compacteur", Kind.PROCESSOR, 40_000, 2000, 0, 1, 1, false, 0xFF64748B),
     ARC_FURNACE("arc_furnace", "Four \u00e0 arc", Kind.PROCESSOR, 60_000, 3000, 0, 1, 1, false, 0xFF38BDF8),
-    MIXER("mixer", "Malaxeur", Kind.PROCESSOR, 40_000, 2000, 0, 1, 2, false, 0xFFA3E635);
+    MIXER("mixer", "Malaxeur", Kind.PROCESSOR, 40_000, 2000, 0, 1, 2, false, 0xFFA3E635),
+    // ---------------- v9 : la grande toile
+    ROLLING_MILL("rolling_mill", "Laminoir", Kind.PROCESSOR, 40_000, 2000, 0, 1, 1, false, 0xFF94A3B8),
+    WIRE_DRAWER("wire_drawer", "Tr\u00e9filerie", Kind.PROCESSOR, 40_000, 2000, 0, 1, 1, false, 0xFFF59E0B),
+    CIRCUIT_FACTORY("circuit_factory", "Usine de circuits", Kind.PROCESSOR, 80_000, 4000, 0, 2, 1, false, 0xFF22C55E),
+    REFINERY("refinery", "Raffinerie", Kind.PROCESSOR, 80_000, 4000, 0, 1, 2, false, 0xFF78716C),
+    CHEM_PLANT("chemical_plant", "Usine chimique", Kind.PROCESSOR, 80_000, 4000, 0, 2, 1, true, 0xFFA855F7),
+    ASSEMBLY_LINE("assembly_line", "Cha\u00eene de montage", Kind.PROCESSOR, 200_000, 8000, 0, 3, 1, false, 0xFFF97316),
+    GREENHOUSE("greenhouse", "Serre automatique", Kind.GREENHOUSE, 60_000, 2000, 0, 2, 6, false, 0xFF4ADE80),
+    LAUNCHER("firework_launcher", "Lance-feux d'artifice", Kind.LAUNCHER, 100_000, 4000, 0, 2, 0, false, 0xFFF43F5E),
+    SOUND("sound_system", "Sono", Kind.SOUND, 20_000, 1000, 0, 0, 0, false, 0xFFE879F9),
+    VENDING("vending_machine", "Distributeur", Kind.VENDING, 10_000, 500, 0, 0, 0, false, 0xFFEF4444);
 
-    public enum Kind { GENERATOR, BATTERY, PROCESSOR, RESEARCH, QUARRY, FARM, TESLA, PAD, CHARGER, TERMINAL, MOBFARM, SORTER, VACUUM, ELEVATOR, DRONE }
+    public enum Kind { GENERATOR, BATTERY, PROCESSOR, RESEARCH, QUARRY, FARM, TESLA, PAD, CHARGER, TERMINAL, MOBFARM, SORTER, VACUUM, ELEVATOR, DRONE, GREENHOUSE, LAUNCHER, SOUND, VENDING }
 
     public final String id, name;
     public final Kind kind;
@@ -64,7 +74,7 @@ public enum MachineType {
 
     /** machines qui acceptent les modules d'amelioration */
     public boolean upgradable() {
-        return switch (kind) { case GENERATOR, PROCESSOR, RESEARCH, QUARRY, FARM, MOBFARM, CHARGER -> true; default -> false; };
+        return switch (kind) { case GENERATOR, PROCESSOR, RESEARCH, QUARRY, FARM, MOBFARM, CHARGER, GREENHOUSE -> true; default -> false; };
     }
 
     public static MachineType byId(String id) {

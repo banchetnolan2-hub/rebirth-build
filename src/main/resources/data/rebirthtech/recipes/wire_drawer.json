@@ -1,0 +1,29 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "PRP",
+  "OMO",
+  "PCP"
+ ],
+ "key": {
+  "P": {
+   "item": "rebirthtech:iron_plate"
+  },
+  "R": {
+   "item": "rebirthtech:iron_rod"
+  },
+  "O": {
+   "item": "rebirthtech:motor"
+  },
+  "M": {
+   "item": "rebirthtech:machine_frame"
+  },
+  "C": {
+   "item": "rebirthtech:circuit"
+  }
+ },
+ "result": {
+  "item": "rebirthtech:wire_drawer",
+  "count": 1
+ }
+}

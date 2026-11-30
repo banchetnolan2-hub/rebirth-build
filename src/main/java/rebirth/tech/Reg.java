@@ -79,6 +79,51 @@ public final class Reg {
             NEON.put(c, block("neon_" + c, () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.SNOW).strength(0.8f).sound(SoundType.GLASS).lightLevel(s -> 15))));
     }
 
+    // ---------------- v9 : deco de la grande toile
+    /** les 16 couleurs de neon (les 4 premieres existaient deja) */
+    public static final String[] NEON_COLORS = {"cyan", "pink", "lime", "amber", "white", "red", "orange", "yellow", "green", "blue", "sky", "teal", "purple", "magenta", "rose", "violet"};
+    public static final Map<String, RegistryObject<Block>> NEON_TUBE = new LinkedHashMap<>();
+    public static final Map<String, RegistryObject<Block>> DECO = new LinkedHashMap<>();
+
+    private static BlockBehaviour.Properties neonProps() {
+        return BlockBehaviour.Properties.of().mapColor(MapColor.SNOW).strength(0.8f).sound(SoundType.GLASS).lightLevel(s -> 15);
+    }
+
+    private static void deco(String id, Supplier<Block> s) { DECO.put(id, block(id, s)); }
+
+    static {
+        for (int i = 4; i < NEON_COLORS.length; i++) {
+            String c = NEON_COLORS[i];
+            NEON.put(c, block("neon_" + c, () -> new Block(neonProps())));
+        }
+        for (String c : NEON_COLORS) NEON_TUBE.put(c, block("neon_tube_" + c, () -> new DecoBlocks.Rod(neonProps().noOcclusion(), 2)));
+        deco("metal_grate", () -> new DecoBlocks.SeeThrough(DecoBlocks.seeThrough(metal())));
+        deco("catwalk", () -> new net.minecraft.world.level.block.SlabBlock(DecoBlocks.seeThrough(metal())));
+        deco("steel_sheet", () -> new Block(metal()));
+        deco("rusty_sheet", () -> new Block(metal()));
+        deco("riveted_plate", () -> new Block(metal()));
+        deco("hazard_block", () -> new Block(metal()));
+        deco("vent_block", () -> new Block(metal()));
+        deco("industrial_beam", () -> new net.minecraft.world.level.block.RotatedPillarBlock(metal()));
+        deco("deco_pipe", () -> new DecoBlocks.Rod(metal().noOcclusion(), 4));
+        deco("cage_lamp", () -> new DecoBlocks.CageLamp(metal().noOcclusion().lightLevel(s -> 15)));
+        deco("led_panel", () -> new Block(metal().lightLevel(s -> 15)));
+        deco("reinforced_glass", () -> new GlassBlock(DecoBlocks.seeThrough(metal().strength(4f, 30f).sound(SoundType.GLASS))));
+        deco("steel_block", () -> new Block(metal()));
+        deco("steel_stairs", () -> new net.minecraft.world.level.block.StairBlock(() -> DECO.get("steel_block").get().defaultBlockState(), metal()));
+        deco("steel_slab", () -> new net.minecraft.world.level.block.SlabBlock(metal()));
+        deco("metal_fence", () -> new net.minecraft.world.level.block.FenceBlock(metal().noOcclusion()));
+        deco("scaffold_frame", () -> new DecoBlocks.SeeThrough(DecoBlocks.seeThrough(metal())));
+        deco("asphalt", () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLACK).strength(1.5f, 6f).sound(SoundType.STONE)));
+        deco("asphalt_line", () -> new DecoBlocks.Facing(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLACK).strength(1.5f, 6f).sound(SoundType.STONE)));
+        deco("asphalt_line_yellow", () -> new DecoBlocks.Facing(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLACK).strength(1.5f, 6f).sound(SoundType.STONE)));
+        for (String c : new String[]{"white", "black", "red", "blue"})
+            deco("plastic_" + c, () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.SNOW).strength(1f, 3f).sound(SoundType.BAMBOO_WOOD)));
+    }
+
+    public static final RegistryObject<Block> ARCADE = block("arcade_cabinet", () -> new ArcadeBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLACK)
+            .strength(2f, 6f).sound(SoundType.METAL).noOcclusion().lightLevel(s -> 8)));
+
     static {
         for (MachineType t : MachineType.values()) {
             RegistryObject<Block> b = block(t.id, () -> new MachineBlock(t));
@@ -126,6 +171,25 @@ public final class Reg {
     public static final RegistryObject<Item> GOLD_PLATE = item("gold_plate", () -> new Item(new Item.Properties()));
     public static final RegistryObject<Item> CABLE_COIL = item("cable_coil", () -> new rebirth.tech.item.CoilItem(new Item.Properties().stacksTo(1)));
     public static final RegistryObject<Item> CARTRIDGE = item("cartridge", () -> new CartridgeItem(new Item.Properties().stacksTo(1)));
+    // ---------------- v9 : composants de la grande toile
+    public static final RegistryObject<Item> IRON_ROD = item("iron_rod", () -> new Item(new Item.Properties()));
+    public static final RegistryObject<Item> COPPER_ROD = item("copper_rod", () -> new Item(new Item.Properties()));
+    public static final RegistryObject<Item> GOLD_ROD = item("gold_rod", () -> new Item(new Item.Properties()));
+    public static final RegistryObject<Item> COPPER_WIRE = item("copper_wire", () -> new Item(new Item.Properties()));
+    public static final RegistryObject<Item> GOLD_WIRE = item("gold_wire", () -> new Item(new Item.Properties()));
+    public static final RegistryObject<Item> CIRCUIT_BOARD = item("circuit_board", () -> new Item(new Item.Properties()));
+    public static final RegistryObject<Item> PROCESSOR = item("processor", () -> new Item(new Item.Properties().rarity(Rarity.UNCOMMON)));
+    public static final RegistryObject<Item> CHIP = item("chip", () -> new Item(new Item.Properties().rarity(Rarity.RARE)));
+    public static final RegistryObject<Item> TAR = item("tar", () -> new Item(new Item.Properties()));
+    public static final RegistryObject<Item> PLASTIC = item("plastic", () -> new Item(new Item.Properties()));
+    public static final RegistryObject<Item> RUBBER = item("rubber", () -> new Item(new Item.Properties()));
+    public static final RegistryObject<Item> ROBOT_ARM = item("robot_arm", () -> new Item(new Item.Properties().rarity(Rarity.UNCOMMON)));
+    public static final Map<String, RegistryObject<Item>> SKIN_KITS = new LinkedHashMap<>();
+
+    static {
+        for (String s : SkinKit.SKINS.keySet()) SKIN_KITS.put(s, item("skin_kit_" + s, () -> new SkinKit(s, new Item.Properties().stacksTo(16))));
+        SKIN_KITS.put("", item("skin_kit_reset", () -> new SkinKit("", new Item.Properties().stacksTo(16))));
+    }
 
     public static final DeferredRegister<net.minecraft.sounds.SoundEvent> SOUNDS = DeferredRegister.create(ForgeRegistries.SOUND_EVENTS, RebirthTech.MODID);
     public static final RegistryObject<net.minecraft.sounds.SoundEvent> SND_HUM = sound("hum");

@@ -41,10 +41,20 @@ public final class OsServer {
             case "claim" -> err = TechEconomy.claim(p, args.getInt("slot"));
             case "reroll" -> err = TechEconomy.reroll(p, args.getInt("slot"));
             case "score" -> score(p, args.getString("game"), args.getInt("score"));
+            case "arcade_score" -> arcade(p, args.getString("game"), args.getInt("score"));
             default -> {}
         }
         if (err != null) p.displayClientMessage(Component.literal("✖ " + err).withStyle(ChatFormatting.RED), true);
         send(p);
+    }
+
+    /** v9 : fin d'une partie a la borne d'arcade (le jeu doit etre debloque dans l'arbre) */
+    static void arcade(ServerPlayer p, String game, int score) {
+        String node = rebirth.tech.games.GameInfo.arcadeNode(game);
+        TechData.P d = TechData.get().of(p.getUUID());
+        if (node == null || !d.done.contains(node)) return;
+        score(p, game, score);
+        rebirth.tech.logic.TechEconomy.job(p.getUUID(), "arcade", 1);
     }
 
     /** fin d'une partie d'un jeu solo du PC : record perso et record du serveur */
@@ -52,7 +62,7 @@ public final class OsServer {
         var info = rebirth.tech.games.GameInfo.get(game);
         TechData data = TechData.get();
         TechData.P d = data.of(p.getUUID());
-        if (info == null || info.multi() || score <= 0 || score > 1_000_000 || !d.bought.contains("game_" + game)) return;
+        if (info == null || info.multi() || score <= 0 || score > 1_000_000 || !(d.bought.contains("game_" + game) || d.done.contains(String.valueOf(rebirth.tech.games.GameInfo.arcadeNode(game))))) return;
         if (score > d.records.getOrDefault(game, 0)) d.records.put(game, score);
         int best = data.bestScore.getOrDefault(game, 0);
         if (score > best) {

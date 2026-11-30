@@ -1,0 +1,15 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "GGG"
+ ],
+ "key": {
+  "G": {
+   "item": "rebirthtech:metal_grate"
+  }
+ },
+ "result": {
+  "item": "rebirthtech:catwalk",
+  "count": 6
+ }
+}

@@ -42,9 +42,12 @@ public class ResearchScreen extends Screen {
     @Override
     protected void init() {
         if (Double.isNaN(panX)) {
-            panX = -4.5 * GX; panY = 0;
-            double fit = Math.min((width - 24) / (9.0 * GX + NW), (height - 56) / (6.0 * GY + NH));
-            zoom = Math.max(0.5, Math.min(1.0, fit));
+            // v9 : la toile entiere, centree sur la zone deja debloquee
+            int minX = 99, maxX = -99, minY = 99, maxY = -99;
+            for (Research.Node n : Research.NODES.values()) { minX = Math.min(minX, n.x()); maxX = Math.max(maxX, n.x()); minY = Math.min(minY, n.y()); maxY = Math.max(maxY, n.y()); }
+            panX = -(minX + maxX) / 2.0 * GX; panY = -(minY + maxY) / 2.0 * GY;
+            double fit = Math.min((width - 24) / ((maxX - minX) * (double) GX + NW), (height - 56) / ((maxY - minY) * (double) GY + NH));
+            zoom = Math.max(0.25, Math.min(1.0, fit));
         }
     }
 
@@ -60,10 +63,33 @@ public class ResearchScreen extends Screen {
     private static ItemStack icon(Research.Node n) {
         return ICONS.computeIfAbsent(n.id(), k -> {
             String id = ITEM_ICON.getOrDefault(k, n.unlocks().isEmpty() ? null : n.unlocks().get(0));
+            if (id == null && !n.items().isEmpty()) {
+                String[] c = Research.cost(n.items().get(0));
+                var it = net.minecraft.core.registries.BuiltInRegistries.ITEM.get(new net.minecraft.resources.ResourceLocation(c[0]));
+                return new ItemStack(it);
+            }
             if (k.equals("tools")) id = "electric_drill";
             var ro = id == null ? null : rebirth.tech.Reg.ALL.get(id);
             return ro == null ? ItemStack.EMPTY : new ItemStack(ro.get());
         });
+    }
+
+    private static int have(net.minecraft.world.item.Item item) {
+        var p = Minecraft.getInstance().player;
+        if (p == null) return 0;
+        if (p.isCreative()) return 9999;
+        return p.getInventory().countItem(item);
+    }
+
+    /** assez de points ET tous les objets dans l'inventaire */
+    private static boolean affordable(Research.Node n) {
+        if (ClientResearch.points < n.cost()) return false;
+        for (String c : n.items()) {
+            String[] k = Research.cost(c);
+            var item = net.minecraft.core.registries.BuiltInRegistries.ITEM.get(new net.minecraft.resources.ResourceLocation(k[0]));
+            if (have(item) < Integer.parseInt(k[1])) return false;
+        }
+        return true;
     }
 
     private static State state(Research.Node n) {
@@ -119,8 +145,8 @@ public class ResearchScreen extends Screen {
                 g.pose().scale(sc, sc, 1);
                 int tw = (int) ((w - 30 * zoom) / sc);
                 g.drawString(font, Ui.cut(font, n.name(), tw), 0, 0, s == State.LOCKED ? 0xFF6B6880 : 0xFFFFFFFF, false);
-                String sub = s == State.DONE ? "✔ Débloqué" : n.cost() + " pts";
-                int sc2 = s == State.DONE ? 0xFF4ADE80 : s == State.AVAILABLE ? (ClientResearch.points >= n.cost() ? 0xFFFACC15 : 0xFFF87171) : 0xFF4A4858;
+                String sub = s == State.DONE ? "✔ Débloqué" : n.cost() + " pts" + (n.items().isEmpty() ? "" : " + objets") + (n.title().isEmpty() ? "" : " ♔");
+                int sc2 = s == State.DONE ? 0xFF4ADE80 : s == State.AVAILABLE ? (affordable(n) ? 0xFFFACC15 : 0xFFF87171) : 0xFF4A4858;
                 g.drawString(font, sub, 0, 13, sc2, false);
                 g.pose().popPose();
                 ItemStack icon = icon(n);
@@ -151,7 +177,25 @@ public class ResearchScreen extends Screen {
         if (hover != null) tooltip(g, hover, mx, my);
     }
 
+    /** v9 : la toile : liens droits d'un noeud a l'autre */
     private void link(GuiGraphics g, Research.Node a, Research.Node b, int col, boolean flow, long now) {
+        double x1 = nodeX(a), y1 = nodeY(a), x2 = nodeX(b), y2 = nodeY(b);
+        double dx = x2 - x1, dy = y2 - y1, len = Math.sqrt(dx * dx + dy * dy);
+        if (len < 1) return;
+        float t = (float) Math.max(1, 1.6 * zoom);
+        g.pose().pushPose();
+        g.pose().translate(x1, y1, 0);
+        g.pose().mulPose(com.mojang.math.Axis.ZP.rotation((float) Math.atan2(dy, dx)));
+        g.fill(0, (int) Math.floor(-t / 2), (int) Math.round(len), (int) Math.ceil(t / 2), col);
+        if (flow) {
+            float f = (now % 1400) / 1400f;
+            int px = (int) (f * len);
+            g.fill(px - 3, (int) Math.floor(-t / 2) - 1, px + 3, (int) Math.ceil(t / 2) + 1, 0xFFFFFFFF);
+        }
+        g.pose().popPose();
+    }
+
+    private void linkOld(GuiGraphics g, Research.Node a, Research.Node b, int col, boolean flow, long now) {
         int x1 = nodeX(a) + (int) (NW * zoom / 2), y1 = nodeY(a);
         int x2 = nodeX(b) - (int) (NW * zoom / 2), y2 = nodeY(b);
         int mid = (x1 + x2) / 2;
@@ -179,14 +223,26 @@ public class ResearchScreen extends Screen {
             lines.add(Component.literal("Débloque :").withStyle(ChatFormatting.AQUA).getVisualOrderText());
             for (String b : n.unlocks()) lines.add(Component.literal(" • ").append(Component.translatable("block.rebirthtech." + b)).withStyle(ChatFormatting.WHITE).getVisualOrderText());
         }
+        if (!n.title().isEmpty()) lines.add(Component.literal("♔ Donne un titre REBIRTH+").withStyle(ChatFormatting.GOLD).getVisualOrderText());
         State s = state(n);
+        if (s != State.DONE) {
+            lines.add(Component.literal("Coût :").withStyle(ChatFormatting.AQUA).getVisualOrderText());
+            boolean pok = ClientResearch.points >= n.cost();
+            lines.add(Component.literal(" • " + n.cost() + " points (" + (int) ClientResearch.points + ")").withStyle(pok ? ChatFormatting.GREEN : ChatFormatting.RED).getVisualOrderText());
+            for (String c : n.items()) {
+                String[] k = Research.cost(c);
+                var item = net.minecraft.core.registries.BuiltInRegistries.ITEM.get(new net.minecraft.resources.ResourceLocation(k[0]));
+                int need = Integer.parseInt(k[1]), have = have(item);
+                lines.add(Component.literal(" • " + need + "× " + item.getDescription().getString() + " (" + have + ")").withStyle(have >= need ? ChatFormatting.GREEN : ChatFormatting.RED).getVisualOrderText());
+            }
+        }
         if (s == State.LOCKED) {
             List<String> miss = new ArrayList<>();
             for (String r : n.requires()) if (!ClientResearch.done.contains(r)) miss.add(Research.NODES.get(r).name());
             lines.add(Component.literal("Il faut d'abord : " + String.join(", ", miss)).withStyle(ChatFormatting.RED).getVisualOrderText());
         } else if (s == State.AVAILABLE) {
-            boolean ok = ClientResearch.points >= n.cost();
-            lines.add(Component.literal(ok ? "Clic pour débloquer (" + n.cost() + " pts)" : "Il te faut " + n.cost() + " pts").withStyle(ok ? ChatFormatting.GREEN : ChatFormatting.RED).getVisualOrderText());
+            boolean ok = affordable(n);
+            lines.add(Component.literal(ok ? "Clic pour débloquer" : "Pas encore assez :").withStyle(ok ? ChatFormatting.GREEN : ChatFormatting.RED).getVisualOrderText());
         } else lines.add(Component.literal("✔ Débloqué").withStyle(ChatFormatting.GREEN).getVisualOrderText());
         g.renderTooltip(font, lines, mx, my);
     }
@@ -213,7 +269,7 @@ public class ResearchScreen extends Screen {
                 int w = (int) (NW * zoom), h = (int) (NH * zoom);
                 int x = nodeX(n) - w / 2, y = nodeY(n) - h / 2;
                 if (mx >= x && my >= y && mx < x + w && my < y + h) {
-                    if (state(n) == State.AVAILABLE && ClientResearch.points >= n.cost()) {
+                    if (state(n) == State.AVAILABLE && affordable(n)) {
                         TNet.server(new TNet.Req(n.id()));
                         Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.BEACON_ACTIVATE, 1.4f, 0.6f));
                     } else Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.NOTE_BLOCK_BASS.value(), 0.6f, 0.5f));
@@ -228,7 +284,7 @@ public class ResearchScreen extends Screen {
     @Override
     public boolean mouseScrolled(double mx, double my, double delta) {
         double before = zoom;
-        zoom = Math.max(0.4, Math.min(2.0, zoom * (delta > 0 ? 1.12 : 1 / 1.12)));
+        zoom = Math.max(0.25, Math.min(2.0, zoom * (delta > 0 ? 1.12 : 1 / 1.12)));
         // zoom centre sur la souris
         double wx = (mx - width / 2.0) / before - panX, wy = (my - height / 2.0 - 12) / before - panY;
         panX = (mx - width / 2.0) / zoom - wx;

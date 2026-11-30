@@ -1,0 +1,8 @@
+{
+ "parent": "minecraft:block/outer_stairs",
+ "textures": {
+  "bottom": "rebirthtech:block/steel_block",
+  "top": "rebirthtech:block/steel_block",
+  "side": "rebirthtech:block/steel_block"
+ }
+}

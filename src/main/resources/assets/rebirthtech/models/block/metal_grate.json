@@ -1,0 +1,7 @@
+{
+ "parent": "minecraft:block/cube_all",
+ "textures": {
+  "all": "rebirthtech:block/metal_grate"
+ },
+ "render_type": "minecraft:cutout"
+}

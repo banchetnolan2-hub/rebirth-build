@@ -69,8 +69,6 @@ public final class GuideData {
         m(MachineType.CHARGER, "Recharge les outils électriques (foreuse, tronçonneuse…).", "Mets l'outil dans un emplacement : la barre se remplit.");
         m(MachineType.TERMINAL, "Affiche le contenu de tous les coffres reliés par tuyaux, avec une recherche.",
                 "Clique sur un objet pour le prendre, même s'il est dans un coffre éloigné.");
-        m(MachineType.REPLICATOR, "Copie un objet simple en échange de beaucoup d'énergie.",
-                "Il ne copie jamais les minerais, lingots ou objets rares : l'équilibre du serveur d'abord.");
         m(MachineType.RECYCLER, "Défait un objet fabriqué et rend une partie des ingrédients.", "Pratique pour les vieilles armures et les outils en double.");
         m(MachineType.WIND, "Une éolienne : 10 RF/t au niveau de la mer, jusqu'à 60 RF/t tout en haut. La pluie fait x1,5, l'orage x2.",
                 "Monte-la le plus haut possible, avec le ciel dégagé au-dessus.", "Pas de carburant : parfait pour commencer une base perchée.");
@@ -92,6 +90,27 @@ public final class GuideData {
                 "Il ne cuit pas les minerais : c'est le travail de la fonderie.", "Consomme 80 RF/t pendant qu'il chauffe.");
         m(MachineType.MIXER, "Mélange avec de l'eau : poudre de béton → béton (toutes les couleurs), pierre → pierre moussue, terre → boue, os → 4 poudres d'os, colorants x2.",
                 "Parfait pour les constructeurs : du béton par stacks sans aller au bord de l'eau.");
+        // ---------------- v9
+        m(MachineType.ROLLING_MILL, "Le laminoir transforme les lingots en tiges : 1 lingot → 2 tiges (fer, puis cuivre et or avec les recherches).",
+                "Les tiges servent à la tréfilerie, à la chaîne de montage et à la déco en acier.");
+        m(MachineType.WIRE_DRAWER, "La tréfilerie étire les tiges en fils : 1 tige de cuivre → 3 fils. Aussi : barreaux, chaînes, laine → ficelle.",
+                "Le fil d'or sert à fabriquer les processeurs.");
+        m(MachineType.CIRCUIT_FACTORY, "Deux entrées : plaque de cuivre + fils → plaques de circuit, puis processeurs, puces, circuits avancés et d'élite.",
+                "Chaque nouvelle recette se débloque dans la toile de recherche. Tout est dans JEI.");
+        m(MachineType.REFINERY, "Charbon, pétrole ou biomasse → goudron. Avec la recherche Asphalte : gravier → blocs d'asphalte pour les routes.",
+                "Le goudron part ensuite dans l'usine chimique.");
+        m(MachineType.CHEM_PLANT, "Deux entrées + de l'eau (source collée) : goudron + sable → plastique, goudron + slime → caoutchouc, et plus.",
+                "Elle fait aussi les blocs de plastique colorés et le marquage routier.");
+        m(MachineType.ASSEMBLY_LINE, "Pose 3 tapis roulants alignés derrière la machine : tu vois les pièces avancer et se faire assembler.",
+                "Trois entrées : bras robotiques, cadres, moteurs, câbles, panneaux, batteries, modules, drones, téléporteurs en série.");
+        m(MachineType.GREENHOUSE, "Mets une graine (en haut) : elle pousse sous la verrière et se récolte toute seule. La graine reste.",
+                "Engrais (en bas) = récolte x2. Une lumière forte juste au-dessus = 2x plus vite (recherche Lampes).");
+        m(MachineType.LAUNCHER, "Choisis un mode (confettis, fusée, salve, grand final) puis LANCER, ou envoie un signal redstone.",
+                "Confettis = papier ; fusées = poudre à canon ; un colorant dans la 2e case choisit la couleur.", "Jamais plus de 24 fusées en l'air autour : pas de risque pour le serveur.");
+        m(MachineType.SOUND, "Colle un lien (YouTube, MP3…) puis ▶ : tous les joueurs à moins de 32 blocs entendent la musique.",
+                "Playlists : 10 liens + aléatoire. Synchro : le clip passe sur les écrans WaterFrames à côté.", "Il faut WaterMedia (déjà dans le modpack).");
+        m(MachineType.VENDING, "Un distributeur de snacks et de boissons : clique sur un produit pour l'acheter avec tes pièces REBIRTH+.",
+                "Les boissons et les plats cuisinés se débloquent dans la toile.");
         m(MachineType.SORTER, "Prend les objets du coffre derrière lui : ceux qui sont dans ses filtres vont devant, les autres dessous.",
                 "Mets un exemplaire de chaque objet à trier dans ses 9 cases de filtre.");
         m(MachineType.VACUUM, "Aspire les objets posés au sol dans un rayon de 6 blocs et les range dans ses cases.",

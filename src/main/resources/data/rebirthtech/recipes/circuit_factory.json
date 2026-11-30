@@ -1,0 +1,32 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "WCW",
+  "OMO",
+  "PAP"
+ ],
+ "key": {
+  "W": {
+   "item": "rebirthtech:copper_wire"
+  },
+  "C": {
+   "item": "rebirthtech:circuit"
+  },
+  "O": {
+   "item": "rebirthtech:motor"
+  },
+  "M": {
+   "item": "rebirthtech:machine_frame"
+  },
+  "P": {
+   "item": "rebirthtech:copper_plate"
+  },
+  "A": {
+   "item": "rebirthtech:advanced_circuit"
+  }
+ },
+ "result": {
+  "item": "rebirthtech:circuit_factory",
+  "count": 1
+ }
+}

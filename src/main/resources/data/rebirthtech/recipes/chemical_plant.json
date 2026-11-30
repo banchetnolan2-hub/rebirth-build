@@ -1,0 +1,32 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "GWG",
+  "OMO",
+  "PCP"
+ ],
+ "key": {
+  "G": {
+   "item": "minecraft:glass"
+  },
+  "W": {
+   "item": "minecraft:water_bucket"
+  },
+  "O": {
+   "item": "rebirthtech:motor"
+  },
+  "M": {
+   "item": "rebirthtech:machine_frame"
+  },
+  "P": {
+   "item": "rebirthtech:iron_plate"
+  },
+  "C": {
+   "item": "rebirthtech:circuit"
+  }
+ },
+ "result": {
+  "item": "rebirthtech:chemical_plant",
+  "count": 1
+ }
+}

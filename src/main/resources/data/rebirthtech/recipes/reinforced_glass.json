@@ -1,0 +1,20 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  " R ",
+  "RGR",
+  " R "
+ ],
+ "key": {
+  "R": {
+   "item": "rebirthtech:iron_rod"
+  },
+  "G": {
+   "item": "minecraft:glass"
+  }
+ },
+ "result": {
+  "item": "rebirthtech:reinforced_glass",
+  "count": 2
+ }
+}

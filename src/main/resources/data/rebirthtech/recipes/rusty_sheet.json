@@ -1,0 +1,18 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "SW"
+ ],
+ "key": {
+  "S": {
+   "item": "rebirthtech:steel_sheet"
+  },
+  "W": {
+   "item": "minecraft:water_bucket"
+  }
+ },
+ "result": {
+  "item": "rebirthtech:rusty_sheet",
+  "count": 1
+ }
+}

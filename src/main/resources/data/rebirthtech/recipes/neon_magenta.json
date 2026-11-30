@@ -1,0 +1,23 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "GDG",
+  "DSD",
+  "GDG"
+ ],
+ "key": {
+  "G": {
+   "item": "minecraft:glass"
+  },
+  "D": {
+   "item": "minecraft:glowstone_dust"
+  },
+  "S": {
+   "item": "minecraft:magenta_dye"
+  }
+ },
+ "result": {
+  "item": "rebirthtech:neon_magenta",
+  "count": 4
+ }
+}

@@ -28,6 +28,8 @@ public class TechData extends SavedData {
         /** records des mini-jeux (score max par jeu) et victoires a la console ("win_<jeu>") */
         public final Map<String, Integer> records = new HashMap<>();
         public boolean osDirty = true;
+        /** message a afficher a la prochaine connexion (remboursement, etc.) */
+        public String pendingMsg = "";
     }
 
     /** un contrat d'usine : faire "target" fois l'action "kind" pour "reward" tech coins */
@@ -98,6 +100,7 @@ public class TechData extends SavedData {
             CompoundTag rec = new CompoundTag();
             p.records.forEach(rec::putInt);
             t.put("records", rec);
+            if (!p.pendingMsg.isEmpty()) t.putString("pmsg", p.pendingMsg);
             l.add(t);
         });
         tag.put("players", l);
@@ -126,6 +129,7 @@ public class TechData extends SavedData {
             for (int k = 0; k < bo.size(); k++) p.bought.add(bo.getString(k));
             CompoundTag rec = t.getCompound("records");
             for (String k : rec.getAllKeys()) p.records.put(k, rec.getInt(k));
+            p.pendingMsg = t.getString("pmsg");
             d.players.put(t.getUUID("id"), p);
         }
         CompoundTag best = tag.getCompound("best");

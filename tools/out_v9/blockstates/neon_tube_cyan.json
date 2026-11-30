@@ -1,0 +1,16 @@
+{
+ "variants": {
+  "axis=y": {
+   "model": "rebirthtech:block/neon_tube_cyan"
+  },
+  "axis=z": {
+   "model": "rebirthtech:block/neon_tube_cyan",
+   "x": 90
+  },
+  "axis=x": {
+   "model": "rebirthtech:block/neon_tube_cyan",
+   "x": 90,
+   "y": 90
+  }
+ }
+}

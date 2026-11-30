@@ -32,6 +32,7 @@ public final class TNet {
         CH.registerMessage(7, ConsoleState.class, ConsoleState::enc, ConsoleState::dec, ConsoleState::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
         CH.registerMessage(8, ConsoleOpen.class, ConsoleOpen::enc, ConsoleOpen::dec, ConsoleOpen::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
         CH.registerMessage(9, ConsoleAction.class, ConsoleAction::enc, ConsoleAction::dec, ConsoleAction::handle, Optional.of(NetworkDirection.PLAY_TO_SERVER));
+        CH.registerMessage(10, MachineCfg.class, MachineCfg::enc, MachineCfg::dec, MachineCfg::handle, Optional.of(NetworkDirection.PLAY_TO_SERVER));
     }
 
     public static void to(ServerPlayer p, Object m) { CH.send(PacketDistributor.PLAYER.with(() -> p), m); }
@@ -128,6 +129,20 @@ public final class TNet {
         static void handle(ConsoleAction m, Supplier<NetworkEvent.Context> c) {
             ServerPlayer p = c.get().getSender();
             c.get().enqueueWork(() -> { if (p != null) rebirth.tech.games.ConsoleManager.action(p, m.pos, m.action, m.args == null ? new CompoundTag() : m.args); });
+            c.get().setPacketHandled(true);
+        }
+    }
+
+    /** v9 : client -> serveur : bouton d'une machine (sono, lance-feux, distributeur) */
+    public record MachineCfg(net.minecraft.core.BlockPos pos, String action, CompoundTag args) {
+        static void enc(MachineCfg m, FriendlyByteBuf b) { b.writeBlockPos(m.pos); b.writeUtf(m.action); b.writeNbt(m.args); }
+        static MachineCfg dec(FriendlyByteBuf b) { return new MachineCfg(b.readBlockPos(), b.readUtf(32), b.readNbt()); }
+        static void handle(MachineCfg m, Supplier<NetworkEvent.Context> c) {
+            ServerPlayer p = c.get().getSender();
+            c.get().enqueueWork(() -> {
+                if (p == null || p.distanceToSqr(m.pos.getX() + 0.5, m.pos.getY() + 0.5, m.pos.getZ() + 0.5) > (m.action.equals("ended") ? 4900 : 100)) return;
+                if (p.level().getBlockEntity(m.pos) instanceof rebirth.tech.be.MachineBE be) be.config(p, m.action, m.args == null ? new CompoundTag() : m.args);
+            });
             c.get().setPacketHandled(true);
         }
     }

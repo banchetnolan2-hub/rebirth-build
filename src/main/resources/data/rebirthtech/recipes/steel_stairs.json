@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "S  ",
+  "SS ",
+  "SSS"
+ ],
+ "key": {
+  "S": {
+   "item": "rebirthtech:steel_block"
+  }
+ },
+ "result": {
+  "item": "rebirthtech:steel_stairs",
+  "count": 4
+ }
+}

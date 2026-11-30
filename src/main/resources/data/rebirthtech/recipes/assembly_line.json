@@ -1,0 +1,32 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "RAR",
+  "OMO",
+  "PXP"
+ ],
+ "key": {
+  "R": {
+   "item": "rebirthtech:iron_rod"
+  },
+  "A": {
+   "item": "minecraft:piston"
+  },
+  "O": {
+   "item": "rebirthtech:motor"
+  },
+  "M": {
+   "item": "rebirthtech:machine_frame"
+  },
+  "P": {
+   "item": "rebirthtech:iron_plate"
+  },
+  "X": {
+   "item": "rebirthtech:processor"
+  }
+ },
+ "result": {
+  "item": "rebirthtech:assembly_line",
+  "count": 1
+ }
+}
