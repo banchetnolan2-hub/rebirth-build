@@ -67,7 +67,7 @@ final class VisioApp {
             }
             y += 27;
         }
-        if (names.isEmpty()) { Draw.wrap(g, v.font, "Personne d'autre n'est connecté.", v.cx + 2, y + 2, v.cw - 4, v.DIM, 2); y += 22; }
+        if (names.isEmpty()) { Draw.wrap(g, v.font, "Personne d'autre n'est connecté.", v.cx + 2, y + 2, v.cw - 4, v.DIM, 3); y += 30; }
         v.endScroll(g, y, top + 10, bottom);
         if (PICK.size() >= 1) {
             String lbl = "▶ Appel de groupe (" + (PICK.size() + 1) + " personnes)";
@@ -80,7 +80,7 @@ final class VisioApp {
                 PICK.clear();
                 v.click();
             });
-        } else Draw.wrap(g, v.font, "Ton perso apparaît en direct chez les autres ; la voix passe par Simple Voice Chat.", v.cx + 2, v.cy + v.ch - 20, v.cw - 4, v.FAINT, 2);
+        } else Draw.wrap(g, v.font, "Ton perso apparaît en direct chez les autres ; la voix passe par Simple Voice Chat.", v.cx + 2, v.cy + v.ch - 20, v.cw - 4, v.FAINT, 3);
     }
 
     // ------------------------------------------------------------------ appel en cours / qui sonne
@@ -163,7 +163,7 @@ final class VisioApp {
             if (y >= top && y + 30 <= bottom) v.button(g, v.cx + v.cw - 56, y + 8, 52, 14, "Regarder", RED, () -> { VisioClient.watch(n); v.click(); });
             y += 33; shown++;
         }
-        if (shown == 0) { Draw.wrap(g, v.font, "Personne n'est en direct pour l'instant.", v.cx + 2, y + 4, v.cw - 4, v.DIM, 2); y += 22; }
+        if (shown == 0) { Draw.wrap(g, v.font, "Personne n'est en direct pour l'instant.", v.cx + 2, y + 4, v.cw - 4, v.DIM, 3); y += 30; }
         v.endScroll(g, y, top, bottom);
         if (me) v.button(g, v.cx, v.cy + v.ch - 22, v.cw, 20, "■ Arrêter mon Live", 0xFF6B7280, () -> { ClientHooks.action("live_stop", new CompoundTag()); v.click(); });
         else v.button(g, v.cx, v.cy + v.ch - 22, v.cw, 20, v.cw > 200 ? "● Lancer mon Live (ce que tu vois)" : "● Lancer mon Live", RED, () -> { ClientHooks.action("live_start", new CompoundTag()); v.click(); });
