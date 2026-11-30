@@ -63,7 +63,7 @@ public class DecoBlock extends HorizontalDirectionalBlock {
         if (!level.isClientSide && player instanceof ServerPlayer sp) {
             switch (action) {
                 case "bank" -> TradeServer.open(sp, "bank");
-                case "station" -> TradeServer.open(sp, "market");
+                case "station" -> sp.displayClientMessage(net.minecraft.network.chat.Component.literal("La Bourse se trouve maintenant sur le PC REBIRTH (appli Bourse)").withStyle(net.minecraft.ChatFormatting.AQUA), true);
                 case "bell" -> level.playSound(null, pos, SoundEvents.BELL_BLOCK, SoundSource.BLOCKS, 2f, 1f);
                 default -> {}
             }

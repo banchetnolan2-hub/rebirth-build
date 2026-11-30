@@ -104,7 +104,6 @@ public class RebirthTrade {
             .title(Component.literal("REBIRTH TRADE"))
             .icon(() -> new ItemStack(BILLETS.get(100).get()))
             .displayItems((params, out) -> {
-                out.accept(STATION_ITEM.get());
                 out.accept(SCREEN_ITEM.get());
                 out.accept(TICKER_ITEM.get());
                 for (RegistryObject<Block> d : DECO_BLOCKS.values()) out.accept(d.get());

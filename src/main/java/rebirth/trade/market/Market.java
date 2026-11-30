@@ -17,7 +17,7 @@ public final class Market {
 
     private static long lastMin = 0, lastHour = 0, lastStep = 0;
     /** secondes entre deux mouvements du cours */
-    public static final int STEP = 10;
+    public static final int STEP = 3;
 
     private Market() {}
 

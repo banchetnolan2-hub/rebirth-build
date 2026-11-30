@@ -18,7 +18,7 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import rebirth.trade.server.TradeServer;
 
-/** La station de trading : clic droit pour ouvrir l'OS de la Bourse. */
+/** v2 : la station de trading est retiree (la Bourse est sur le PC). Celles qui restent se transforment en remboursement. */
 public class StationBlock extends HorizontalDirectionalBlock {
     private static final VoxelShape SHAPE = Block.box(0, 0, 0, 16, 16, 16);
 
@@ -41,7 +41,12 @@ public class StationBlock extends HorizontalDirectionalBlock {
     @Override
     @SuppressWarnings("deprecation")
     public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
-        if (!level.isClientSide && player instanceof ServerPlayer sp) TradeServer.open(sp);
+        if (!level.isClientSide && player instanceof ServerPlayer sp) TradeServer.refundStation(sp, level, pos);
         return InteractionResult.sidedSuccess(level.isClientSide);
+    }
+
+    @Override
+    public void setPlacedBy(Level level, BlockPos pos, BlockState state, @org.jetbrains.annotations.Nullable net.minecraft.world.entity.LivingEntity by, net.minecraft.world.item.ItemStack stack) {
+        if (!level.isClientSide && by instanceof ServerPlayer sp) TradeServer.refundStation(sp, level, pos);
     }
 }

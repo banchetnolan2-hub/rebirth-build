@@ -14,7 +14,7 @@ public class TradeTests {
     @GameTest(template = "empty", timeoutTicks = 40)
     public static void marketMoves(GameTestHelper h) {
         TradeData d = TradeData.get();
-        if (d.assets.size() < 20) h.fail("il manque des valeurs : " + d.assets.size());
+        if (d.assets.size() != 8) h.fail("il faut 6 entreprises + 2 cryptos : " + d.assets.size());
         Asset a = d.assets.get("MINR");
         double before = a.price;
         for (int i = 0; i < 3; i++) { Market.resetClock(); Market.second(d); }

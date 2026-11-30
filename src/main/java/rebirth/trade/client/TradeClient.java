@@ -16,7 +16,11 @@ public final class TradeClient {
         switch (kind) {
             case "feed" -> feed = t;
             case "screencfg" -> Minecraft.getInstance().setScreen(new ScreenConfigScreen(t));
-            case "open" -> { state = t; Minecraft.getInstance().setScreen(new TradingScreen(t.getString("app"))); }
+            case "open" -> {
+                state = t;
+                // v2 : la Bourse s'ouvre depuis le PC REBIRTH ; le distributeur de billets / terminal l'ouvrent sur le portefeuille
+                if (!(Minecraft.getInstance().screen instanceof BourseScreen)) Minecraft.getInstance().setScreen(new BourseScreen(null, t.getString("app")));
+            }
             default -> state = t;
         }
     }

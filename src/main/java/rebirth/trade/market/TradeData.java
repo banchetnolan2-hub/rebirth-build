@@ -22,6 +22,8 @@ public class TradeData extends SavedData {
     public ListTag lastWeek = new ListTag();
     /** alarmes de cours posees (overworld) */
     public final List<Long> alarms = new ArrayList<>();
+    /** v2 : remboursement unique des valeurs supprimees et des positions a levier */
+    public boolean v2;
 
     public TradeData() {
         Catalog.fill(assets);
@@ -51,6 +53,7 @@ public class TradeData extends SavedData {
         tag.putLong("week", weekKey); tag.putLong("nextNews", nextNews);
         tag.put("lastWeek", lastWeek);
         tag.putLongArray("alarms", alarms.stream().mapToLong(Long::longValue).toArray());
+        tag.putBoolean("v2", v2);
         return tag;
     }
 
@@ -68,6 +71,7 @@ public class TradeData extends SavedData {
         d.weekKey = tag.getLong("week"); d.nextNews = tag.getLong("nextNews");
         d.lastWeek = tag.getList("lastWeek", Tag.TAG_COMPOUND);
         for (long l : tag.getLongArray("alarms")) d.alarms.add(l);
+        d.v2 = tag.getBoolean("v2");
         return d;
     }
 }

@@ -52,11 +52,12 @@ public final class TradeServer {
         if (e.phase != TickEvent.Phase.END) return;
         if (++ticks % 20 != 0) return;
         TradeData d = data();
+        if (!d.v2) migrateV2(d);
         CompoundTag big = Market.second(d);
         if (big != null) announce(big);
         liquidations(d);
         week(d);
-        if (ticks % 40 == 0) for (ServerPlayer p : players()) if (WATCHERS.containsKey(p.getUUID())) send(p);
+        if (ticks % 20 == 0) for (ServerPlayer p : players()) if (WATCHERS.containsKey(p.getUUID())) send(p);
         if (ticks % 200 == 20) feed(d);
     }
 
@@ -106,7 +107,26 @@ public final class TradeServer {
                 }
             }
         }
-        Logic.notifyAll("big", (pct > 0 ? "▲ " : "▼ ") + n.getString("a") + " " + fmtPct(pct), n.getString("txt"), pct > 0 ? 0x22C55E : 0xEF4444, "$");
+        // v2 : plus de notification a tout le serveur ; les actualites restent dans l'appli Bourse du PC
+    }
+
+    /**
+     * v2 (plus simple) : une seule fois. Les actions des valeurs supprimees et les positions a levier
+     * sont remboursees a leur mise de depart (ni gain ni perte), sur le compte RD de chacun.
+     */
+    static void migrateV2(TradeData d) {
+        for (Account ac : d.accounts.values()) {
+            double back = 0;
+            for (var it = ac.hold.entrySet().iterator(); it.hasNext(); ) {
+                var e = it.next();
+                if (!d.assets.containsKey(e.getKey())) { back += e.getValue()[1]; it.remove(); }
+            }
+            for (Account.Pos q : ac.pos) back += q.margin;
+            ac.pos.clear();
+            ac.cash += back;
+        }
+        d.v2 = true;
+        d.setDirty();
     }
 
     // ------------------------------------------------------------------ ouverture / synchro
@@ -196,7 +216,7 @@ public final class TradeServer {
         Account ac = d.acc(p.getUUID());
         ac.name = p.getGameProfile().getName();
         switch (action) {
-            case "open" -> open(p);
+            case "open" -> { open(p, a.getString("app")); return; }
             case "close" -> WATCHERS.remove(p.getUUID());
             case "sel" -> {
                 if (d.assets.containsKey(a.getString("a"))) WATCHERS.put(p.getUUID(), new String[]{a.getString("a"), a.getString("tf").equals("h") ? "h" : "m"});
@@ -205,7 +225,12 @@ public final class TradeServer {
             case "ex_out" -> exchangeOut(p, ac, a.getDouble("v"));
             case "buy" -> buy(p, d, ac, a.getString("a"), a.getDouble("v"));
             case "sell" -> sell(p, d, ac, a.getString("a"), a.getDouble("f"));
-            case "lev_open" -> leverOpen(p, d, ac, a.getString("a"), a.getDouble("v"), a.getInt("l"));
+            // v2 : vendre pour un montant tape (en RD)
+            case "sell_rd" -> {
+                Asset as = d.assets.get(a.getString("a"));
+                double[] h = ac.hold.get(a.getString("a"));
+                if (as != null && h != null && h[0] > 0) sell(p, d, ac, as.id, Math.min(1, a.getDouble("v") / (h[0] * as.price * (1 - FEE_TRADE))));
+            }
             case "lev_close" -> leverClose(p, d, ac, a.getInt("id"), false);
             case "withdraw" -> withdraw(p, ac, a.getInt("d"), a.getInt("n"));
             case "shop_buy" -> shopBuy(p, ac, a.getString("id"), a.getInt("n"));
@@ -405,6 +430,19 @@ public final class TradeServer {
         String name = s.getHoverName().getString();
         if (!p.getInventory().add(s)) p.drop(s, false);
         ok(p, "Boutique de la Bourse", n + " × " + name + " (-" + fmt(total) + " RD)");
+    }
+
+    /** v2 : une ancienne station disparait et son prix (500 RD) est rendu sur le compte de Bourse */
+    public static final int STATION_REFUND = 500;
+
+    public static void refundStation(ServerPlayer p, net.minecraft.world.level.Level level, BlockPos pos) {
+        level.removeBlock(pos, false);
+        TradeData d = data();
+        Account ac = d.acc(p.getUUID());
+        ac.name = p.getGameProfile().getName();
+        ac.cash += STATION_REFUND;
+        d.setDirty();
+        Logic.notify(p, "big", "Station de trading remboursée", "+" + STATION_REFUND + " RD — la Bourse est maintenant sur le PC REBIRTH (appli Bourse)", 0x22C55E, "$");
     }
 
     // ------------------------------------------------------------------ billets
